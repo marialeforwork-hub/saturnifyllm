@@ -418,7 +418,7 @@
   },
   {
     "id": 19,
-    "question": "• Minor planets are astronomical objects that orbit the Sun but are neither planets nor comets.<br>• Astronomer Jane Luu has discovered many minor planets in her career.<br>• Alongside colleague David C. Jewitt, she discovered the minor planet (15836) 1995 DA2 on February 24, 1995.<br>• Alongside colleagues David C. Jewitt, Chadwick Trujillo, and K&#46; Berney, she discovered the minor planet (24952) 1997 QJ4 on August 28, 1997.Which choice most effectively uses information from the given sentences to emphasize the discovery of (15836) 1995 DA2 to an audience already familiar with Jane Luu?",
+    "question": "• Minor planets are astronomical objects that orbit the Sun but are neither planets nor comets.<br>• Astronomer Jane Luu has discovered many minor planets in her career.<br>• Alongside colleague David C. Jewitt, she discovered the minor planet (15836) 1995 DA2 on February 24, 1995.<br>• Alongside colleagues David C. Jewitt, Chadwick Trujillo, and K. Berney, she discovered the minor planet (24952) 1997 QJ4 on August 28, 1997.Which choice most effectively uses information from the given sentences to emphasize the discovery of (15836) 1995 DA2 to an audience already familiar with Jane Luu?",
     "options": {
       "A": "First there was the discovery of (15836) 1995 DA2 on February 24,1995, and then on August 28, 1997, Jane Luu discovered yet another minor planet with the help of her colleagues David C. Jewitt, Chadwick Trujillo, and K. Berney.",
       "B": "Astronomer Jane Luu helped discover not only the minor planet (15836)1995 DA2 on February 24, 1995, but also (24952)1997 QJ4 on August 28, 1997.",
@@ -1111,24 +1111,21 @@
       return template.innerHTML;
     }
 
-    function sanitizePlainText(value) {
+    // Answer choices show as normal text, but superscripts and subscripts (km², mi²) must survive.
+    function sanitizeOptionHtml(value) {
       const template = document.createElement('template');
       template.innerHTML = String(value);
-      return escapeHtml(template.content.textContent || '');
+      template.content.querySelectorAll('*').forEach(element => {
+        if (!['SUP', 'SUB'].includes(element.tagName)) {
+          element.replaceWith(...element.childNodes);
+        } else {
+          [...element.attributes].forEach(attribute => element.removeAttribute(attribute.name));
+        }
+      });
+      return template.innerHTML;
     }
 
-    function formatQuestionNotes(question, questionId) {
-      if (Number(questionId) === 19) {
-        const statements = [
-          'Minor planets are astronomical objects that orbit the Sun but are neither planets nor comets.',
-          'Astronomer Jane Luu has discovered many minor planets in her career.',
-          'Alongside colleague David C. Jewitt, she discovered the minor planet (15836) 1995 DA2 on February 24, 1995.',
-          'Alongside colleagues David C. Jewitt, Chadwick Trujillo, and K. Berney, she discovered the minor planet (24952) 1997 QJ4 on August 28, 1997.'
-        ];
-        const bullets = statements.map(statement => `<li>${escapeHtml(statement)}</li>`).join('');
-        return `<ul class="research-note-list">${bullets}</ul><span>Which choice most effectively uses information from the given sentences to emphasize the discovery of (15836) 1995 DA2 to an audience already familiar with Jane Luu?</span>`;
-      }
-
+    function formatQuestionNotes(question) {
       const cleaned = String(question).replace(/\s*(?:Nháp|nháp)\s*:?\s*/g, ' ');
       const notesMatch = cleaned.match(/^(.*?taken the following notes:\s*)([\s\S]*)$/i);
       let prefix = '';
@@ -1198,7 +1195,7 @@
                         <li>
                             <label id="label-${data.id}-${key}">
                                 <input type="radio" name="question${data.id}" value="${key}">
-                                <strong>${key}.</strong> ${sanitizePlainText(value)}
+                                <strong>${key}.</strong> ${sanitizeOptionHtml(value)}
                             </label>
                         </li>
                     `;
@@ -1206,25 +1203,11 @@
             }
 
             questionBlock.innerHTML = `
-              <div class="question-text">Câu ${index + 1}: ${formatQuestionNotes(data.question, data.id)}</div>
+              <div class="question-text">Câu ${index + 1}: ${formatQuestionNotes(data.question)}</div>
                 <ul class="options">${optionsHtml}</ul>
                 <div class="explanation" id="explanation-${data.id}">${data.explanation || ''}</div>
             `;
             quizContainer.appendChild(questionBlock);
-
-            blockQuery: {
-                const nestedLists = questionBlock.querySelectorAll('.research-note-list .research-note-list');
-                nestedLists.forEach(nested => {
-                    const parentList = nested.parentElement.closest('.research-note-list');
-                    const previousItem = parentList?.lastElementChild;
-                    if (previousItem) {
-                        nested.querySelectorAll(':scope > li').forEach(item => {
-                            previousItem.append(document.createTextNode(` ${item.textContent.trim()}`));
-                        });
-                    }
-                    nested.remove();
-                });
-            }
         });
         
         quizContainer.addEventListener('change', () => { saveProgress(); updateNavigatorState(); });

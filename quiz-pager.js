@@ -43,7 +43,20 @@
 
     function separateQuestionStem(textEl) {
         const text = textEl.textContent;
-        const start = findQuestionStemStart(text);
+        let start = findQuestionStemStart(text);
+
+        // List items have no whitespace between them in textContent, so never split inside a notes list.
+        const noteList = textEl.querySelector(':scope > .research-note-list');
+        let notesEnd = 0;
+        if (noteList) {
+            const notesRange = document.createRange();
+            notesRange.setStart(textEl, 0);
+            notesRange.setEndAfter(noteList);
+            notesEnd = notesRange.toString().length;
+        }
+        const startsAfterNotes = noteList && start <= notesEnd;
+        if (startsAfterNotes) start = notesEnd;
+
         if (start === 0) {
             const stem = document.createElement('span');
             stem.className = 'question-stem';
@@ -69,7 +82,8 @@
 
         const stemRange = document.createRange();
         stemRange.selectNodeContents(textEl);
-        stemRange.setStart(startNode, startOffset);
+        if (startsAfterNotes) stemRange.setStartAfter(noteList);
+        else stemRange.setStart(startNode, startOffset);
         const stemContent = stemRange.extractContents();
 
         const context = document.createElement('span');
