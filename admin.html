@@ -440,6 +440,8 @@
         .add-student input { flex: 1 1 11rem; min-width: 0; }
         .new-code { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .8rem 0; padding: .9rem 1.1rem; border-radius: var(--radius-md); background: #fff6d6; }
         .new-code[hidden] { display: none; }
+        .new-code.is-warning { background: #ffe1e6; }
+        .shown-code { font: 700 1.05rem 'DM Mono', Consolas, monospace; letter-spacing: .04em; user-select: all; white-space: nowrap; }
         .role-select { min-height: 2.2rem; padding: .2rem .5rem; border: 1px solid var(--slate-500); border-radius: var(--radius-md); background: #fff; font: inherit; }
         .new-code p { margin: 0; }
         .new-code strong { font: 700 1.5rem 'DM Mono', Consolas, monospace; letter-spacing: .06em; user-select: all; }
@@ -502,14 +504,17 @@
             <p id="oldCodesText"></p>
             <button type="button" class="btn btn-refresh" id="keepAllOldCodes">Giữ mã cũ cho tất cả</button>
         </div>
+        <div id="openDataBox" class="new-code is-warning" role="alert" hidden>
+            <p><b>Firestore Rules chưa được dán</b>, người lạ đang đọc được dữ liệu học sinh. Làm <a href="https://github.com/marialeforwork-hub/saturnifyllm/blob/main/HUONG-DAN-BAO-MAT.md" target="_blank" rel="noopener">bước 4 trong hướng dẫn</a> rồi tải lại trang này. Trong lúc đó máy không lưu mã, nên em nào mới tạo thì hãy chép mã lại ngay.</p>
+        </div>
         <div id="newCodeBox" class="new-code" role="status" hidden>
             <p id="newCodeText"></p><strong id="newCodeValue"></strong>
             <button type="button" class="btn btn-refresh" id="copyNewCode">Copy mã</button>
         </div>
         <div class="student-tracking-table">
             <table>
-                <thead><tr><th>Học sinh</th><th>Quyền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-                <tbody id="accountsTableBody"><tr><td colspan="4">Đang tải…</td></tr></tbody>
+                <thead><tr><th>Học sinh</th><th>Mã</th><th>Quyền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                <tbody id="accountsTableBody"><tr><td colspan="5">Đang tải…</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -678,7 +683,7 @@
 
 <script type="module">
     import { collection, collectionGroup, onSnapshot, query, orderBy, writeBatch, getDocs, setDoc, serverTimestamp, doc, deleteDoc, where } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-    import { db, signInAdmin, signOutNow, onUser, checkIsAdmin, cleanCode, createCode, createStudentAccount, explainAuthError } from "./firebase-init.js";
+    import { db, signInAdmin, signOutNow, onUser, checkIsAdmin, cleanCode, createCode, createStudentAccount, isCodeOf, isDataOpen, explainAuthError } from "./firebase-init.js";
 
     let rawResultsData = [];
     let rawDraftsData = [];
@@ -1711,6 +1716,7 @@
             name.textContent = student.name;
             tr.append(
                 cell(name),
+                cell(...codeContent(student, action)),
                 cell(student.isOld ? '' : roleSelect(student)),
                 cell(student.isOld ? 'Chưa đăng nhập được' : student.lockedStudentId ? 'Đã khóa' : 'Đang dùng được'),
                 cell(...(student.isOld
@@ -1724,8 +1730,56 @@
             );
             return tr;
         }));
-        if (!rows.length) body.replaceChildren(Object.assign(document.createElement('tr'), { innerHTML: '<td colspan="4">Chưa có học sinh nào. Thêm tên ở trên.</td>' }));
+        if (!rows.length) body.replaceChildren(Object.assign(document.createElement('tr'), { innerHTML: '<td colspan="5">Chưa có học sinh nào. Thêm tên ở trên.</td>' }));
     }
+
+    // Bảng vẽ lại mỗi khi có em làm bài, nên nhớ mã nào đang mở để không bị ẩn mất.
+    const shownCodes = new Map();
+    function codeContent(student, action) {
+        const key = student.uid || student.studentId;
+        if (!shownCodes.has(key)) return [action('Xem mã', 'btn-view', button => showCode(student, key, button))];
+        const code = document.createElement('span');
+        code.className = 'shown-code';
+        code.textContent = shownCodes.get(key);
+        return [code, ' ',
+            action('Copy', 'btn-view', button => copyCode(button, code.textContent)),
+            action('Ẩn', 'btn-view', () => { shownCodes.delete(key); renderStudentAccounts(); })];
+    }
+
+    async function showCode(student, key, button) {
+        button.disabled = true;
+        try {
+            // Mã tạo trước khi có nút này thì chưa được lưu, nên thử xem em còn dùng mã cũ không.
+            const oldCode = accountStudentId(student);
+            const code = student.code || (student.isOld || await isCodeOf(student.uid, oldCode) ? oldCode : null);
+            if (!code) {
+                alert(`Mã của ${student.name} được tạo trước khi có nút này nên máy không lưu. Bấm Đổi mã để đặt lại, bài làm vẫn còn.`);
+                return;
+            }
+            shownCodes.set(key, code);
+            renderStudentAccounts();
+        } catch (error) {
+            console.error('Không xem được mã:', error);
+            alert(`❌ Chưa xem được mã. ${explainAuthError(error)}`);
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    async function copyCode(button, code) {
+        const label = button.textContent;
+        try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = 'Đã copy';
+        } catch (error) {
+            button.textContent = 'Bôi đen mã để copy';
+        }
+        setTimeout(() => { button.textContent = label; }, 1800);
+    }
+
+    // Chỉ lưu mã khi chắc chắn người lạ không đọc được dữ liệu.
+    let dataOpenCheck = null;
+    const canSaveCodes = async () => await (dataOpenCheck ||= isDataOpen()) === false;
 
     async function issueCode({ name, studentId, role }, button, chosenCode = '') {
         if (button) button.disabled = true;
@@ -1733,9 +1787,10 @@
             const code = cleanCode(chosenCode) || createCode();
             if (code.length < 4) { alert('Mã cần ít nhất 4 ký tự.'); return null; }
             const uid = await createStudentAccount(code);
-            await setDoc(doc(db, 'users', uid), { name, studentId, role: role || 'full_student', createdAt: serverTimestamp() });
+            const isSaved = await canSaveCodes();
+            await setDoc(doc(db, 'users', uid), { name, studentId, role: role || 'full_student', createdAt: serverTimestamp(), ...(isSaved && { code }) });
             if (!button) return uid;
-            document.getElementById('newCodeText').textContent = chosenCode ? `${name} vào được bằng mã:` : `Mã của ${name}. Gửi cho em ấy ngay, mã sẽ không hiện lại:`;
+            document.getElementById('newCodeText').textContent = isSaved ? `${name} vào được bằng mã:` : `${name} vào được bằng mã dưới đây. Máy chưa lưu mã này, chép lại ngay:`;
             document.getElementById('newCodeValue').textContent = code;
             document.getElementById('newCodeBox').hidden = false;
             document.getElementById('newCodeBox').scrollIntoView({ block: 'center' });
@@ -1836,16 +1891,8 @@
         button.disabled = false;
         alert(`Đã bật lại mã cũ cho ${done}/${students.length} học sinh.`);
     });
-    document.getElementById('copyNewCode').addEventListener('click', async event => {
-        const button = event.currentTarget;
-        try {
-            await navigator.clipboard.writeText(document.getElementById('newCodeValue').textContent);
-            button.textContent = 'Đã copy';
-        } catch (error) {
-            button.textContent = 'Bôi đen mã để copy';
-        }
-        setTimeout(() => { button.textContent = 'Copy mã'; }, 1800);
-    });
+    document.getElementById('copyNewCode').addEventListener('click', event =>
+        copyCode(event.currentTarget, document.getElementById('newCodeValue').textContent));
 
     // 10. ĐĂNG NHẬP ADMIN: chưa xác nhận thì không tải dữ liệu nào.
     function showDataError(error) {
@@ -1874,6 +1921,8 @@
         listenDrafts();
         listenLegacyDrafts();
         listenAccounts();
+        dataOpenCheck = isDataOpen();
+        document.getElementById('openDataBox').hidden = await dataOpenCheck !== true;
     });
 
     document.getElementById('adminLoginForm').addEventListener('submit', async event => {

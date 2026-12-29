@@ -28,6 +28,7 @@ Chưa làm bước này thì dữ liệu vẫn mở cho người lạ, dù trang
 3. Em nào chưa có trong bảng thì gõ tên, gõ mã muốn đặt (bỏ trống thì máy tự tạo) rồi bấm **Thêm học sinh**.
 4. Cột **Quyền** đổi được ngay: Math và Reading, chỉ Math, hoặc chỉ Reading. **Khóa** thì chặn đăng nhập và giữ bài làm.
    **Xóa** thì mất cả tài khoản lẫn bài làm.
+5. Quên mã của em nào thì bấm **Xem mã**. Mã chỉ được lưu sau khi đã dán quy tắc ở bước 4.
 
 ## Kiểm tra lại
 - Mở `admin.html` trong cửa sổ ẩn danh: phải thấy ô đăng nhập, không thấy dữ liệu.

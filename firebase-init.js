@@ -80,12 +80,42 @@ export function createCode() {
 }
 
 // Tạo tài khoản học sinh trên một kết nối phụ để admin không bị đăng xuất.
+let secondApp = null;
+const getSecondApp = () => secondApp ||= initializeApp(firebaseConfig, 'tao-tai-khoan');
 let creatorAuth = null;
-export async function createStudentAccount(code) {
+async function getCreatorAuth() {
     if (!creatorAuth) {
-        creatorAuth = getAuth(initializeApp(firebaseConfig, 'tao-tai-khoan'));
+        creatorAuth = getAuth(getSecondApp());
         await setPersistence(creatorAuth, inMemoryPersistence);
     }
+    return creatorAuth;
+}
+
+// Mã này có đúng là mã của tài khoản uid không.
+export async function isCodeOf(uid, code) {
+    const second = await getCreatorAuth();
+    try {
+        const { user } = await signInWithEmailAndPassword(second, await emailForCode(code), passwordForCode(code));
+        await signOut(second);
+        return user.uid === uid;
+    } catch (error) {
+        if (['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(error?.code)) return false;
+        throw error;
+    }
+}
+
+// Đọc thử khi chưa đăng nhập: đọc được tức là firestore.rules chưa được dán. Không rõ (mất mạng) thì trả về null.
+export async function isDataOpen() {
+    try {
+        await getDoc(doc(getFirestore(getSecondApp()), 'adminCheck', 'ping'));
+        return true;
+    } catch (error) {
+        return error?.code === 'permission-denied' ? false : null;
+    }
+}
+
+export async function createStudentAccount(code) {
+    const creatorAuth = await getCreatorAuth();
     const login = [creatorAuth, await emailForCode(code), passwordForCode(code)];
     let user;
     try {
