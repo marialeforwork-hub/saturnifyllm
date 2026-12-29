@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RHETORICAL SYNTHESIS WEEKLY NO ANS</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; padding: 20px; margin: 0; padding-bottom: 100px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .question-block { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .research-note-list { margin: 8px 0 12px; padding-left: 1.5rem; font-weight: normal; }
+        .research-note-list li { margin: 4px 0; }
+        
+        /* Căn chỉnh hiển thị cho đoạn văn Passage */
+        .question-passage { margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-left: 4px solid #f39c12; font-style: italic; border-radius: 0 5px 5px 0; color: #444; }
+        
+        .question-text { font-size: 1.1em; font-weight: bold; margin-bottom: 15px; white-space: pre-line; }
+        .options { list-style-type: none; padding: 0; }
+        .options li { margin-bottom: 10px; }
+        .options label { display: block; padding: 10px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: background 0.2s; }
+        .options label:hover { background: #eef2f5; }
+        .options input[type="radio"] { margin-right: 10px; cursor: pointer; }
+        .explanation { display: none; margin-top: 15px; padding: 15px; background-color: #e8f4f8; border-left: 4px solid #3498db; border-radius: 4px; font-size: 0.95em; white-space: pre-line; }
+        .correct-answer-label { background-color: #d4edda !important; border-color: #c3e6cb !important; color: #155724; font-weight: bold; }
+        .wrong-answer-label { background-color: #f8d7da !important; border-color: #f5c6cb !important; color: #721c24; }
+        
+        /* Khung chứa danh sách câu hỏi */
+        .question-list-panel {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+        .question-list-panel.collapsed {
+            transform: translate(calc(100% + 20px), -50%);
+        }
+        .toggle-sidebar-btn {
+            position: absolute;
+            left: -40px;
+            top: 20px;
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: -3px 0 6px rgba(0,0,0,0.1);
+        }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+        .nav-grid-btn {
+            padding: 6px;
+            border: 1px solid #ccc;
+            background: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+        .nav-grid-btn.answered { background: #e2e6ea; font-weight: bold; }
+
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            box-sizing: border-box;
+            border-top: 3px solid #3498db;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .sticky-footer.hidden {
+            transform: translateY(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .toggle-nav-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .toggle-nav-btn:hover { background-color: #2980b9; transform: translateY(-2px); }
+        .toggle-nav-btn:active { transform: translateY(0); }
+        .stats { font-size: 1.1em; color: #2c3e50; }
+        .stats span { font-weight: bold; color: #e74c3c; font-size: 1.2em; margin-left: 5px; }
+        .stats b { color: #2980b9; margin-left: 5px; font-size: 1.1em; }
+        
+        .global-check-btn {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            background-color: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            box-shadow: 0 4px 6px rgba(46, 204, 113, 0.3);
+        }
+        .global-check-btn:hover { background-color: #27ae60; transform: translateY(-1px); }
+        .global-check-btn:active { transform: translateY(1px); }
+        .reset-btn {
+            padding: 12px 20px;
+            font-size: 1.1em;
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            box-shadow: 0 4px 6px rgba(231, 76, 60, 0.3);
+        }
+        .reset-btn:hover { background-color: #c0392b; transform: translateY(-1px); }
+        .reset-btn:active { transform: translateY(1px); }
+        
+        @media (max-width: 600px) {
+            .sticky-footer { flex-direction: column; gap: 10px; padding: 10px; }
+            .global-check-btn { width: 100%; }
+        }
+    </style>
+    <link rel="stylesheet" href="quiz-theme.css">
+    <link rel="stylesheet" href="quiz-pager.css">
+    <script src="quiz-state.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>RHETORICAL SYNTHESIS WEEKLY NO ANS</h1>
+    <p style="text-align: center; color: #7f8c8d;">Bạn có thể chọn 1 hoặc nhiều câu, sau đó bấm <strong>"Kiểm tra"</strong> ở thanh dưới cùng để xem kết quả ngay nhé!</p>
+    <div id="quiz"></div>
+</div>
+
+<div class="question-list-panel" id="questionListPanel">
+    <button class="toggle-sidebar-btn" id="toggleSidebarBtn">📌</button>
+    <div style="background: white; border: 2px solid #3498db; border-radius: 15px; padding: 15px;">
+        <h3 style="text-align: center; margin-top: 0;">📌 Danh Sách Câu Hỏi</h3>
+        <div class="nav-grid" id="navGrid"></div>
+    </div>
+</div>
+
+<button class="toggle-nav-btn" id="toggleNavBtn">
+    <span id="toggleIcon">👁️</span> <span id="toggleText">Ẩn thanh công cụ</span>
+</button>
+
+<div class="sticky-footer" id="stickyFooter">
+    <div class="stats">
+        Tiến độ:<b id="progressText">0/0</b> &nbsp;&nbsp;|&nbsp;&nbsp; 
+        Điểm số:<span id="scoreText">0</span>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <button class="reset-btn" id="resetBtn">🔄 Làm lại từ đầu</button>
+        <button class="global-check-btn" id="checkBtn">✅ Kiểm tra các câu đã chọn</button>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBWAaxOqQHJQTFjp2hxkWwDCSvagb6KvSg",
+        authDomain: "saturnifyllm.firebaseapp.com",
+        projectId: "saturnifyllm",
+        storageBucket: "saturnifyllm.firebasestorage.app",
+        messagingSenderId: "679587062435",
+        appId: "1:679587062435:web:f10555b0cbbdb9fb89d516",
+        measurementId: "G-YV0NEJKNNH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const quizData = [
+  {
+    "id": 1,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Mohs scale of mineral hardness is a ten-point scale that orders minerals by hardness based on their ability to scratch other minerals.<br>• Minerals with larger numbers are harder than minerals with smaller numbers and can leave visible scratches on them.<br>• Minerals with smaller numbers are softer than minerals with larger numbers and cannot leave visible scratches on them.<br>• The mineral calcite has a Mohs scale number of 3.<br>• The mineral apatite has a Mohs scale number of 5.<br>• The mineral topaz has a Mohs scale number of 8.The student wants to explain how hard apatite is in relation to other minerals. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In the Mohs scale of mineral hardness, topaz (8) is ranked higher than calcite (3).",
+      "B": "Calcite, topaz, and apatite can be ordered by their ability to leave visible scratches on other minerals.",
+      "C": "Topaz has a Mohs scale number of 8, which means that it can scratch not only calcite but also apatite.",
+      "D": "Apatite has a Mohs scale number of 5, which means that it is harder than calcite (3) but softer than topaz (8)."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 2,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Most of the plant and bird species in Oahu, Hawaii, are non-native.<br>• In a 2019 study, researchers wanted to know what role non-native birds play in dispersing plant seeds in Oahu.<br>• Researchers catalogued plant seeds found in fecal samples from non-native birds.<br>• <i>Leptecophylla tameiameiae</i>, a flowering shrub, was one of fifteen native species catalogued.<br>• <i>Passiflora suberosa</i>, an herbaceous vine, was one of twenty-nine non-native species catalogued.<br>• Researchers concluded that non-native birds play a vital role in dispersing the seeds of native and non-native plants.The student wants to compare the number of native and non-native species catalogued. Which choice most effectively uses relevant informational from the notes to accomplish this goal?",
+    "options": {
+      "A": "Seeds from <i>Leptecophylla tameiameiae</i> and <i>Passiflora suberosa</i> can be found in Oahu, Hawaii, but only the former plant is native.",
+      "B": "In 2019, researchers catalogued native and non-native plant seeds found in fecal samples from non-native birds.",
+      "C": "Most of the birds in Oahu, Hawaii, are non-native, and researchers have concluded that they play a vital role in seed dispersal.",
+      "D": "When cataloguing plant seeds found in bird fecal samples, researchers found more non-native seed species than native species."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 3,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The poem \"9 Haiku (for Freedom's Sisters)\" is by African American writer Sonia Sanchez.<br>• It was published in her 2010 poetry book entitled <i>Morning Haiku</i>.<br>• The poem is written as a sequence of nine haiku. • According to the book's publisher, Penguin Random House (PRH), the book \"celebrates the gifts of life and mourns the deaths of revered African American figures.\"<br>• According to Sanchez, she chose to write in the form of haiku because it helps \"maintaining memory and dignity.\"The student wants to provide an example of a poem from <i>Morning Haiku</i>. Which choice most effectively uses relevant information from the notes to accomplish this goal? Nháp:",
+    "options": {
+      "A": "The poem by Sanchez is written as a sequence of nine haiku.",
+      "B": "The 2010 poetry book <i>Morning Haiku</i> \"celebrates the gifts of life and mourns the deaths of revered African American figures.\"",
+      "C": "Included in Sanchez's poetry book <i>Morning Haiku</i> (2010), \"9 haiku (for Freedom's Sisters)\" is a poem written as a sequence of nine haiku.",
+      "D": "Sanchez chose to write in the form of the haiku because it helps \"maintain memory and dignity.\""
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 4,
+    "question": "While researching a topic, a student has taken the following notes:<br>• A river's stream length is the length of a line that follows along the river path.<br>• A river's valley length is the length of a straight line drawn from the beginning of the river to the end.<br>• The river's curviness, or sinuosity, is the ratio of the river's stream length to its valley length.<br>• This ratio is less than or equal to 1.5:1 in low-sinuosity rivers and greater than 1.5:1 in high-sinuosity rivers.<br>• The Embarras River in Canada has high sinuosity.<br>• The Luni River in India has low sinuosity.The student wants to compare the sinuosity of the Embarras and Luni rivers. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In both the Embarras and the Luni rivers, sinuosity is determined by comparing stream length to valley length.",
+      "B": "By comparing the stream lengths of the Embarras and Luni rivers to their valley lengths, one can calculate their sinuosity.",
+      "C": "The ratio of the Embarras River's stream length to its valley length is greater than 1.5:1, exceeding that of the Luni River.",
+      "D": "While the high-sinuosity Embarras River is located in Canada, the Luni River is in India."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 5,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Impact craters occur when a large object collides with Earth at high speed.<br>• Examples of such objects include comets and meteorites.<br>• Kelly West is an impact crater in Australia.<br>• Researchers have determined that it was formed more than 550 million years ago.<br>• The crater has a diameter of approximately 10 km.Which choice most effectively uses information from the given sentences to emphasize the size of the crater?",
+    "options": {
+      "A": "When a large object struck what is now Australia more than 550 million years ago, it created Kelly West, a massive crater measuring 10 km in diameter.",
+      "B": "Impact craters, like Kelly West in Australia, are formed when a massive object collides with Earth, creating depressions in the land.",
+      "C": "Long ago, a crater now known as Kelly West was created when a large object collided with Earth.",
+      "D": "Researchers have investigated the formation of Kelly West, an ancient impact crater measuring 10 km in diameter located in Australia."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 6,
+    "question": "• Vexillology is the study of flags.<br>• The flags of many countries include symbols like animals, plants, or landforms.<br>• These symbols often represent an aspect of the region's history, culture, or landscape. • The flag of Slovakia includes the Tatra, Mátra, and Fatra mountains.<br>• The flag of Kiribati includes a frigatebird.Which choice most effectively uses information from the given sentences to make and support a generalization about symbols on flags?",
+    "options": {
+      "A": "Vexillology is the study of flags; accordingly, vexillologists are interested in flags from around the world.",
+      "B": "Slovakia's flag includes the Tatra, Matra, and Fatra mountains, a symbol that is important to that country's national identity.",
+      "C": "Many countries feature symbols on their flags, and the study of these designs is known as vexillology.",
+      "D": "The flags of some countries include symbols of landforms; Slovakia's, for example, includes the Tatra, Mátra, and Fatra mountains."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 7,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Clovis First hypothesis proposes that ancient humans known as Clovis were the first to populate North America.<br>• The Clovis arrived around 13,000 years ago.<br>• Stone tools found at the Chiquihuite Cave site in Mexico date to approximately 26,000 years ago.<br>• These items support the idea that humans were present in North America before the Clovis population arrived.<br>• More than a dozen North American sites containing pre-Clovis items have been identified.The student wants to make and support a claim about human's arrival in North America. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "It has been claimed that the Clovis, arriving around 13,000 years ago, were the first human inhabitants of North America.",
+      "B": "The stone tools found at the Chiquihuite Cave site should not be overlooked: they have important implications for the Clovis First hypothesis.",
+      "C": "While the Clovis First hypothesis proposes that humans first arrived in North America around 13,000 years ago, humans had likely arrived before that time.",
+      "D": "Arriving about 13,000 years ago, the Clovis were likely not the first humans in North America; items from more than a dozen sites suggest that humans had arrived before that time."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 8,
+    "question": "• Marine biology is primarily the study of sea life.<br>• Mary Jane Rathbun was an American marine biologist born in 1860.<br>• She is known for her research on freshwater crabs.<br>• Ornithology is primarily the study of birds.<br>• Emilie Snethlage was a German-Brazilian ornithologist born in 1868.<br>• She is known for her research on Brazilian birds.Which choice most effectively uses information from the given sentences to emphasize a similarity between Rathbun and Snethlage?",
+    "options": {
+      "A": "The marine biologist Mary Jane Rathbun was born in 1860, but ornithologist Emilie Snethlage was born later, in 1868.",
+      "B": "Marine biology and ornithology are just two examples of the myriad fields in which scientists can specialize.",
+      "C": "Mary Jane Rathbun conducted research on freshwater crabs; Emilie Snethlage, by contrast, is known for her research on Brazilian birds.",
+      "D": "Like marine biologist Mary Jane Rathbun, ornithologist Emilie Snethlage dedicated her scientific career to the study of living organisms."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 9,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Freezers and other cooling technologies use chemical compounds called refrigerants to absorb heat and release cold air.<br>• When a refrigerant absorbs heat, it undergoes vaporization, changing from a liquid to a gas.<br>• When it cools, it undergoes condensation, changing from a gas to a liquid. • The refrigerant fluoromethane is a hydrofluorocarbon (HFC).<br>• HFCs are composed of the elements hydrogen, fluorine, and carbon.<br>• The refrigerant fluoromethane is a hydrofluorocarbon (HFC).<br>• HFCs are composed of the elements hydrogen, fluorine, and carbon.<br>Nháp:The student wants to describe the role of refrigerants in freezers. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Freezers can absorb heat and release cold air through vaporization and condensation. Used in freezers, refrigerants such as fluoromethane can change from a gas to a liquid and back.",
+      "B": "The refrigerant fluoromethane, used in freezers, is made up of hydrogen, fluorine, and carbon. Freezers use refrigerants like fluoromethane to absorb heat and release cold air.",
+      "C": "Used in freezers, refrigerants such as fluoromethane can change from a gas to a liquid and back.",
+      "D": "Freezers use refrigerants like fluoromethane to absorb heat and release cold air."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 10,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Modularity of mind is the notion that the mind is at least partly composed of innate neural structures (modules) that perform fast, necessary tasks.<br>• 1983: cognitive scientist Jerry A. Fodor hypothesized that low-level cognitive systems (e.g., perception, language) are modular.<br>• In Fodorian modularity, high-level systems (e.g., reasoning) are not modular.<br>• 2003: cognitive scientist Peter Carruthers proposed the massive modularity hypothesis (MMH).<br>• MMH expands modularity to include all cognitive systems.The student wants to compare Fodor's hypothesis with Carruthers's. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In considering some but not all cognitive systems modular, Fodorian modularity is not as expansive in its definition of modularity as MMH is.",
+      "B": "The hypotheses of Fodor and Carruthers differ in whether they consider low level cognitive systems, such as perception and language, modular.",
+      "C": "In 2003, Carruthers proposed the massive modularity hypothesis, disagreeing with Fodor's earlier hypothesis that the mind is composed of innate neural structures.",
+      "D": "Following Fodor's 1983 hypothesis, Carruthers proposed that modularity of mind includes all cognitive systems."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 11,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Most of the plant and bird species in Oahu, Hawaii, are non-native.<br>• In a 2019 study, researchers wanted to know what role non-native birds play in dispersing plant seeds in Oahu.<br>• Researchers catalogued plant seeds found in fecal samples from non-native birds.<br>• <i>Pipturus albidus</i>, a flowering shrub, was one of fifteen native species catalogued.<br>• <i>Hedychium gardnerianum</i>, an herbaceous vine, was one of twenty-nine non-native species catalogued.<br>• Researchers concluded that non-native birds play a vital role in dispersing the seeds of native and non-native plants.The student wants to present findings from the study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In a 2019 study, researchers found seeds from <i>Pipturus albidus</i> and <i>Hedychium gardnerianum</i> in the feces of non-native birds.",
+      "B": "Most plant species found in Oahu, Hawaii, like <i>Hedychium gardnerianum</i>, are non-native.",
+      "C": "To determine the role non-native birds play in plant seed dispersal, a 2019 study examined seeds found in bird fecal samples in Oahu, Hawaii.",
+      "D": "A 2019 study in Oahu, Hawaii, included the plant <i>Pipturus albidus</i> in its exploration of the role non-native birds play in seed dispersal."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 12,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The poem \"5 haiku (for Sarah Vaughan)\" is by African American writer Sonia Sanchez.<br>• It was published in her 2010 poetry book entitled <i>Morning Haiku</i>.<br>• The poem is written as a sequence of five haiku.<br>• According to the books publisher Penguin Random House (PRH, the book \"celebrates the gifts of life and mourns the deaths of revered African American figures.\"<br>• According to Sanchez. she chose to Write in the form of haiku because it helps \"maintain memory and dignity.\"The student wants to describe the format of \"5 haiku (for Sarah Vaughan).\" Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The poem \"5 haiku (for Sarah Vaughan)\" was published in the 2010 book <i>Morning Haiku</i>, which \"celebrates the gifts of life and mourns the deaths of revered African American figures.\"",
+      "B": "The poems in <i>Morning Haiku</i> (2010) are each written as a sequence of haiku.",
+      "C": "Sanchez chose the for used in the poem \"5 haiku (for Sarah Vaughan)\" because it helps \"maintain memory and dignity.\"",
+      "D": "The poem \"5 haiku (for Sarah Vaughan)\" is written as a sequence of five haiku."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 13,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Auteur theory is a view of filmmaking that positions the director as the primary author of a film.<br>• This now dominant theory was coined by film critic Andrew Sarris.<br>• In a 1963 rebuttal, film critic Pauline Kael argued that film authorship should be shared among screenwriters, directors, and others involved in the filmmaking process.<br>• In a 2006 book, film critic David Kipen proposed “schreiber theory.”<br>• Schreiber theory repositions the screenwriter as the primary author of a film.The student wants to compare Kipen's theory of film authorship with Sarris's. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Film critics Andrew Sarris and David Kipen hold the view that film authorship should be shared among those involved in the filmmaking process.",
+      "B": "Kipen's theory of film authorship contrasts with that of Kael, who famously argued against Sarris's auteur theory in 1963.",
+      "C": "In a 1963 rebuttal to Sarris's theory that a director is the primary author of a film, Kael proposed that screenwriters should instead be given sole authorship.",
+      "D": "In repositioning the screenwriter (not the director) as the primary author of a film, schreiber theory presents an alternative to the dominant auteur theory."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 14,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Mary Kang is a Korean American portrait photographer.<br>• She is based in New York City and in Austin, Texas.<br>• One of Kang's photographs features artist Dominique Fung.<br>• In the portrait, Fung is seated on the floor.<br>• Five of Fung's paintings are resting against the wall behind her.The student wants to describe where Fung is in the photograph to an audience already familiar with Kang and Fung. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Dominique Fung is in a photograph by Mary Kang, a portrait photographer based in New York City and Austin, Texas.",
+      "B": "Mary Kang is a photographer based in both New York City and Austin, Texas.",
+      "C": "In Kang's portrait of her, Fung is seated on the floor, with five of her paintings resting against the wall behind her.",
+      "D": "Five paintings by artist Dominique Fung can be seen in the background of Mary Kang's photograph."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 15,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Mohs scale of mineral hardness is a ten-point scale that orders minerals by hardness based on their ability to scratch other minerals.<br>• Minerals with larger numbers are harder than minerals with smaller numbers and can leave visible scratches on them.<br>• Minerals with smaller numbers are softer than minerals with larger numbers and cannot leave visible scratches on them.<br>• The mineral fluorite has a Mohs scale number of 4.<br>• The mineral orthoclase has a Mohs scale number of 6.<br>• The mineral corundum has a Mohs scale number of 9.The student wants to compare the hardness of fluorite and corundum. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The Mohs scale of mineral hardness can be used to order orthoclase, fluorite, and corundum by their ability to scratch other minerals.",
+      "B": "A mineral with a Mohs number of 6, like orthoclase, is harder than one with a Mohs number of 4, like fluorite.",
+      "C": "Corundum can leave visible scratches on fluorite, which means that corundum is harder than fluorite.",
+      "D": "Corundum can leave visible scratches on orthoclase, which is why corundum has a higher number than orthoclase on the Mors scale or mineral hardness."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 16,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Kepler's first law of planetary motion states that the orbit of a planet around the Sun is an ellipse.<br>• The law also states that, in an elliptical orbit, the object being orbited is one of the ellipse's foci.<br>• Kepler's laws of planetary motion also apply to natural satellites (e.g., moons).<br>• Umbriel is a moon of Uranus that orbits the planet in 4.14 Earth days on average.<br>• Umbriel's orbit is elliptical.The student wants to provide an explanation and example of Kepler's first law of planetary motion. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Umbriel's orbit of Uranus is elliptical, demonstrating Kepler's first law of planetary motion, which describes the elliptical orbits of planets but applies to moons as well.",
+      "B": "Kepler's first law of planetary motion states that the orbit of a planet around the Sun is an ellipse; for example, planetary satellites orbit their planets in an elliptical fashion.",
+      "C": "Kepler's first law of planetary motion, which describes the orbits of Uranus and other planets in the solar system, states that the object being orbited is one of the ellipse's foci.",
+      "D": "Uranus's moon Umbriel completes an orbit in 4.14 Earth days on average, a clear example of Kepler's first law of planetary motion, which describes the elliptical orbit of planets."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 17,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Zim Smith Mid-County Trail is located in New York.<br>• It is one of more than 2,000 disused railroad corridors in the US that have been converted into public trails since the 1960s.<br>• Such trails are known as rail trails. • The Union Pacific Railroad Trail in Nevada is parallel to an active railway, the Union Pacific Railroad.<br>• It is one of approximately 400 trails in the US that share a right of way with an active rail line.<br>• Such trails are known as rails-with-trails.The student wants to make a generalization about rails-with-trails. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In the US, trails have been constructed from disused railroad corridors as well as on property parallel to active rail lines.",
+      "B": "In the US, trails that share a right-of-way with an active rail line are less common than some other types of railway trails.",
+      "C": "The Union Pacific Railroad Trail in Nevada is one of approximately 400 US trails that share a right-of way with an active rail line.",
+      "D": "Since the 1960s, thousands of public trails in the US have been created from disused railroad corridors."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 18,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Mohs scale of mineral hardness is a ten-point scale that orders minerals by hardness based on their ability to scratch other minerals.<br>• Minerals with larger numbers are harder than minerals with smaller numbers and can leave visible scratches on them.<br>• Minerals with smaller numbers are softer than minerals with larger numbers and cannot leave visible scratches on them.<br>• The mineral calcite has a Mohs scale number of 3.<br>• The mineral apatite has a Mohs scale number of 5.<br>• The mineral topaz has a Mohs scale number of 8.The student wants to make a generalization about minerals. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Based on their Mohs scale numbers, topaz (8) is harder than apatite (5), and apatite is harder than calcite (3).",
+      "B": "Topaz can leave visible scratches on calcite, which is why topaz has a higher number than calcite on the Mohs scale of mineral hardness.",
+      "C": "Any mineral with a Mohs number of 8, like topaz, can scratch a mineral with a Mohs number of 5, like apatite.",
+      "D": "The Mohs scale can be used to order calcite, topaz, and apatite by their ability to scratch other minerals."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 19,
+    "question": "• Minor planets are astronomical objects that orbit the Sun but are neither planets nor comets.<br>• Astronomer Jane Luu has discovered many minor planets in her career.<br>• Alongside colleague David C. Jewitt, she discovered the minor planet (15836) 1995 DA2 on February 24, 1995.<br>• Alongside colleagues David C. Jewitt, Chadwick Trujillo, and K. Berney, she discovered the minor planet (24952) 1997 QJ4 on August 28, 1997.Which choice most effectively uses information from the given sentences to emphasize the discovery of (15836) 1995 DA2 to an audience already familiar with Jane Luu?",
+    "options": {
+      "A": "First there was the discovery of (15836) 1995 DA2 on February 24,1995, and then on August 28, 1997, Jane Luu discovered yet another minor planet with the help of her colleagues David C. Jewitt, Chadwick Trujillo, and K. Berney.",
+      "B": "Astronomer Jane Luu helped discover not only the minor planet (15836)1995 DA2 on February 24, 1995, but also (24952)1997 QJ4 on August 28, 1997.",
+      "C": "Jane Luu is an astronomer famous for her discovery of many minor planets in our solar system, including (15836) 1995 DA2.",
+      "D": "On February 24, 1995, Jane Luu and her colleague David C. Jewitt made the exciting discovery of the minor planet (15836)1995 DA2."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 20,
+    "question": "• The Music by Black Composers (MBC) project aims to inspire aspiring music students by archiving and sharing information about the music of Black classical composers.<br>• William Benjamin Cooper is a Black classical music composer included in MBC's Historic Composers Directory.<br>• He was born in 1920 and died in 1993.Which choice most effectively uses information from the given sentences to set up a discussion of Cooper's career for an audience already familiar with the MBC project?",
+    "options": {
+      "A": "While William Benjamin Cooper is considered a great composer, there are many more such composers included in the MBC Historic Composers Directory.",
+      "B": "The MBC project's Historic Composers Directory highlights Black classical composers of the past, such as William Benjamin Cooper (1920-1993), in order to inspire music students to become the classical composers of the future.",
+      "C": "Among the many talented figures included in the MBC project is classical music composer William Benjamin Cooper.",
+      "D": "Born in 1920, William Benjamin Cooper passed away in 1993, according to the MBC project."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 21,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Clovis First hypothesis proposes that ancient humans known as Clovis were the first to populate North America.<br>• The Clovis arrived around 13,000 years ago.<br>• Stone tools found at the Saltville site in Virginia date to approximately 16,000 years ago.<br>• These items support the idea that humans were present in North America before the Clovis population arrived.<br>• More than a dozen North American sites containing pre-Clovis items have been identified.The student wants to explain the implications of the discovery at the Saltville site. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "It is the contention of the Clovis First hypothesis that the Clovis, an ancient human population, were the first to inhabit North America, arriving around 13,000 years ago.",
+      "B": "Located in Virginia, Saltville is one of more than a dozen North American sites where pre-Clovis items have been discovered.",
+      "C": "The approximately 16,000-year-old stone tools found at Saltville, a site in Virginia, should not be overlooked: they have important implications for the Clovis First hypothesis.",
+      "D": "Contrary to the Clovis First hypothesis, the approximately 16,000-year-oldstone tools found at Saltville suggest that humans were in North America before the Clovis arrived."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 22,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Mohs scale of mineral hardness is a ten-point scale that orders minerals by hardness based on their ability to scratch other minerals.<br>• Minerals with larger numbers are harder than minerals with smaller numbers and can leave visible scratches on them.<br>• Minerals with smaller numbers are softer than minerals with larger numbers and cannot leave visible scratches on them.<br>• The mineral calcite has a Mohs scale number of 3.<br>• The mineral orthoclase has a Mohs scale number of 6.<br>• The mineral topaz has a Mohs scale number of 8.The student wants to compare the hardness of the three minerals. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Based on their Mohs scale numbers, topaz (8) is harder than orthoclase (6), and orthoclase is harder than calcite (3).",
+      "B": "Topaz can leave visible scratches on calcite, which is why topaz has a higher number than calcite on the Mohs scale of mineral hardness.",
+      "C": "A mineral with a Mohs number of 8, like topaz, is harder than one with a Mohs number of 6, like orthoclase.",
+      "D": "The Mohs scale of mineral hardness can be used to order orthoclase, calcite, and topaz by their ability to scratch other minerals."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 23,
+    "question": "While researching a topic, the student has taken the following notes:<br>• There are more than 500 National Wildlife Refuges (NWRs) across the United States.<br>• The Mason Neck NWR is a 2,276-acre area in Virginia, on the Atlantic coast.<br>• It was established to protect the endangered bald eagle.<br>• The Nestucca Bay NWR is a 457-acre area in Oregon, on the Pacific coast.<br>• It was established to protect the endangered Aleutian Canada goose.The student wants to provide an overview of the NWR program. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Both the Mason Neck NWR and the Nestucca Bay NWR were established to protect endangered species.",
+      "B": "Oregon's Nestucca Bay NWR was established to protect the endangered Aleutian Canada goose.",
+      "C": "One of more than 500 NWRs in the US, the Mason Neck NWR encompasses 2,276 acres in Virginia.",
+      "D": "The US's more than 500 NWRs protect endangered species from coast to coast."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 24,
+    "question": "While researching a topic, a student has taken the following notes:<br>• A river's stream length is the length of a line that follows along the river path.<br>• A river's valley length is the length of a straight line drawn from the beginning of the river to the end.<br>• The river's curviness, or sinuosity, is the ratio of the river's stream length to its valley length.<br>• Low-sinuosity rivers have a stream length 1-1.5 tines longer than their valley length, and high-sinuosity rivers have a stream length 1.5 or more times longer than their valley length.<br>• The Embarras River in Canada has high sinuosity.<br>• The Luni River in India has Low sinuosity.The student wants to compare the curviness of the two rivers. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The high-sinuosity Luni River in India is curvier than the low-sinuosity Embarras River in Canada.",
+      "B": "The Embarras River's ratio of stream length to valley length, also known as sinuosity, is greater than that of the Luni River.",
+      "C": "In both the Embarras and the Luni rivers, curviness is determined by comparing stream length to valley length.",
+      "D": "By comparing the stream lengths of the Embarras and Luni rivers to their valley lengths, one can calculate their curviness, or sinuosity."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 25,
+    "question": "While researching a topic, a student has taken the following notes:<br>• <i>Sheepshead Bay</i>is a 1935 color relief print by Japanese American artist Isami Doi.<br>• It features boats approaching a dock.<br>• Intaglio and relief are printmaking techniques in which an image is carved onto a printing block, covered in ink, and stamped onto paper.<br>• In intaglio printing, ink is applied to the grooved, carved portions of the block. • In relief printing, ink is applied to the raised, uncarved portions of the block.The student wants to contrast intaglio and relief printing. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Relief printing is intaglio's reverse: the ink is applied not to the carved grooves of the printing block but to its raised, uncarved portions.",
+      "B": "Relief printing, rather than intaglio, is the technique Doi used to depict boats approaching a dock in the 1935 work Sheepshead Bay.",
+      "C": "In contrast to relief printing, in which ink is applied to the uncarved portions of the block, intaglio printing uses the printing block to stamp the image onto paper.",
+      "D": "In both relief printing and intaglio, an image is carved onto a printing block, leaving grooves onto which ink is applied."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 26,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Most of the plant and bird species in Oahu, Hawaii, are non-native.<br>• In a 2019 study, researchers wanted to know what role non-native birds play in dispersing plant seeds in Oahu.<br>• Researchers catalogued plant seeds found in fecal samples from non-native birds.<br>• <i>Touchardia latifolia</i>, a flowering shrub, was one of fifteen native species catalogued.<br>• <i>Hedychium gardnerianum</i>, an herbaceous vine, was one of twenty-nine non-native species catalogued.<br>• Researchers concluded that non-native birds play a vital role in dispersing the seeds of native and non-native plants.The student wants to contrast the two plants. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In Oahu, Hawaii, seeds from <i>Touchardia latifolia</i> and <i>Hedychium gardnerianum</i> plants were found in the fecal samples of non-native birds.",
+      "B": "The plants <i>Touchardia latifolia</i> and <i>Hedychium gardnerianum</i> can be found in Oahu, Hawaii.",
+      "C": "<i>Touchardia latifolia</i>, a species of shrub, is native to Oahu, Hawaii, but <i>Hedychium gardnerianum</i>, a species of vine, is not.",
+      "D": "Most plant species found in Oahu, Hawaii, like <i>Hedychium gardnerianum</i>, are non-native."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 27,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Square Tower House is a former Ancestral Puebloan settlement in southwestern Colorado that was inhabited from approximately 1200-1300 CE.<br>• It contained elaborate multistory buildings primarily made of adobe and stone.<br>• The Ancestral Puebloan civilization (approximately 1200 BCE-1600 CE) was the precursor of modern Pueblo tribal nations.<br>• These modern nations include Zuni Pueblo and Isleta Pueblo.<br>• Buildings in Zuni Pueblo and Isleta Pueblo often incorporate traditional elements, such as adobe and stone, alongside more contemporary elements.The student wants to connect Square Tower House to modern-day Pueblo buildings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Modern-day Pueblo buildings, such as those in Zuni Pueblo and Isleta Pueblo, incorporate elements that wouldn't have been found in Square Tower House.",
+      "B": "The Ancestral Puebloan settlement of Square Tower House was built with adobe and stone, materials still used in the buildings of Zuni Pueblo and Isleta Pueblo.",
+      "C": "The elaborate buildings of Square Tower House in southwestern Colorado incorporate both traditional and modern-day elements in their design.",
+      "D": "Square Tower House, located in southwestern Colorado, was inhabited from approximately 1200-1300 CE, but its buildings aren't actively occupied today."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 28,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Element abundance is a relative measure of the occurrence of a chemical element in a given environment.<br>• An element's relative abundance can be expressed as a mass fraction, mole fraction, or volume fraction.<br>• Mass fraction is the ratio of an element's mass to the combined mass of all elements in a given environment.<br>• The mass fraction of calcium (Ca) is 17,100 parts per million (ppm), or 1.71%, on Earth.<br>• The mass fraction of potassium (k) is 160 ppm, or 0.016%, on Earth.The student wants to specify an element's relative abundance on Earth. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Mass fraction, mole fraction, and volume fraction can all be used to express an element's relative abundance in a given environment.",
+      "B": "Expressed as a mass fraction, the relative abundance of potassium on Earth is 160 ppm, or 0.016%.",
+      "C": "The relative abundance of the element potassium on Earth can be expressed in three different ways.",
+      "D": "On Earth, the mass fraction of potassium is greater than that of calcium."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 29,
+    "question": "• The Music by Black Composers (MBC) project aims to inspire aspiring music students by archiving and sharing information about the music of Black classical composers.<br>• Logie Wright is a Black classical music composer included in MBC's Historic Composers Directory.<br>• He was born in 1927 and died in 2001.Which choice most effectively uses information from the given sentences to set up a discussion of Wright's career for an audience already familiar with the MBC project?",
+    "options": {
+      "A": "Among the many talented figures included in the MBC project is classical music composer Logie Wright.",
+      "B": "The MBC project's Historic Composers Directory highlights Black classical composers of the past, such as Logie Wright (1927-2001), in order to inspire music students to become the classical composers of the future.",
+      "C": "While Logie Wright is considered a great composer, there are many more such composers included in the MBC Historic Composers Directory.",
+      "D": "Born in 1927, Logie Wright passed away in 2001, according to the MBC project."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 30,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The James River National Wildlife Refuge (NWR) is a protected natural area in Virginia.<br>• It encompasses 4,147 acres.<br>• It was established to safeguard the habitat of the bald eagle, an endangered species.<br>• There are restrictions on human activities in the James River NWR.<br>• The James River NWR is managed by the US Fish &amp; Wildlife Service.The student wants to explain the original purpose of the James River NWR. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The James River NWR is a protected natural area encompassing 4,147 acres; human activities are restricted there.",
+      "B": "The James River NWR was established to safeguard the habitat of the endangered bald eagle.",
+      "C": "Home to the bald eagle, the James River NWR is located in Virginia, where it encompasses 4,147 acres.",
+      "D": "Virginia's James River NWR is a protected natural area managed by the US Fish &amp; Wildlife Service."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 31,
+    "question": "While researching a topic, a student has taken the following notes:<br>• <i>Morning Haiku</i> (2010) is a book of poetry by African American poet Sonia Sanchez.<br>• Each poem in the book is a sequence of haiku.<br>• According to the book's publisher, Penguin Random House, the book \"celebrates the gifts of life and mourns the deaths of revered African American figures.\"<br>• The poem \"5 haiku (for Brother Damu)\" is written as a sequence of five haiku.<br>• The poem \"15 haiku (for Toni Morrison)\" is written as a sequence of fifteen haiku.The student wants to contrast the number of haiku in each poem. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The poems in <i>Morning Haiku</i> celebrate the lives or mourn the deaths of \"revered African American figures,\" according to the book's publisher, Penguin Random House.",
+      "B": "The poem \"5 haiku (for Brother Damu)\" consists of five haiku, whereas the poem \"15 haiku (for Toni Morrison)\" consists of fifteen.",
+      "C": "While \"5 haiku (for Brother Damu)\" is about activist Brother Damu, \"15 haiku (for Toni Morrison)\" is about writer Toni Morrison.",
+      "D": "Both \"5 haiku (for Brother Damu)\" and \"15 haiku (for ToniMorrison)\" can be found in Sanchez's 2010 collection <i>Morning Haiku.</i>"
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 32,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The United States has designated more than 500 areas National Wildlife Refuges (NWRs).<br>• Some NWRs were established specifically to protect endangered species.<br>• The St. Johns NWR is a 6,255-acre area in Florida, on the Atlantic coast.<br>• It was established to protect the endangered dusky seaside sparrow.<br>• The Bitter Creek NWR is a 14,054-acre area in California, on the Pacific coast.<br>• It was established to protect the endangered California condor.The student wants to contrast the two NWRs. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Some NWRs were established specifically to protect endangered species such as the California condor.",
+      "B": "Both the St. Johns NWR and the Bitter Creek NWR were established to protect endangered species.",
+      "C": "While the St. Johns NWR is in Florida, on the Atlantic coast, the Bitter Creek NWR is in California, on the Pacific coast.",
+      "D": "The US has designated more than 500 areas NWRs, including the St. Johns NWR in Florida."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 33,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Element abundance is a relative measure of the amount of a chemical element in a given environment.<br>• Abundance can be expressed as a mass fraction.<br>• A mass fraction is the ratio of the total mass of an element to the combined mass of all elements in a given environment. • The mass fraction of magnesium (Mg) on Earth is 154,000 parts per million(ppm).<br>• The mass fraction of zinc (Zn) on Earth is 40 ppm.The student wants to specify the total mass of Earth's magnesium relative to that of all elements. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Magnesium's abundance on Earth is greater than zinc's, as reflected by magnesium's higher mass fraction.",
+      "B": "Magnesium's abundance can be expressed by a mass fraction, a measure of the element's mass relative to that of all elements on Earth.",
+      "C": "The mass fraction of magnesium on Earth is 154,000 ppm.",
+      "D": "Magnesium's mass relative to the combined mass of all elements on Earth is 40 ppm."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 34,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Kepler's first law of planetary motion states that the orbit of a planet around the Sun is an ellipse.<br>• The law also states that, in an elliptical orbit, the object being orbited is one of the ellipse's foci.<br>• Kepler's laws of planetary motion also apply to natural satellites (e.g., moons).<br>• Europa is a moon of Jupiter that orbits the planet in 3.55 Earth days on average.<br>• Europa's orbit is elliptical.The student wants to provide an explanation and example of Kepler's first law of planetary motion. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Kepler's first law of planetary motion, which describes the orbits of Jupiter and other planets in the solar system, states that the object being orbited is one of the ellipse's foci.",
+      "B": "Jupiter's moon Europa completes an orbit in 3.55 Earth days on average, a clear example of Kepler's first law of planetary motion, which describes the elliptical orbit of planets.",
+      "C": "Kepler's first law of planetary motion states that the orbit of a planet around the Sun is an ellipse; for example, planetary satellites orbit their planets in an elliptical fashion.",
+      "D": "Europa's orbit of Jupiter is elliptical, demonstrating Kepler's first law of planetary motion, which describes the elliptical orbits of planets but applies to moons as well."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 35,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Mohs scale of mineral hardness is a ten-point scale that orders minerals by hardness based on their ability to scratch other minerals.<br>• Minerals with larger numbers are harder than minerals with smaller numbers and can leave visible scratches on them.<br>• Minerals with smaller numbers are softer than minerals with larger numbers and cannot leave visible scratches an them.<br>• The mineral fluorite has a Mohs scale number of 4.<br>• The mineral orthoclase has a Mohs scale number of 6.<br>• The mineral corundum has a Mohs scale number of 9.The student wants to emphasize orthoclase's Mohs scale number. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In the Mohs scale of mineral hardness, corundum (9) is ranked higher than fluorite (4).",
+      "B": "Orthoclase has a Mohs scale number of 6, which means that it is harder than fluorite (4) but softer than corundum (9).",
+      "C": "Orthoclase, fluorite, and corundum can be ordered by their ability to leave visible scratches on other minerals.",
+      "D": "Corundum, which has a Mohs scale number of 9, can scratch both fluorite and orthoclase."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 36,
+    "question": "While researching a topic, a student has taken the following notes: • <i>Save Me</i> is a 2018 sculpture by American artist Olivia Steele.<br>• It is a pink neon sign that spells out the title phrase.<br>• Neon signs became popular with advertisers in the 1920s and began to decline in popularity in the 1960s.<br>• Neon signs became popular with artists in the 1960s and continue to be popular today.<br>• Writer Sarah Archer says, \"[Neon signs] must be made by hand because there's no cost-effective way to mass-produce them.\"<br>Nháp:The student wants to connect the sculpture to the history of neon in art. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Neon signs like <i>Save Me</i> are popular with advertisers and artists alike, though they must, as Archer notes, be made by hand, as they cannot be easily mass-produced.",
+      "B": "With <i>Save Me</i>, Steele joins the decades-long lineage of artists who have helped make neon a popular artistic medium since the 1960s.",
+      "C": "Continuing from the 1920s to today, neon lighting has been a popular material, both as an advertising tool and an artistic medium.",
+      "D": "The pink neon sign <i>Save Me</i> nods to the rich history of a material whose artistic popularity has long been in decline."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 37,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Tlaxcoapan is a municipality in the state or Hidalgo, Mexico.<br>• Municipalities are governmental regions responsible for providing many public services to their residents.<br>• One service they provide is street lighting.<br>• Tlaxcoapan covers an area of roughly 42 km<sup>2</sup>.<br>• Hidalgo is divided into 84 municipalities.<br>Nháp:The student wants to emphasize the size of Tlaxcoapan. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Providing street lighting is just one example of the public services that municipalities provide.",
+      "B": "The municipality of Tlaxcoapan in Hidalgo, Mexico, covers an area of roughly 42 km<sup>2</sup>.",
+      "C": "Tlaxcoapan is one of 84 governmental regions, known as municipalities, across Hidalgo.",
+      "D": "Tlaxcoapan—a governmental region in the state of Hidalgo, Mexico—provides many public services to its residents."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 38,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The United States has designated more than 500 areas National Wildlife Refuges (NWRs).<br>• Some NWRs were established specifically to protect endangered species.<br>• The Crocodile Lake NWR is a 6,686-acre area in Florida.<br>• It was established to protect the endangered American crocodile.<br>• The Pearl Harbor NWR is a 61-acre area in Hawaii.<br>• It was established to protect the endangered Hawaiian stilt.<br>Nháp:The student wants to emphasize a similarity between the two NWRs. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Both the Crocodile Lake NWR and the Pearl Harbor NWR were established to protect endangered species.",
+      "B": "Some NWRs, such as Hawaii's Pearl Harbor were established specifically to protect endangered species.",
+      "C": "While the Crocodile Lake NWR extends across a 6,686-acre area, the Pearl Harbor NWR encompasses only 61 acres.",
+      "D": "The US has designated more than 500 areas NWRs, including the Crocodile Lake NWR in Florida."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 39,
+    "question": "While researching a topic, a student has taken the following notes: • Felipe Posada (pseudonym The Invisible Realm) is a New York City-based artist who specializes in the form of art known as surrealist collage.<br>• Manifestation of the unconscious mind is a central aspect of surrealist collage.<br>• Irrational juxtaposition of disparate elements is a central aspect of surrealist collage.<br>• Posada's <i>Synchronicity</i> irrationally juxtaposes images of a well-dressed man, a clouded mountain range, and a doorway to the stars.<br>• Posada: \"My art is a journey through the invisible realm—a space where intuition, memories, visions, and dreams are free to take visual form.\"The student wants to provide a specific example of irrational juxtaposition in surrealist collage. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Images of a well-dressed man, a clouded mountain range, and a doorway to the stars are juxtaposed irrationally in the surrealist collage piece <i>Synchronicity</i> by artist Felipe Posada.",
+      "B": "The irrational juxtaposition of disparate elements in Felipe Posada's art invokes \"a space where intuition, memories, visions, and dreams are free to take visual form.\"",
+      "C": "<i>Synchronicity</i> by artist Felipe Posada is an example of surrealist collage, a form in which irrational juxtaposition is a central aspect.",
+      "D": "Surrealist collage, such as Felipe Posada's <i>Synchronicity</i>, manifests the unconscious mind and irrationally juxtaposes disparate elements."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 40,
+    "question": "• The South Sudan Workers Trade Union Federation (SSWTUF) is a national union federation for the African nation of South Sudan.<br>• It helps improve conditions for workers in that nation.<br>• ITUC-Africa is a regional union federation that represents national union federations across Africa.<br>• It represents the SSWTUE.Which choice most effectively uses information from the given sentences to explain the purpose of national union federations?",
+    "options": {
+      "A": "The SSWTUF is a national union federation in Africa.",
+      "B": "National union federations, such as the SSWTUF, work to improve conditions for workers in their member nations.",
+      "C": "The SSWTUF is one of the national union federations represented by ITUC-Africa.",
+      "D": "Regional union federations like ITUC-Africa represent the national union federations in a specific area."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 41,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Niger River is the third longest river in<br>• It ranks No. 14 among the longest rivers in the world.<br>• It is 4,200 kilometers long.<br>• The Indus River is the ninth longest river in Asia.<br>• It ranks No. 19 among the longest rivers in the world.<br>• It is 3,610 kilometers long.The student wants to emphasize the different locations of the two rivers. which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The Indus River is 3,610 kilometers long.",
+      "B": "The Niger River is in Africa, whereas the Indus River is located in Asia.",
+      "C": "The Niger River ranks No. 14 among the longest rivers in the world.",
+      "D": "At 4,200 kilometers long, the Niger River is the third longest in Africa."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 42,
+    "question": "• In a 2003 study, Alexander and Schrag tested the effect of plant litter on seedling emergence in a grassland setting.<br>• The test site was a mesic grassland in a dry midlatitude climate in the United States. • The researchers found that in these environmental conditions the presence of plant litter had a positive effect on seedling emergence.<br>• Seedling emergence is when a seedling sprouts above ground and begins photosynthesis.<br>Nháp:Which choice most effectively uses information from the given sentences to present the study's findings to an audience already familiar with the concept of seedling emergence?",
+    "options": {
+      "A": "The findings of Alexander and Schrag's study were published in 2003. ?",
+      "B": "In a 2003 study by Alexander and Schrag, plant litter was found to have a positive effect on seedling emergence, which is when a seedling sprouts and begins photosynthesis.",
+      "C": "The effect of plant litter, which includes dead leaves and other plant matter, on seedling emergence has been the subject of scientific study.",
+      "D": "Alexander and Schrag found that in a mesic grassland and a dry midlatitude climate the presence of plant litter had a positive effect on seedling emergence."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 43,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Most of the plant and bird species in Oahu, Hawaii, are non-native.<br>• In a 2019 study, researchers wanted to know what role non-native birds play in dispersing plant seeds in Oahu.<br>• Researchers catalogued plant seeds found in fecal samples from non-native birds.<br>• <i>Pipturus albidus</i>, a flowering shrub, was one of fifteen native species catalogued.<br>• <i>Paederia foetida</i>, a woody vine, was one of twenty-nine non-native species catalogued.<br>• Researchers concluded that non-native birds play a vital role in dispersing the seeds of native and non-native plants.The student wants to emphasize a difference between the two plants. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Most plant species found in Oahu, Hawaii, like <i>Paederia foetida</i>, are non-native.",
+      "B": "A 2019 study catalogued plant seeds found in bird fecal samples in Oahu, Hawaii, to determine what role non-native birds play in seed dispersal.",
+      "C": "Seeds from <i>Pipturus aibidus</i> and <i>Paederia foetida</i> plants were found in the fecal samples of non-native Hawaiian birds, according to a 2019 study.",
+      "D": "Though <i>Pipturus albidus</i> and <i>Paederia foetida</i> can both be found in Oahu, Hawaii, only the former plant is native."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 44,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Digital Light Synthesis (DLS) is a form of additive manufacturing that utilizes light to rapidly cure liquid resin into high-quality, 3D objects.<br>• Step 1: Ultraviolet (UV) light images are projected up into a pool of liquid resin, where the object's first layer takes shape.<br>• Step 2: The partially cured resin object is raised, leaving a thin space (a \"dead zone\") beneath it for oxygen and liquid resin to flow through.<br>• Step 3: The UV light passes through the dead zone—maintaining the flow of resin—and partially cures additional layers of the object.<br>• Step 4: When the resin object is complete, it is baked in an oven to complete the curing.<br>Nháp:The student wants to describe how DLS cures 3D objects. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "DLS cures 3D objects by passing through a \"dead zone,\" adding layers to the object, then curing the object in an oven.",
+      "B": "In DLS, UV light is projected into layers of liquid resin until the resin solidifies and passes through a \"dead zone,\" wherein the curing is completed.",
+      "C": "In DLS, UV light images are projected into a liquid resin pool to cure a 3D object layer by layer; once solidified, the object is baked in an oven.",
+      "D": "DLS is a form of additive manufacturing that creates a \"dead zone\" in which UV light solidifies layer by layer before being baked in an oven, creating a high-quality, 3D object."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 45,
+    "question": "While researching a topic, a student has taken the following notes:<br>• <i>Bread</i> is a 1968 black-and-white linocut print by Black American artist Elizabeth Catlett.<br>• It features a young girl eating a slice of bread.<br>• Relief printing is a technique in which an image is first carved onto a printing block made of wood, rubber, or other materials.<br>• The block is then painted and stamped onto a print surface.<br>• Lino cutting is a type of relief printing that uses linoleum tile as the printing block.The student wants to describe the process of relief printing. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Relief printing is a technique that can use wood, rubber, and other materials as the printing block, not just linoleum tile.",
+      "B": "Catlett used a relief printing technique called lino cutting, carving an image onto linoleum tile.",
+      "C": "Catlett used relief printing to create the 1968 linocut <i>Bread</i>.",
+      "D": "In relief printing, an image is carved onto a printing block, which is then painted and pressed onto a print surface."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 46,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Usually, a country's capital is also its largest city by population.<br>• The capital of the Philippines is Manila.<br>• Its largest city by population is Quezon City.<br>• The capital of Liechtenstein is Vaduz.<br>• Its largest city by population is Schaan.The student wants to emphasize a similarity between the two countries. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In both the Philippines and Liechtenstein, the capital is not the country's most populous city.",
+      "B": "While the most populous city in the Philippines is Quezon City, the most populous city in Liechtenstein is Schaan.",
+      "C": "The most populous city in the Philippines is Quezon city, but the country's capital is Manila.",
+      "D": "The capital of the Philippines is Manila; the capital of Liechtenstein is Vaduz."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 47,
+    "question": "While researching a topic, a student has taken the following notes:<br>• India Arie is an African American singer and songwriter.<br>• The media outlet BBC Music has described her music as a \"blend of hip hop, soul and folk [that is] as subtle as it [is] inspired.\"<br>• Her acclaimed albums feature many talented musi<br>• Judeth Insel played viola on her first studio album, <i>Acoustic Soul</i> (2001).<br>• David Davidson played violin on her second studio album, <i>Voyage to India</i> (2002).The student wants to emphasize a similarity between Judeth Insel and David Davidson. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Judeth Insel played on India Arie's first studio album, <i>Acoustic Soul</i>, which was released one year before her album <i>Voyage to India</i>.",
+      "B": "<i>Acoustic Soul</i> and <i>Voyage to India</i>, released in 2001 and 2002, respectively, are albums by singer and songwriter India Arie.",
+      "C": "Although both musicians have played on India Arie albums, Judeth Insel played viola, whereas David Davidson played violin.",
+      "D": "Judeth insel and David Davidson both lent their musical talents to albums by India Arie in the early 2000s."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 48,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Merle Oberon (1911-1979) was an actress born in Mumbai (then known as Bombay), India.<br>• She was of Indian, Maori, and Irish heritage.<br>• She was the first Indian-born actress to be nominated for an Academy Award.<br>• Early in her career, she played many nameless, uncredited roles, such as her role in <i>Alf's Button</i> (1930).<br>• Later, she played many named, credited roles, such as Marjorie Ismay in <i>Forever and a Day</i> (1943).The student wants to make and support a generalization about Merle Oberon's early career. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "<i>Alf's Button</i> (1930) was released early in Merle Oberon's career, whereas <i>Forever and a Day</i> (1943) came out later.",
+      "B": "Merle Oberon wasn't even listed in the credits of some of her early films, such as <i>Alf's Button</i> (1930), where she played a nameless, uncredited role.",
+      "C": "<i>Alf's Button</i> and <i>Forever and a Day</i> are both films that include Merle Oberon, the first Indian-born actress to be nominated for an Academy Award.",
+      "D": "In <i>Alf's Button</i> (1930), actress Merle Oberon played a nameless, uncredited role."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 49,
+    "question": "• Cinematographers work with cameras and lighting.<br>• They help translate film directors' ideas into visual images.<br>• <i>Solo: A Sar wars Story</i> (2018) was directed by Ron Ilonward.<br>• Bradford Young was the film's cinematographer.Which choice most effectively uses information from the given sentences to provide an example of a film Young worked on?",
+    "options": {
+      "A": "In filmmaking, directors work with others to translate their ideas into the visual images that we encounter on the screen.",
+      "B": "Cinematographer Bradford Young and director Ron Iloward have worked together.",
+      "C": "One example of Bradford Young's work as a cinematographer is the 2018 film <i>Solo: A Star Wars Story.</i>",
+      "D": "As cinematographer, Bradford Young works with cameras and lighting to translate the film director's ideas into visual images."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 50,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Arabic word \"dinar\" comes from the Latin word \"denarius.\"<br>• Today, nearly a dozen different national currencies are referred to as \"dinars.\"<br>• Bahrain's currency is known as the Bahraini dinar.The student wants to provide an example of a country that uses the word \"dinar\" in the name of its currency. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The Latin word \"denarius\" is the origin of the Arabic word \"dinar.\"",
+      "B": "Today, several countries use the word \"dinar\" in naming their currencies.",
+      "C": "Bahrain uses the Bahraini dinar as its national currency.",
+      "D": "Bahrain does not refer to its currency by the Latin word \"denarius."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 51,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The ratio of the total mass of an element to the combined mass of all elements in a given environment is called the mass fraction. • The mass fraction of chromium (Cr) on Earth is 4,700 parts per million (ppm).<br>• This indicates that the relative abundance of chromium on Earth is 0.47%.<br>• The ratio of the total number of atoms of an element to the total number of all atoms in a given environment is called the mole fraction.<br>• The mole fraction of chromium on Earth is 2,300,000 parts per billion (ppb).<br>• This indicates that the relative abundance of chromium on Earth is 0.23%.The student wants to emphasize a similarity between mass fraction and mole fraction. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "On Earth, the mass fraction of chromium is 4,700 ppm, or 0.47%, and the mole fraction is 2,300,000 ppb, or 0.23%.",
+      "B": "While mass fraction is a measure of relative mass and mole fraction is a measure of relative atom count, both indicate the relative abundance of elements on Earth.",
+      "C": "Both mass and mole fraction express the relative abundance of chromium on Earth as a ratio of the total mass of chromium to the combined mass of all atoms.",
+      "D": "The mass fraction of chromium indicates its relative mass; in addition, the element's mole fraction indicates the relative number of chromium atoms."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 52,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The English word \"dollar\" comes from the German word \"thaler.\"<br>• Today, more than twenty different national currencies are referred to as \"dollars.\"<br>• Kiribati's currency is known as the Kiribati dollar.The student wants to provide an example of a country that uses the word \"dollar\" in the name of its currency. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Kiribati uses the Kiribati dollar as its nation currency.",
+      "B": "Kiribati does not refer to its currency by the German word \"thaler.\"",
+      "C": "The German word \"thaler\" is the origin of the English word \"dollar.\"",
+      "D": "Today, many countries use the word \"dollar\" in naming their currencies."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 53,
+    "question": "While researching a topic, a student has taken the following notes:<br>• In botany, strawberries (<i>Fragaria ananassa</i>) are classified as fruits.<br>• In botany, green beans (<i>Phaseolus vulgaris</i>) are classified as fruits.<br>• Green beans are commonly considered vegetables because they taste savory.<br>• Strawberries are commonly considered fruits because they taste sweet.The student wants to emphasize a similarity between strawberries and green beans. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Unlike strawberries, green beans taste savory.",
+      "B": "In botany, strawberries (<i>Fragaria ananassa</i>) and green beans (<i>Phaseolus vulgaris</i>) are both classified as fruits.",
+      "C": "While strawberries are commonly considered fruits, green beans are commonly considered vegetables.",
+      "D": "Strawberries, which are botanically classified as fruits, taste sweet and thus are commonly considered fruits."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 54,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Francis Halzen is a Belgian particle physicist.<br>• Particle physicists study subatomic particles.<br>• Neutrinos are some of the least understood subatomic particles. • Neutrinos were first discovered in the mid-twentieth century.<br>• Halzen is known for his discovery of high-energy astrophysical neutrinos.The student wants to provide an example of a particle physicist whose research focuses on neutrinos. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The research done on high-energy astrophysical neutrinos exemplifies the work particle physicists do to advance our understanding of subatomic particles.",
+      "B": "By studying high-energy astrophysical neutrinos—to name just one example—particle physicists can learn more about neutrinos.",
+      "C": "Particle physicist Francis Halzen is known for his discovery of high-energy astrophysical neutrinos.",
+      "D": "Neutrinos are a type of subatomic particle that particle physicists are still trying to understand."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 55,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Reaching the <i>New York Times</i> (NYT) Best Sellers list is a coveted achievement among authors.<br>• Kwame Alexander and Terry McMillan are Black authors who have reached the NYT Best Sellers list.<br>• <i>The Crossover</i> is a children's book by Kwame Alexander.<br>• It reached the NYT Best Sellers list on August 27, 2017.<br>• <i>Waiting to Exhale</i> is a novel by Terry McMillan.<br>• It reached the NYT Best Sellers list on August 2, 1992.Which choice most effectively uses information from the given sentences to introduce <i>The Crossover</i> to a new audience?",
+    "options": {
+      "A": "The NYT Best Sellers list once included Kwame Alexander's <i>The Crossover</i>.",
+      "B": "The children's book <i>The Crossover</i> made the NYT Best Sellers list on August 27, 2017; the novel <i>Waiting to Exhale</i> made this list on August 2, 1992.",
+      "C": "Kwame Alexander is the author of the NYT best-selling children's book <i>The Crossover</i>.",
+      "D": "<i>The Crossover</i> is an NYT best-selling children's book by author Kwame Alexander."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 56,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Sydney Opera House was designed by Jorn Utzon.<br>• It was completed in 1973.<br>• The Geodesic Dome for Expo '67 was designed by Buckminster Fuller.<br>• It was completed in 1967.<br>• They are famous examples of modern architecture.Which choice most effectively uses information from the given sentences to emphasize the order in which the two works were completed?",
+    "options": {
+      "A": "Though completed years apart, both the Sydney Opera House and the Geodesic Dome for Expo'67 are considered examples of modern architecture.",
+      "B": "Designed by Jorn Utzon and completed in 1973, the Sydney Opera House stands as a famous example of modern architecture.",
+      "C": "Finished in 1973, the Sydney Opera House was completed after the Geodesic Dome for Expo '67, which was finished in 1967.",
+      "D": "The Sydney Opera House and the Geodesic Dome for Expo '67 are the respective works of Jorn Utzon and Buckminster Fuller."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 57,
+    "question": "While researching a topic, a student has taken the following notes:<br>• A wind farm uses turbines to convert wind energy into electrical power.<br>• A wind farm's maximum electrical output is called its nameplate capacity.<br>• Hallett Wind Farm is located in Hallett, Australia.<br>• Its nameplate capacity is 351 megawatts.Which choice most effectively uses information from the given sentences to emphasize Hallett Wind Farm's nameplate capacity?",
+    "options": {
+      "A": "Hallett Wind Farm in Hallett, Australia, has a nameplate capacity of 351 megawatts.",
+      "B": "Wind farms like Hallett Wind Farm harness the power of wind, which they convert into electricity.",
+      "C": "Hallett, Australia, is home to Hallett Wind Farm.",
+      "D": "Nameplate capacity is another name for a wind farm's maximum electrical output."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 58,
+    "question": "While researching a topic, a student has taken the following notes:<br>• A soundscape refers to the sounds heard in a specific place.<br>• The Japanese Ministry of the Environment made a list of 100 soundscapes of Japan.<br>• Each soundscape on the list was selected for its cultural significance to Japan.<br>• The sound of black-tailed gulls at Hachinohe Port in Aomori Prefecture is on the list.<br>• Aomori Prefecture is on northern Honshu Island, Japan.The student wants to specify where a soundscape of cultural significance to Japan can be heard. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The sound of black-tailed gulls was included on a list of 100 soundscapes.",
+      "B": "The soundscape was selected by the Japanese Ministry of the Environment for its cultural significance to Japan.",
+      "C": "The soundscape included the sounds heard in a specific place.",
+      "D": "The sound of black-tailed gulls at Hachinohe Port can be heard in Aomori Prefecture on northern Honshu Island, Japan."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 59,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Carbon can exist in several distinct structural forms called allotropes.<br>• Graphite is a carbon allotrope.<br>• Graphite is composed of stacked graphene sheets.<br>• Each graphene sheet is composed of carbon atoms arranged in a flat honeycomb pattern.<br>• Carbon nanotubes are carbon allotropes.<br>• They are composed of one or more graphene sheets wrapped into a cylindrical shape.The student wants to emphasize a difference between carbon nanotubes and graphite. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Composed of sheets wrapped into a cylindrical shape, carbon nanotubes contrast with graphite, a carbon allotrope composed of graphene sheets.",
+      "B": "Graphite and carbon nanotubes are allotropes composed of stacked or wrapped graphene sheets, but carbon can exist in several distinct structural forms.",
+      "C": "Unlike carbon nanotubes, which are composed of sheets of carbon atoms arranged in a flat honeycomb pattern, graphite is cylindrical carbon allotrope.",
+      "D": "The graphene sheets in graphite are stacked, whereas in carbon nanotubes, they form a cylinder."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 60,
+    "question": "While researching a topic, a student has taken the following notes:<br>• In a 2010 study, researchers Katrin Heer, Larissa Albrecht, and Elisabeth K.V. Kalko wanted to explore the effects of ingestion by bats on the germination of <i>Ficus obtusifolia</i> seeds in Panama.<br>• The team of researchers tested 120 <i>Ficus obtusifolia</i> seeds that had been ingested by Jamaican fruit bats.<br>• Of these, 111 seeds (93%) germinated. • As a control, K. Heer et al. tested 120 <i>Ficus obtusifolia</i>seeds that had not been ingested by Jamaican fruit bats.<br>• Of these, 116 seeds (97%) germinated.The student wants to describe the study's research methodology. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "In the study, a lower percentage of <i>Ficus obtusifolia</i> seeds ingested by bats germinated than those that had not been ingested by bats.",
+      "B": "The team of researchers tested the germination of 120 <i>Ficus obtusifolia</i> seeds that had been ingested by Jamaican fruit bats and 120 <i>Ficus obtusifolia</i> seeds that had not been ingested.",
+      "C": "K. Heer et al. wanted to explore the effects of Jamaican fruit bats' ingestion on <i>Ficus obtusifolia</i>seed germination.",
+      "D": "Research by K. Heer et al. revealed that 111 of 120—that is, 93%—of the <i>Ficus obtusifolia</i> seeds that had been ingested by Jamaican fruit bats."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 61,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Merle Oberon (1911-1979) was an actress born in Mumbai (then known as Bombay), India.<br>• She was of Indian, Maori, and Irish heritage.<br>• She was the first Indian-born actress to be nominated for an Academy Award.<br>• Early in her career, she played many nameless, uncredited roles, such as her role in <i>The Three Passions</i> (1928).<br>• Later she played many named, credited roles, such as Empress Josephine in <i>Désirée</i> (1954).The student wants to emphasize a similarity between the two films. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "<i>The Three Passions</i> and <i>Désirée</i> are both films that include Merle Oberon, the first Indian-born actress to be nominated for an Academy Award.",
+      "B": "<i>The Three Passions</i> (1928) was released early in actress Merle Oberon's career, whereas <i>Désirée</i> (1954) came out later.",
+      "C": "In <i>The Three Passions</i> (1928), actress Merle Oberon played a nameless, uncredited role; however, in <i>Désirée</i> (1954), she played a credited role—that of Empress Josephine.",
+      "D": "Early in her career, Merle Oberon wasn't listed in some film credits, such as the credits for the film <i>The Three Passions</i>, where she played a nameless, uncredited role."
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 62,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Linguistic typologists classify and compare languages according to their structural features.<br>• One such structure is word order, or the way subjects (S), verbs (V), and objects (O) are typically arranged in a sentence.<br>• English employs an SVO word order (e.g., Cows eat grass).<br>• Bengali employs an SOV word order (e.g., Cows grass eat).<br>• Filipino employs a VSO word order (e.g., Eat cows grass).<br>• 87% of the world's languages are classified as either SVO or SOV.The student wants to make a generalization about how word order is employed across languages. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Word order is one of the structural features by which linguistic typologists classify and compare the world's languages.",
+      "B": "Linguistic typologists analyze and compare how word order is employed across languages.",
+      "C": "The way in which subjects, verbs, and objects are typically arranged in a sentence is also called word order.",
+      "D": "The majority of languages place the subject of a sentence before the verb and object."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 63,
+    "question": "While researching a topic, a student has taken the following notes: • Soap forms as the result of a chemical reaction between fats and either sodium or potassium hydroxide.<br>• One end of a soap molecule is hydrophobic (water repelling), and one end is hydrophilic (water attracting).<br>• The hydrophobic ends of soap molecules adhere to hydrophobic surface contaminants, such as dirt and oils.<br>• The soap molecules form circular structures (micelles) around contaminants.<br>• The hydrophilic ends of the molecules encase the micelles in water, lifting the micelles and contaminants off surfaces.The student wants to explain how soap removes a surface contaminant. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Surface contaminants like dirt and oils are hydrophobic, not hydrophilic—meaning they repel water rather than attract it.",
+      "B": "Micelles are circular structures created when soap molecules attach themselves to dirt or oils.",
+      "C": "To remove dirt from a surface, soap molecules form a circular structure, or micelle, around the contaminant; next, the molecules encase the micelle in water, lifting it—and the dirt—off the surface.",
+      "D": "Dirt, an example of a hydrophobic surface contaminant, can be removed from a surface by soap, which forms as the result of a chemical reaction between fats and either sodium or potassium hydroxide."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 64,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The human tongue contains taste receptors for a rich, savory flavor called umami.<br>• Umami is triggered by the compounds in a variety of foods, including tuna and blue cheese.<br>• Participants in a study tasted a sample of sea palm, a type of brown seaweed.<br>• They rated its umami intensity as moderate.<br>• The participants tasted a sample of bull kelp, another type of brown seaweed.<br>• They rated its umami intensity as high.The student wants to emphasize a difference between the two seaweeds, Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Some types of brown seaweed, like sea palm and bull kelp, trigger umami flavor in human taste buds.",
+      "B": "Sea palm is a type of brown seaweed, but so is bull kelp.",
+      "C": "While sea palm and bull kelp contain umami flavor, umami can also be found in tuna and blue cheese.",
+      "D": "After tasting two types of brown seaweed, sea palm and bull kelp, participants in a study found bull kelp's umami flavor to be the more intense of the two."
+    },
+    "correctAnswer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 65,
+    "question": "While researching a topic, a student has taken the following notes:<br>• E. M. Forster was an acclaimed writer.<br>• He is best known for his novels.<br>• Forster's most famous novels include <i>A Room with a view</i> (1908) and <i>Howards End</i>(1910).<br>• His first published work of fiction was a short story called \"Albergo Empedocle.\"<br>• It was published in <i>Temple Bar</i> in 1903.The student wants to provide a specific example of one of K. M. Forster's most famous works. Which choice mast effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "K. M. Forster was an acclaimed writer known for his novels.",
+      "B": "\"Albergo Empedocle\" was published before some of E.M. Forster's most famous novels.",
+      "C": "The 1908 novel <i>A Room with a View</i> is one of E.M. Forster's most famous works.",
+      "D": "E.M. Forster's first published work of fiction was a 1903 short story called \"Albergo Empedocle.\""
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 66,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Polytechnic in Gdansk, Poland, is home to a Foucault pendulum.<br>• The pendulum consists of a weighted ball that swings at the end of a roughly 26-meter-long cable.<br>• Like all Foucault pendulums, it dangles from a fixed point that ensures the swing path of the pendulum doesn't change.<br>• To an observer, the swing path of a Foucault pendulum appears to change over time because Earth rotates beneath it.<br>• Foucault pendulums are used as a simple way to provide evidence of Earth's rotation.The student wants to specify the parts of a Foucault pendulum. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The Foucault pendulum at the Polytechnic in Gdansk, Poland, includes a cable that is roughly 26 meters long.",
+      "B": "With a swing path that appears to change over time, a Foucault pendulum provides evidence of Earth's rotation.",
+      "C": "Dangling from a fixed point, the Foucault pendulum at the Polytechnic consists of a cable with a weighted ball at the end.",
+      "D": "The swing path of the Foucault pendulum at the Polytechnic appears to change over time."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 67,
+    "question": "While researching a topic, a student has taken the following notes:<br>• “Organ<sup>2</sup>/ASLSP (As Slow as Possible)” is a musical piece by avant-garde composer John Cage.<br>• A specially designed automated organ in St. Burchardi Church in Halberstadt, Germany, began playing the piece in 2001.<br>• It is scheduled to stop playing the piece in 2640.<br>• The performance will last 639 years.<br>• It will be the longest continuous musical performance in history.The student wants to indicate how long John Cage's musical piece will last. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Lasting 639 years, John Cage's musical piece will be the longest continuous musical performance in history.",
+      "B": "“Organ<sup>2</sup>/ASLSP (As Slow as Possible)” is a musical piece currently being played in St, Burchardi church in Halberstadt, Germany.",
+      "C": "An organ in St, Burchardi church in Halberstadt, Germany, began playing a musical piece by avant-garde composer John Cage.",
+      "D": "John Cage is the composer of the musical piece “Organ<sup>2</sup>/ASLSP (As Slow as Possible).”"
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 68,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Peloncillo-Pan Duro Mountains are located in northwestern Mexico.<br>• They cover an area of 1,360 square miles (mi<sup>2</sup>).<br>• The Sierrita Mountains are located in the southwestern United States.<br>• They cover an area of 63 mi<sup>2</sup>.<br>• These mountain ranges are two of the dozens of \"sky islands\" in the southwestern US and northwestern Mexico.<br>• A sky island is an isolated mountain range whose environment differs drastically from that of the surrounding lowlands. ranges whose environments differ drastically from that of the surrounding lowlands.The student wants to compare the sizes of the two mountain ranges. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "There are dozens of isolated mountain ranges located in the southwestern US and northwestern Mexico.",
+      "B": "In terms of area, the Peloncill-Pan Duro Mountains (which cover 1,360 mi<sup>2</sup>) are larger than the Sierrita Mountains (63 mi<sup>2</sup>).",
+      "C": "Sky islands in northwestern Mexico and the southwestern US can vary in size.",
+      "D": "The Peloncillo-Pan Duro Mountains and the Sierrita Mountains are both isolated mountain"
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 69,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Lou Scheper Berkenkamp was a painter and author born in Wesel, Germany.<br>• She began attending the Bauhaus in 1920.<br>• The Bauhaus was an influential German art and design school.<br>• The school famously espoused the design principle of \"form follows function.\"<br>• \"Form follows function\" means that an object's shape should be determined primarily by its intended purpose.The student wants to explain the principle espoused by the Bauhaus. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "According to the Bauhaus, an object's intended purpose (function) should primarily determine its shape (form).",
+      "B": "Lou Scheper Berkenkamp was a painter and author who attended the Bauhaus, famous for espousing the principle of \"form follows function.\"",
+      "C": "Famous for its principle of \"form follows function,\" the Bauhaus was an influential German art and design school.",
+      "D": "An object's intended purpose and its shape are two elements of the design principle \"form follows function.\""
+    },
+    "correctAnswer": "A",
+    "explanation": ""
+  },
+  {
+    "id": 70,
+    "question": "• Curtis Martin and Jim Brow had historic careers as running backs in the National Football League (NFL).<br>• The running back position entails running, or rushing, down the field with the football to gain yards for the team.<br>• Curtis Martin gained a total of 14,101 rushing yards in his career.<br>• He played for the New England Patriots and the New York Jets.<br>• Jim Brown gained a total of 12,312 rushing yards in his career.<br>• He played for the Cleveland Browns.Which choice most effectively uses information from the given sentences to begin a narrative about one of the athletes?",
+    "options": {
+      "A": "Martin began his career with the New England Patriots; Brown started with Cleveland Browns.",
+      "B": "When Martin put on his New England Patriots uniform for his first NFL game, he began what would become a legendary professional career.",
+      "C": "While Martin finished his career with more rushing yards, both Martin and Brown reached the career milestone of rushing for over 10,000 yards total.",
+      "D": "Martin's blend of speed, power, and agility helped him accrue 14,101 rushing yards by the end of his career, etching his name into the NFL's record books."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 71,
+    "question": "While researching a topic, a student has taken the following notes:<br>• The Schomburg Center for Research in Black Culture is a research library in New York city.<br>• It was named for Arturo Alfonso Schomburg.<br>• It was founded in 1925.The student wants to indicate the year the Schomburg Center was founded. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "The Schomburg Center was named for Arturo Alfonso Schomburg.",
+      "B": "The Schomburg Center is a research library.",
+      "C": "The Schomburg Center was founded in 1925.",
+      "D": "The Schomburg Center is located in New York City."
+    },
+    "correctAnswer": "C",
+    "explanation": ""
+  },
+  {
+    "id": 72,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Brussels sprouts are vegetables that contain ascorbic acid, an essential nutrient for humans.<br>• Apples are fruits that contain ascorbic acid.<br>• There is 80 milligrams (mg) of ascorbic acid in every 100grams(g) of brussels sprouts.<br>• There is 6 mg of ascorbic acid in every 100 g of apple.<br>• Humans cannot make ascorbic acid in their bodies, so they must get it from foods, including fruits and vegetables.<br>• Ascorbic acid is also known as vitamin C.The student wants to compare the vitamin C content of brussels sprouts and apples. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "Brussels sprouts contain vitamin C (also known as ascorbic acid)-80 mg in every 100g, to be exact.",
+      "B": "Brussels sprouts and apples both contain vitamin C, but brussels sprouts contain more.",
+      "C": "Brussels sprouts are vegetables, and apples are fruits.",
+      "D": "Humans cannot make ascorbic acid in their bodies, but they can get it from brussels sprouts."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 73,
+    "question": "While researching a topic, a student has taken the following notes:<br>• Producing the nutrient-rich cyanobacterium <i>L. maxima</i> at industrial scale requires high-quality samples of <i>L. maxima</i> DNA.<br>• Yirlis Yadeth Pineda-Rodriguez and a team of researchers at the University of Córdoba, Colombia, evaluated the quantity and purity of <i>maxima</i> DNA extracted using three different DNA extraction kits.<br>• CTAB 2X (kit 1) had a DNA yield of 2.134 nanograms per microliter (ng/µl) and a purity ratio of 2.2.<br>• Pbact (kit 2) had a DNA yield of 157 ng/µl and a purity ratio of 1.6.<br>• Pplant (kit 3) had a DNA yield of 12.5 ng/µl and a purity ratio of 1.5.<br>• According to the researchers, Pbact was the most effective because it was the only one with both a sufficiently high yield and a purity rate close to the ideal of 1.8.The student wants to emphasize the significance of a similarity between two of the kits. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "options": {
+      "A": "CTAB 2X and Pplant both had a DNA yield above 10 and purity ratio above 1.4.",
+      "B": "Due to their insufficient yield or purity, CTAB 2X and Pplant were deemed by the researchers to be less effective than Pbact.",
+      "C": "With the ideal purity ratio being 1.8, CTAB 2X and Pbact were equal in purity, according to the researchers.",
+      "D": "Compared to CTAB 2X, which had a DNA yield of 2,134 ng/µl, both Pbact and Pplant had insufficient yields; Pplant, in particular, was ineffective due to its low yield."
+    },
+    "correctAnswer": "B",
+    "explanation": ""
+  }
+];
+ 
+    const quizContainer = document.getElementById('quiz');
+    let currentScore = 0;
+    let answeredCount = 0;
+    const totalQuestions = quizData.length;
+
+    const STUDENT_ID = sessionStorage.getItem('studentId') || sessionStorage.getItem('studentName') || 'guest';
+    const QUIZ_STORAGE_KEY = `quiz_draft_${STUDENT_ID}_${document.title}`;
+
+    function renderMath() {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+        }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[character]));
+    }
+
+    function formatQuestionNotes(question) {
+      const match = question.match(/^(.*?taken the following notes:\s*)([\s\S]*?)(\s*The student wants to\b[\s\S]*)$/i);
+      if (!match) return escapeHtml(question);
+
+      const [, beforeNotes, notes, afterNotes] = match;
+      let statements;
+      if (typeof Intl.Segmenter === 'function') {
+        const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
+        statements = [...segmenter.segment(notes)].map(item => item.segment.trim()).filter(Boolean);
+      } else {
+        statements = notes.match(/[^.!?]+(?:[.!?]+|$)/g)?.map(item => item.trim()).filter(Boolean) || [notes.trim()];
+      }
+
+      const bullets = statements.map(statement => `<li>${escapeHtml(statement)}</li>`).join('');
+      return `${escapeHtml(beforeNotes)}<ul class="research-note-list">${bullets}</ul>${escapeHtml(afterNotes)}`;
+    }
+
+    function buildQuiz() {
+        localStorage.setItem(QUIZ_STORAGE_KEY + '_total', quizData.length);
+        quizContainer.innerHTML = '';
+        createNavigatorBox(); 
+
+        quizData.forEach((data, index) => {
+            const questionBlock = document.createElement('div');
+            questionBlock.classList.add('question-block');
+            questionBlock.id = `question-${data.id}`;
+            questionBlock.dataset.locked = "false";
+            questionBlock.style.scrollMarginTop = "100px";
+
+            let optionsHtml = '';
+            if (data.options && Object.keys(data.options).length > 0) {
+                for (const [key, value] of Object.entries(data.options)) {
+                    optionsHtml += `
+                        <li>
+                            <label id="label-${data.id}-${key}">
+                                <input type="radio" name="question${data.id}" value="${key}">
+                                <strong>${key}.</strong> ${value}
+                            </label>
+                        </li>
+                    `;
+                }
+            }
+
+            questionBlock.innerHTML = `
+              <div class="question-text">Câu ${index + 1}: ${formatQuestionNotes(data.question)}</div>
+                <ul class="options">${optionsHtml}</ul>
+                <div class="explanation" id="explanation-${data.id}">${data.explanation || ''}</div>
+            `;
+            quizContainer.appendChild(questionBlock);
+        });
+        
+        quizContainer.addEventListener('change', () => { saveProgress(); updateNavigatorState(); });
+        quizContainer.addEventListener('input', () => { saveProgress(); updateNavigatorState(); });
+        
+        const progressEl = document.getElementById('progressText');
+        if (progressEl) progressEl.innerText = `0/${totalQuestions}`;
+
+        renderMath();
+    }
+
+    function createNavigatorBox() {
+        const grid = document.getElementById('navGrid');
+        if(!grid) return;
+        grid.innerHTML = ''; 
+
+        quizData.forEach((data, index) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = `nav_btn_${data.id}`;
+            btn.className = 'nav-grid-btn';
+            btn.innerText = index + 1;
+
+            btn.onclick = () => {
+                const targetBlock = document.getElementById(`question-${data.id}`);
+                if (targetBlock) targetBlock.scrollIntoView({ behavior: 'smooth' });
+            };
+            grid.appendChild(btn);
+        });
+    }
+
+    const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+    const questionListPanel = document.getElementById('questionListPanel');
+    
+    if (toggleSidebarBtn && questionListPanel) {
+        toggleSidebarBtn.addEventListener('click', () => {
+            questionListPanel.classList.toggle('collapsed');
+        });
+    }
+
+    const toggleNavBtn = document.getElementById('toggleNavBtn');
+    const stickyFooter = document.getElementById('stickyFooter');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const toggleText = document.getElementById('toggleText');
+
+    toggleNavBtn.addEventListener('click', () => {
+        if (stickyFooter.classList.contains('hidden')) {
+            stickyFooter.classList.remove('hidden');
+            toggleIcon.innerText = '👁️';
+            toggleText.innerText = 'Ẩn thanh công cụ';
+        } else {
+            stickyFooter.classList.add('hidden');
+            toggleIcon.innerText = '👀';
+            toggleText.innerText = 'Hiện thanh công cụ';
+        }
+    });
+
+    function updateNavigatorState() {
+        quizData.forEach((data) => {
+            let hasAnswered = false;
+            const selected = document.querySelector(`input[name="question${data.id}"]:checked`);
+            if (selected) hasAnswered = true;
+
+            const btn = document.getElementById(`nav_btn_${data.id}`);
+            if (btn) {
+                if (hasAnswered) {
+                    btn.style.background = '#2ecc71'; 
+                    btn.style.color = '#ffffff'; 
+                    btn.style.borderColor = '#27ae60';
+                } else if (document.getElementById(`question-${data.id}`).dataset.locked !== "true") {
+                    btn.style.background = '#f8f9fa'; 
+                    btn.style.color = '#2c3e50'; 
+                    btn.style.borderColor = '#bdc3c7';
+                }
+            }
+        });
+    }
+
+    function saveProgress() {
+        let userAnswers = {};
+        quizData.forEach(data => {
+            const selectedOption = document.querySelector(`input[name="question${data.id}"]:checked`);
+            if (selectedOption) userAnswers[data.id] = selectedOption.value;
+        });
+        localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(userAnswers));
+    }
+
+    function checkAndRestoreProgress() {
+        const savedDraft = localStorage.getItem(QUIZ_STORAGE_KEY);
+        if (!savedDraft) return;
+
+        const userAnswers = JSON.parse(savedDraft);
+        const count = Object.keys(userAnswers).length;
+
+        if (count > 0) {
+            const confirmResume = confirm(
+                `Em đang làm dở ${count}/${totalQuestions} câu ở lần trước.\n\n` +
+                `• Bấm [OK] để LÀM TIẾP bài đang dở.\n` +
+                `• Bấm [Hủy (Cancel)] để LÀM LẠI TỪ ĐẦU.`
+            );
+
+            if (confirmResume) {
+                let lastAnsweredId = null;
+                Object.entries(userAnswers).forEach(([qId, value]) => {
+                    const radio = document.querySelector(`input[name="question${qId}"][value="${value}"]`);
+                    if (radio) {
+                        radio.checked = true;
+                        lastAnsweredId = qId;
+                    }
+                });
+
+                updateNavigatorState();
+
+                if (lastAnsweredId) {
+                    const targetBlock = document.getElementById(`question-${lastAnsweredId}`);
+                    if (targetBlock) {
+                        targetBlock.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            } else {
+                startTime = new Date();
+                localStorage.removeItem(QUIZ_STORAGE_KEY);
+            }
+        }
+    }
+
+    function checkCurrentAnswers() {
+        let checkedAny = false;
+
+        quizData.forEach(data => {
+            const block = document.getElementById(`question-${data.id}`);
+            if (block.dataset.locked === "true") return;
+
+            const correctAnswer = (data.correctAnswer || '').toString().trim().toLowerCase();
+            const selectedOption = document.querySelector(`input[name="question${data.id}"]:checked`);
+            
+            if (selectedOption) {
+                checkedAny = true;
+                const userAnswer = selectedOption.value.trim().toLowerCase();
+                
+                if (userAnswer === correctAnswer) {
+                    document.getElementById(`label-${data.id}-${selectedOption.value}`).classList.add('correct-answer-label');
+                    currentScore++;
+                } else {
+                    document.getElementById(`label-${data.id}-${selectedOption.value}`).classList.add('wrong-answer-label');
+                    const correctKey = data.correctAnswer;
+                    if (document.getElementById(`label-${data.id}-${correctKey}`)) {
+                        document.getElementById(`label-${data.id}-${correctKey}`).classList.add('correct-answer-label');
+                    }
+                }
+
+                const explanationEl = document.getElementById(`explanation-${data.id}`);
+                if (explanationEl && data.explanation) {
+                    explanationEl.style.display = 'block';
+                    explanationEl.innerHTML = `<strong>Giải thích:</strong> ${data.explanation}`;
+                }
+
+                const radios = document.querySelectorAll(`input[name="question${data.id}"]`);
+                radios.forEach(radio => radio.disabled = true);
+                block.dataset.locked = "true";
+                answeredCount++;
+            }
+        });
+
+        if (!checkedAny) {
+            alert('Bạn chưa chọn đáp án nào để kiểm tra!');
+        } else {
+            updateScoreBoard();
+            saveAdminResultData();
+
+            if (answeredCount === totalQuestions) {
+                alert(`Chúc mừng! Bạn đã hoàn thành toàn bộ ${totalQuestions} câu hỏi. Tổng điểm: ${currentScore}/${totalQuestions}.`);
+                localStorage.removeItem(QUIZ_STORAGE_KEY);
+            }
+        }
+    }
+
+    let startTime = new Date();
+
+    function saveAdminResultData() {
+        const endTime = new Date();
+        const durationSec = Math.max(0, Math.round((endTime - startTime) / 1000));
+        const durationMin = (durationSec / 60).toFixed(1);
+
+        const quizTitle = document.title || 'Bài tập SAT';
+        let studentAnswers = {};
+
+        quizData.forEach((data, index) => {
+            const selected = document.querySelector(`input[name="question${data.id}"]:checked`);
+            studentAnswers[`Câu ${index + 1}`] = selected ? selected.value : 'Bỏ trống';
+        });
+
+        let history = JSON.parse(localStorage.getItem('sat_results') || '[]');
+        const attemptCount = history.filter(h => h.studentName === STUDENT_ID && h.quizTitle === quizTitle).length + 1;
+
+        const resultData = {
+            id: Date.now(),
+            studentName: STUDENT_ID,
+            quizTitle: quizTitle,
+            attempt: attemptCount,
+            score: `${currentScore}/${totalQuestions}`,
+            percentage: Math.round((currentScore / totalQuestions) * 100) + '%',
+            answers: studentAnswers,
+            startTime: startTime.toLocaleTimeString('vi-VN') + ' ' + startTime.toLocaleDateString('vi-VN'),
+            endTime: endTime.toLocaleTimeString('vi-VN') + ' ' + endTime.toLocaleDateString('vi-VN'),
+            duration: `${durationMin} phút (${durationSec}s)`
+        };
+
+        history.push(resultData);
+        localStorage.setItem('sat_results', JSON.stringify(history));
+
+        if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'SAT_SUBMIT_RESULT', data: resultData }, '*');
+        }
+    }
+
+    function resetQuiz() {
+        if (!confirm('Bạn có muốn làm lại từ đầu không?')) return;
+        
+        currentScore = 0;
+        answeredCount = 0;
+        startTime = new Date();
+        
+        localStorage.removeItem(QUIZ_STORAGE_KEY);
+        
+        quizData.forEach(data => {
+            const block = document.getElementById(`question-${data.id}`);
+            if (block) {
+                block.dataset.locked = "false";
+                
+                const radios = document.querySelectorAll(`input[name="question${data.id}"]`);
+                radios.forEach(radio => {
+                    radio.disabled = false;
+                    radio.checked = false;
+                });
+                if (data.options) {
+                    for (const key of Object.keys(data.options)) {
+                        const lbl = document.getElementById(`label-${data.id}-${key}`);
+                        if (lbl) {
+                            lbl.classList.remove('correct-answer-label', 'wrong-answer-label');
+                        }
+                    }
+                }
+
+                const explanationEl = document.getElementById(`explanation-${data.id}`);
+                if (explanationEl) explanationEl.style.display = 'none';
+
+                const navBtn = document.getElementById(`nav_btn_${data.id}`);
+                if (navBtn) {
+                    navBtn.style.background = '#f8f9fa';
+                    navBtn.style.color = '#2c3e50';
+                    navBtn.style.borderColor = '#bdc3c7';
+                }
+            }
+        });
+        updateScoreBoard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateScoreBoard() {
+        const progressEl = document.getElementById('progressText');
+        const scoreEl = document.getElementById('scoreText');
+        if (progressEl) progressEl.innerText = `${answeredCount}/${totalQuestions}`;
+        if (scoreEl) scoreEl.innerText = currentScore;
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', checkCurrentAnswers);
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+    buildQuiz();
+    checkAndRestoreProgress();
+</script>
+    <script src="quiz-pager.js" defer></script>
+</body>
+</html>
