@@ -1864,6 +1864,9 @@
         } else if (role === 'math_only') {
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.add('hidden');
+        } else if (role === 'reading_only') {
+            document.getElementById('catMath').classList.add('hidden');
+            document.getElementById('catEng').classList.remove('hidden');
         } else if (role === 'full_student') {
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.remove('hidden');
@@ -3456,7 +3459,7 @@
     async function enterWith(user) {
         const profile = await loadProfile(user);
         if (profile?.studentId && profile?.name) {
-            startSession({ name: profile.name, role: profile.role === 'math_only' ? 'math_only' : 'full_student', studentId: profile.studentId });
+            startSession({ name: profile.name, role: ['math_only', 'reading_only'].includes(profile.role) ? profile.role : 'full_student', studentId: profile.studentId });
         } else if (await checkIsAdmin()) {
             startSession({ name: 'Admin', role: 'admin', studentId: 'ADMIN' });
         } else {

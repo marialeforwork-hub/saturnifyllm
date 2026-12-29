@@ -26,6 +26,8 @@ Chưa làm bước này thì dữ liệu vẫn mở cho người lạ, dù trang
 2. Bảng **Mã đăng nhập của học sinh** hiện sẵn các em đã từng làm bài. Bấm **Giữ mã cũ cho tất cả** để các em
    vào bằng mã như trước, hoặc bấm **Cấp mã khác** ở từng em. Bài làm và lịch sử vẫn giữ nguyên.
 3. Em nào chưa có trong bảng thì gõ tên, gõ mã muốn đặt (bỏ trống thì máy tự tạo) rồi bấm **Thêm học sinh**.
+4. Cột **Quyền** đổi được ngay: Math và Reading, chỉ Math, hoặc chỉ Reading. **Khóa** thì chặn đăng nhập và giữ bài làm.
+   **Xóa** thì mất cả tài khoản lẫn bài làm.
 
 ## Kiểm tra lại
 - Mở `admin.html` trong cửa sổ ẩn danh: phải thấy ô đăng nhập, không thấy dữ liệu.

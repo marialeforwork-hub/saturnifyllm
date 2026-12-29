@@ -440,6 +440,7 @@
         .add-student input { flex: 1 1 11rem; min-width: 0; }
         .new-code { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .8rem 0; padding: .9rem 1.1rem; border-radius: var(--radius-md); background: #fff6d6; }
         .new-code[hidden] { display: none; }
+        .role-select { min-height: 2.2rem; padding: .2rem .5rem; border: 1px solid var(--slate-500); border-radius: var(--radius-md); background: #fff; font: inherit; }
         .new-code p { margin: 0; }
         .new-code strong { font: 700 1.5rem 'DM Mono', Consolas, monospace; letter-spacing: .06em; user-select: all; }
     </style>
@@ -488,12 +489,12 @@
         <div class="student-tracking-header">
             <div>
                 <h2 id="accountsTitle">🔑 Mã đăng nhập của học sinh</h2>
-                <p>Thêm, đổi hay khóa học sinh ngay ở đây, không cần sửa code. Đổi mã thì bài làm cũ vẫn giữ nguyên.</p>
+                <p>Thêm, đổi quyền, khóa hay xóa học sinh ngay ở đây, không cần sửa code. Đổi mã thì bài làm cũ vẫn giữ nguyên.</p>
             </div>
             <form id="addStudentForm" class="add-student">
                 <input type="text" id="newStudentName" placeholder="Tên học sinh mới" aria-label="Tên học sinh mới" autocomplete="off" required>
                 <input type="text" id="newStudentCode" placeholder="Mã (bỏ trống: tự tạo)" aria-label="Mã đăng nhập, bỏ trống thì máy tự tạo" autocomplete="off">
-                <select id="newStudentRole" aria-label="Quyền"><option value="full_student">Math và Reading</option><option value="math_only">Chỉ Math</option></select>
+                <select id="newStudentRole" aria-label="Quyền"><option value="full_student">Math và Reading</option><option value="math_only">Chỉ Math</option><option value="reading_only">Chỉ Reading</option></select>
                 <button type="submit" class="btn btn-refresh">Thêm học sinh</button>
             </form>
         </div>
@@ -676,7 +677,7 @@
 </script>
 
 <script type="module">
-    import { collection, collectionGroup, onSnapshot, query, orderBy, writeBatch, getDocs, setDoc, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+    import { collection, collectionGroup, onSnapshot, query, orderBy, writeBatch, getDocs, setDoc, serverTimestamp, doc, deleteDoc, where } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
     import { db, signInAdmin, signOutNow, onUser, checkIsAdmin, cleanCode, createCode, createStudentAccount, explainAuthError } from "./firebase-init.js";
 
     let rawResultsData = [];
@@ -1631,17 +1632,22 @@
         }
     };
 
+    // Firestore chỉ cho xóa tối đa 500 mục mỗi lần gửi.
+    async function deleteInBatches(refs) {
+        for (let start = 0; start < refs.length; start += 400) {
+            const batch = writeBatch(db);
+            refs.slice(start, start + 400).forEach(ref => batch.delete(ref));
+            await batch.commit();
+        }
+    }
+
     // 8. XÓA TẤT CẢ DỮ LIỆU KẾT QUẢ
     window.confirmClearCloudData = async function() {
         const typed = prompt("⚠️ XÓA SẠCH toàn bộ kết quả nộp bài của mọi học sinh, không lấy lại được.\n\nGõ XOA HET để xác nhận:");
         if (typed?.trim().toUpperCase() === "XOA HET") {
             try {
                 const snapshot = await getDocs(collection(db, "results"));
-                for (let start = 0; start < snapshot.docs.length; start += 400) {
-                    const batch = writeBatch(db);
-                    snapshot.docs.slice(start, start + 400).forEach(docSnap => batch.delete(docSnap.ref));
-                    await batch.commit();
-                }
+                await deleteInBatches(snapshot.docs.map(docSnap => docSnap.ref));
                 alert("✅ Đã xóa toàn bộ dữ liệu thành công!");
             } catch (err) {
                 alert("❌ Lỗi khi xóa dữ liệu: " + err.message);
@@ -1659,7 +1665,10 @@
     });
 
     // 9. MÃ ĐĂNG NHẬP CỦA HỌC SINH
+    const ROLE_LABELS = { full_student: 'Math và Reading', math_only: 'Chỉ Math', reading_only: 'Chỉ Reading' };
     let studentAccounts = null;
+    // Em bị khóa thì studentId được cất sang lockedStudentId, nên firestore.rules tự chặn em đọc và ghi.
+    const accountStudentId = account => account.studentId || account.lockedStudentId;
     const listenAccounts = () => onSnapshot(collection(db, 'users'), snapshot => {
         studentAccounts = snapshot.docs.map(docSnap => ({ uid: docSnap.id, ...docSnap.data() }));
         renderStudentAccounts();
@@ -1667,7 +1676,7 @@
 
     // Học sinh cũ: có bài làm nhưng chưa có tài khoản mới. studentId của các em chính là mã cũ.
     function findStudentsWithoutAccount() {
-        const known = new Set((studentAccounts || []).map(account => account.studentId));
+        const known = new Set((studentAccounts || []).map(accountStudentId));
         const found = new Map();
         [...rawResultsData.map(item => [item.id, item.name || item.studentName]),
             ...rawDraftsData.map(item => [item.studentId, item.studentName])].forEach(([studentId, name]) => {
@@ -1702,11 +1711,16 @@
             name.textContent = student.name;
             tr.append(
                 cell(name),
-                cell(student.isOld ? '' : student.role === 'math_only' ? 'Chỉ Math' : 'Math và Reading'),
-                cell(student.isOld ? 'Chưa đăng nhập được' : 'Đang dùng được'),
-                student.isOld
-                    ? cell(action('Giữ mã cũ', 'btn-view', button => issueCode(student, button, student.studentId)), ' ', action('Cấp mã khác', 'btn-view', button => issueCode(student, button)))
-                    : cell(action('Đổi mã', 'btn-view', button => replaceCode(student, button)), ' ', action('Khóa', 'btn-del', () => lockAccount(student)))
+                cell(student.isOld ? '' : roleSelect(student)),
+                cell(student.isOld ? 'Chưa đăng nhập được' : student.lockedStudentId ? 'Đã khóa' : 'Đang dùng được'),
+                cell(...(student.isOld
+                    ? [action('Giữ mã cũ', 'btn-view', button => issueCode(student, button, student.studentId)),
+                        action('Cấp mã khác', 'btn-view', button => issueCode(student, button))]
+                    : student.lockedStudentId
+                        ? [action('Mở khóa', 'btn-view', () => setLocked(student, false))]
+                        : [action('Đổi mã', 'btn-view', button => replaceCode(student, button)),
+                            action('Khóa', 'btn-view', () => setLocked(student, true))]
+                ), action('Xóa', 'btn-del', button => deleteStudent(student, button)))
             );
             return tr;
         }));
@@ -1741,12 +1755,59 @@
         if (await issueCode(student, button, typed)) await deleteDoc(doc(db, 'users', student.uid));
     }
 
-    async function lockAccount(student) {
-        if (!confirm(`Khóa ${student.name}? Em ấy không vào được nữa, bài làm cũ vẫn còn.`)) return;
+    async function saveAccount({ uid, ...account }) {
         try {
-            await deleteDoc(doc(db, 'users', student.uid));
+            await setDoc(doc(db, 'users', uid), account);
         } catch (error) {
-            alert(`❌ Chưa khóa được. ${explainAuthError(error)}`);
+            console.error('Không lưu được học sinh:', error);
+            alert(`❌ Chưa lưu được. ${explainAuthError(error)}`);
+            renderStudentAccounts();
+        }
+    }
+
+    function roleSelect(student) {
+        const select = document.createElement('select');
+        select.className = 'role-select';
+        select.setAttribute('aria-label', `Quyền của ${student.name}`);
+        select.append(...Object.entries(ROLE_LABELS).map(([value, label]) => new Option(label, value)));
+        select.value = ROLE_LABELS[student.role] ? student.role : 'full_student';
+        select.addEventListener('change', () => saveAccount({ ...student, role: select.value }));
+        return select;
+    }
+
+    async function setLocked(student, isLocked) {
+        if (isLocked && !confirm(`Khóa ${student.name}? Em ấy không vào được nữa, bài làm vẫn còn và mở khóa lại được.`)) return;
+        const { studentId, lockedStudentId, ...account } = student;
+        const id = studentId || lockedStudentId;
+        await saveAccount({ ...account, ...(isLocked ? { lockedStudentId: id } : { studentId: id }) });
+    }
+
+    // Xóa hẳn: tài khoản, bài đã nộp và bài đang dở của một học sinh.
+    async function deleteStudent(student, button) {
+        const id = accountStudentId(student);
+        button.disabled = true;
+        try {
+            const found = await Promise.all([
+                getDocs(query(collection(db, 'results'), where('id', '==', id))),
+                getDocs(query(collection(db, 'results'), where('studentId', '==', id))),
+                getDocs(query(collection(db, 'drafts'), where('studentId', '==', id)))
+            ]);
+            const refsByPath = snapshots => new Map(snapshots.flatMap(snapshot => snapshot.docs).map(docSnap => [docSnap.ref.path, docSnap.ref]));
+            const results = refsByPath(found.slice(0, 2));
+            const drafts = refsByPath(found.slice(2));
+            Object.values(legacyNestedDrafts).flat().filter(draft => draft.studentId === id).forEach(draft => {
+                const ref = doc(db, 'drafts', draft._docId);
+                drafts.set(ref.path, ref);
+            });
+            if (!confirm(`XÓA HẲN ${student.name}?\n\nMất luôn ${results.size} bài đã nộp và ${drafts.size} bài đang làm dở, không lấy lại được.\nNếu chỉ muốn chặn đăng nhập thì bấm Khóa.`)) return;
+            // Xóa tài khoản trước để em đang mở web không ghi thêm bài mới vào.
+            if (student.uid) await deleteDoc(doc(db, 'users', student.uid));
+            await deleteInBatches([...results.values(), ...drafts.values()]);
+        } catch (error) {
+            console.error('Không xóa được học sinh:', error);
+            alert(`❌ Chưa xóa hết dữ liệu của ${student.name}. ${explainAuthError(error)}`);
+        } finally {
+            button.disabled = false;
         }
     }
 
@@ -1757,11 +1818,11 @@
         if (!name) return;
         const codeInput = document.getElementById('newStudentCode');
         const code = cleanCode(codeInput.value);
-        const sameId = student => code && cleanCode(student.studentId) === code;
+        const sameId = student => code && cleanCode(accountStudentId(student)) === code;
         // Gõ lại đúng mã cũ thì nối vào bài làm cũ của mã đó.
         const oldStudent = findStudentsWithoutAccount().find(sameId);
         const owner = studentAccounts?.find(sameId);
-        if (owner) { alert(`Mã này gắn với bài làm của ${owner.name}. Bấm Đổi mã ở dòng của em ấy.`); return; }
+        if (owner) { alert(`Mã này gắn với bài làm của ${owner.name}. Bấm ${owner.lockedStudentId ? 'Mở khóa' : 'Đổi mã'} ở dòng của em ấy.`); return; }
         const studentId = oldStudent?.studentId || `HS${Date.now().toString(36).toUpperCase()}`;
         if (await issueCode({ name, studentId, role: document.getElementById('newStudentRole').value }, event.submitter, code)) input.value = codeInput.value = '';
     });
