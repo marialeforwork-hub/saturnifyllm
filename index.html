@@ -1585,6 +1585,17 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
+                <li class="quiz-item" data-title="Real Test 9/2025 Version 1" data-storage-key="9_2025_1" data-total="98" data-document-title="Real Test 9/2025 Version 1">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 9/2025 Version 1</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('9_2025_1.html', 'Real Test 9/2025 Version 1', '9_2025_1')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('9_2025_1')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
             </ul>
         </div>
     </div>
@@ -1968,7 +1979,8 @@
             return {
                 match: /.*/,
                 title: `${realTestMatch[1]}/${realTestMatch[2]}`,
-                description: `Các bài Real Test tháng ${realTestMatch[1]}/${realTestMatch[2]}.`
+                description: `Các bài Real Test tháng ${realTestMatch[1]}/${realTestMatch[2]}.`,
+                keepSingle: true
             };
         }
         const groups = [
@@ -2002,7 +2014,7 @@
 
         groupsByList.forEach(groups => {
             groups.forEach(group => {
-                if (group.items.length < 2) return;
+                if (group.items.length < 2 && !group.keepSingle) return;
                 const card = document.createElement('li');
                 card.className = 'quiz-group-card';
                 card.dataset.groupTitle = group.title.toLowerCase();
