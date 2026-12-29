@@ -270,7 +270,12 @@ body.quiz-paged .qp-topbar .quiz-export-pdf[hidden] { display: none !important; 
     body.quiz-paged .qp-pane-answer { grid-column: 1 !important; grid-row: 3 !important; }
     body.quiz-paged .question-block .quiz-note-toolbar { grid-column: 1 !important; }
     .qp-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .qp-topbar button .qp-label { display: none; }
+    .qp-topbar .qp-save-btn .qp-label,
+    .qp-topbar .qp-exit-btn .qp-label { display: none; }
+    /* Note và bút nằm bên phải thanh số câu, không đè lên số câu và nút đánh dấu. */
+    body.quiz-paged .question-block .quiz-note-toolbar { justify-self: stretch; align-self: start; justify-content: flex-end; width: auto !important; padding: .2rem .5rem 0 0; z-index: 3; pointer-events: none; }
+    body.quiz-paged .question-block .quiz-note-toolbar > * { pointer-events: auto; }
+    body.quiz-paged .qp-mark { font-size: .82rem; }
     body:not(.quiz-embedded) .qp-brand span { display: none; }
     body:not(.quiz-embedded) .qp-size input[type="range"] { width: 4.5rem; }
 }
@@ -280,6 +285,11 @@ body.quiz-paged .qp-topbar .quiz-export-pdf[hidden] { display: none !important; 
     .quiz-embedded .qp-header { gap: .35rem; padding: 0 .4rem; }
     .quiz-embedded .qp-size { gap: .25rem; font-size: .7rem; }
     .quiz-embedded .qp-size input[type="range"] { width: 3.5rem; }
+    .quiz-embedded .qp-topbar .qp-reset-btn,
+    .quiz-embedded .qp-topbar .qp-check-btn { gap: .25rem; font-size: .74rem; white-space: nowrap; }
+    .quiz-embedded .qp-topbar .quiz-export-pdf { width: 2.35rem; overflow: hidden; font-size: 0; }
+    .quiz-embedded .qp-topbar .quiz-export-pdf::before { content: '\1F5A8'; font-size: 1rem; }
+    .quiz-embedded .qp-topbar { margin-left: auto; gap: .35rem; }
     .quiz-embedded .qp-topbar { gap: .2rem; }
     .quiz-embedded .qp-topbar button,
     .quiz-embedded .qp-topbar .quiz-export-pdf { min-width: 2.35rem; min-height: 2.35rem; justify-content: center; padding: .35rem .45rem; }

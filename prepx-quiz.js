@@ -204,7 +204,11 @@
         if (progress) progress.textContent = `${answered}/${questions.length}`;
         if (score) score.textContent = `${correctCount}/${questions.length}`;
         saveDraft();
-        if (answered === questions.length && !resultSent) {
+        // Trong trang chủ, index.html gộp các lần kiểm tra vào một lượt làm nên lần nào cũng gửi.
+        const isEmbedded = window.parent && window.parent !== window;
+        const isFinal = window.__saturnifyFinalSubmit === true;
+        window.__saturnifyFinalSubmit = false;
+        if (isEmbedded ? (answered > 0 || isFinal) : (answered === questions.length && !resultSent)) {
             const endTime = new Date();
             const answers = {};
             questions.forEach((question, index) => {
@@ -231,7 +235,7 @@
                 endTime: endTime.toLocaleTimeString('vi-VN') + ' ' + endTime.toLocaleDateString('vi-VN'),
                 duration: `${Math.max(0, Math.round((endTime - startTime) / 1000))} giây`
             };
-            if (window.parent && window.parent !== window) {
+            if (isEmbedded) {
                 window.parent.postMessage({ type: 'SAT_SUBMIT_RESULT', data: result }, '*');
             } else {
                 history.push(result);
