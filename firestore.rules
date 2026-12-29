@@ -1,0 +1,58 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ĐỔI email dưới đây thành email admin đã tạo trong Authentication > Users.
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'DOI-THANH-EMAIL-ADMIN@example.com';
+    }
+
+    function profilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    // Học sinh có hồ sơ do admin tạo, và dữ liệu mang đúng studentId của mình.
+    function isStudent(studentId) {
+      return request.auth != null
+        && exists(profilePath())
+        && get(profilePath()).data.studentId == studentId;
+    }
+
+    // Tên bản nháp có dạng "<studentId>_<tên đề>".
+    function ownsDraftName(draftId) {
+      return request.auth != null
+        && exists(profilePath())
+        && draftId[0:get(profilePath()).data.studentId.size() + 1] == get(profilePath()).data.studentId + '_';
+    }
+
+    match /adminCheck/{id} {
+      allow get: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow get: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    match /results/{resultId} {
+      allow read: if isAdmin() || isStudent(resource.data.id);
+      allow create: if isAdmin() || isStudent(request.resource.data.id);
+      allow update: if isAdmin()
+        || (isStudent(resource.data.id) && request.resource.data.id == resource.data.id);
+      allow delete: if isAdmin();
+    }
+
+    match /drafts/{draftId} {
+      allow list: if isAdmin();
+      allow get, delete: if isAdmin() || ownsDraftName(draftId);
+      allow create, update: if isAdmin()
+        || (ownsDraftName(draftId) && isStudent(request.resource.data.studentId));
+    }
+
+    // Bản nháp kiểu cũ của mục Real Test, chỉ admin xem và xóa.
+    match /{path=**}/2026_US/{id} {
+      allow read, delete: if isAdmin();
+    }
+  }
+}

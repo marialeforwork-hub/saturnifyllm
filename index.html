@@ -825,6 +825,10 @@
         #mainContent.is-signed-in .user-info { margin: 0; text-align: left; }
         #mainContent.is-signed-in .search-box { margin: .5rem 0 1.5rem; }
 
+        #loginSection #loginButton { margin-top: .6rem; }
+        .teacher-link { margin: 1rem 0 0; font-size: .9rem; }
+        .teacher-link a { color: var(--ink-800); }
+
         .continue-section { margin: .5rem 0 1.25rem; }
         .continue-section h2 { margin: 0 0 .7rem; color: var(--ink-950); font-size: 1.2rem; font-weight: 800; letter-spacing: 0; }
         .continue-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
@@ -869,9 +873,10 @@
 
     <div id="loginSection" class="login-box">
         <h3 style="margin-top: 0;">🔑 Nhập Passcode để truy cập</h3>
-        <input type="text" id="passcode" placeholder="Mã Passcode..." onkeyup="if(event.key==='Enter') checkPasscode()">
-        <button onclick="checkPasscode()">Vào Bài Tập</button>
-        <p id="errorMsg" style="color: #e74c3c; display: none; margin-top: 12px; font-weight: bold;">❌ Mã Passcode không chính xác!</p>
+        <input type="text" id="passcode" placeholder="Mã Passcode..." autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mã Passcode" onkeyup="if(event.key==='Enter') checkPasscode()">
+        <button id="loginButton" onclick="checkPasscode()">Vào Bài Tập</button>
+        <p id="errorMsg" style="color: #e74c3c; display: none; margin-top: 12px; font-weight: bold;"></p>
+        <p class="teacher-link"><a href="admin.html">Giáo viên đăng nhập ở đây</a></p>
     </div>
 
     <div id="welcomeSection" class="login-box hidden">
@@ -1708,16 +1713,6 @@
     };
     window.sendResultToFirebase = sendResultWhenReady;
 
-    const STUDENT_PASSCODES = {
-        "DUCANH":  { name: "Đức Anh", role: "full_student" },
-        "DINHANH":  { name: "Đình Anh", role: "full_student" },
-        "CONGMINH":  { name: "Công Minh", role: "full_student" },
-        "KYDUYEN":  { name: "Kỳ Duyên", role: "full_student" },
-        "PHUONGCHI":  { name: "Phương Chi", role: "full_student" },
-        "TRIAL":    { name: "Ốc",       role: "full_student" },
-        "6868":     { name: "Admin",    role: "admin" }
-    };
-
     let selectedQuizUrl = "";
     let selectedQuizTitle = "";
     let selectedQuizStorageKey = "";
@@ -1818,18 +1813,37 @@
         updateAllProgressBars();
     }
 
-    function checkPasscode() {
-        const code = document.getElementById('passcode').value.trim().toUpperCase();
-        const student = STUDENT_PASSCODES[code];
-        if (student) {
-            document.getElementById('errorMsg').style.display = 'none';
-            sessionStorage.setItem('studentName', student.name);
-            sessionStorage.setItem('userRole', student.role);
-            sessionStorage.setItem('studentId', code);
-            applyAccessRights();
-        } else {
-            document.getElementById('errorMsg').style.display = 'block';
+    function showLoginError(message) {
+        const error = document.getElementById('errorMsg');
+        error.innerText = `❌ ${message}`;
+        error.style.display = 'block';
+    }
+
+    function setLoginBusy(isBusy) {
+        const button = document.getElementById('loginButton');
+        button.disabled = isBusy;
+        button.innerText = isBusy ? 'Đang vào…' : 'Vào Bài Tập';
+    }
+
+    // Phần đăng nhập thật nằm ở script module cuối trang (window.saturnifySignIn).
+    async function checkPasscode() {
+        const code = document.getElementById('passcode').value.trim();
+        document.getElementById('errorMsg').style.display = 'none';
+        if (!code) return showLoginError('Em chưa nhập mã.');
+        if (typeof window.saturnifySignIn !== 'function') {
+            return showLoginError('Trang chưa tải xong. Đợi vài giây rồi bấm lại.');
         }
+        setLoginBusy(true);
+        const message = await window.saturnifySignIn(code);
+        setLoginBusy(false);
+        if (message) showLoginError(message);
+    }
+
+    function startSession(profile) {
+        sessionStorage.setItem('studentName', profile.name);
+        sessionStorage.setItem('userRole', profile.role);
+        sessionStorage.setItem('studentId', profile.studentId);
+        applyAccessRights();
     }
 
     function applyAccessRights() {
@@ -1859,7 +1873,8 @@
         autoDetectTotalQuestions();
     }
 
-    function logout() {
+    async function logout() {
+        await window.saturnifySignOut?.();
         sessionStorage.clear();
         location.reload();
     }
@@ -3261,10 +3276,9 @@
     }
 
     window.onload = function() {
+        // Vào bài sau khi Firebase xác nhận đăng nhập, xem onUser ở script module cuối trang.
         groupQuizCards();
-        if (sessionStorage.getItem('userRole')) {
-            applyAccessRights();
-        }
+        if (sessionStorage.getItem('userRole')) setLoginBusy(true);
     };
 
     function collectCheckedAnswerDetails(iframeDocument) {
@@ -3435,21 +3449,59 @@
 </script>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-    import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, query, where, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+    import { collection, doc, setDoc, getDoc, getDocs, deleteDoc, query, where, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+    import { auth, db, signInWithCode, signOutNow, onUser, loadProfile, checkIsAdmin, explainAuthError } from "./firebase-init.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyBWAaxOqQHJQTFjp2hxkWwDCSvagb6KvSg",
-        authDomain: "saturnifyllm.firebaseapp.com",
-        projectId: "saturnifyllm",
-        storageBucket: "saturnifyllm.firebasestorage.app",
-        messagingSenderId: "679587062435",
-        appId: "1:679587062435:web:f10555b0cbbdb9fb89d516",
-        measurementId: "G-YV0NEJKNNH"
+    // Trả về '' nếu vào được, hoặc câu báo lỗi.
+    async function enterWith(user) {
+        const profile = await loadProfile(user);
+        if (profile?.studentId && profile?.name) {
+            startSession({ name: profile.name, role: profile.role === 'math_only' ? 'math_only' : 'full_student', studentId: profile.studentId });
+        } else if (await checkIsAdmin()) {
+            startSession({ name: 'Admin', role: 'admin', studentId: 'ADMIN' });
+        } else {
+            await signOutNow();
+            return 'Mã này đã bị khóa hoặc chưa được cấp quyền. Em hỏi giáo viên nhé.';
+        }
+        window.refreshStudentHistoryFromCloud?.();
+        return '';
+    }
+
+    let isSigningIn = false;
+    window.saturnifySignIn = async code => {
+        isSigningIn = true;
+        try {
+            const { user } = await signInWithCode(code);
+            return await enterWith(user);
+        } catch (error) {
+            console.error('Đăng nhập lỗi:', error?.code || error);
+            return explainAuthError(error);
+        } finally {
+            isSigningIn = false;
+        }
     };
+    window.saturnifySignOut = () => signOutNow().catch(() => {});
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    // Tải lại trang mà phiên còn hạn thì vào thẳng.
+    let isFirstCheck = true;
+    onUser(async user => {
+        const wasFirstCheck = isFirstCheck;
+        isFirstCheck = false;
+        if (isSigningIn || !wasFirstCheck) return;
+        setLoginBusy(false);
+        if (!user) {
+            ['studentName', 'userRole', 'studentId'].forEach(key => sessionStorage.removeItem(key));
+            return;
+        }
+        try {
+            const message = await enterWith(user);
+            if (message) showLoginError(message);
+        } catch (error) {
+            console.error('Không tải được hồ sơ:', error);
+            showLoginError(explainAuthError(error));
+        }
+    });
+
     const draftWriteQueues = new Map();
 
     // Storage keys such as "11/2026_US/ORG_1" contain "/", which Firestore would read as a nested path.
@@ -3466,6 +3518,7 @@
     };
 
     window.loadDraftFromFirebase = async function(studentId, storageKey) {
+        if (!auth.currentUser) return null;
         const draftRef = doc(db, "drafts", getDraftDocId(studentId, storageKey));
         const draftSnapshot = await getDoc(draftRef);
         return draftSnapshot.exists() ? draftSnapshot.data() : null;
@@ -3485,7 +3538,6 @@
     };
 
     window.resolveSaturnifyDraftApiReady?.();
-    window.refreshStudentHistoryFromCloud?.();
 
     window.syncDraftToFirebase = async function(draftData) {
         const docId = getDraftDocId(draftData.studentId, draftData.storageKey);
