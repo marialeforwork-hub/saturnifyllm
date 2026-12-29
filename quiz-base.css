@@ -1,0 +1,164 @@
+/* quiz-base.css: kiểu chữ và khung cơ bản dùng chung cho mọi đề. quiz-theme.css và quiz-pager.css nạp sau và chồng lên. */
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; padding: 20px; margin: 0; padding-bottom: 100px; }
+.container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+h1 { text-align: center; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+.question-block { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+.research-note-list { margin: 8px 0 12px; padding-left: 1.5rem; font-weight: normal; }
+.research-note-list li { margin: 4px 0; }
+
+/* Căn chỉnh hiển thị cho đoạn văn Passage */
+.question-passage { margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-left: 4px solid #f39c12; font-style: italic; border-radius: 0 5px 5px 0; color: #444; }
+
+.question-text { font-size: 1.1em; font-weight: bold; margin-bottom: 15px; white-space: pre-line; }
+.options { list-style-type: none; padding: 0; }
+.options li { margin-bottom: 10px; }
+.options label { display: block; padding: 10px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: background 0.2s; }
+.options label:hover { background: #eef2f5; }
+.options input[type="radio"] { margin-right: 10px; cursor: pointer; }
+.explanation { display: none; margin-top: 15px; padding: 15px; background-color: #e8f4f8; border-left: 4px solid #3498db; border-radius: 4px; font-size: 0.95em; white-space: pre-line; }
+.correct-answer-label { background-color: #d4edda !important; border-color: #c3e6cb !important; color: #155724; font-weight: bold; }
+.wrong-answer-label { background-color: #f8d7da !important; border-color: #f5c6cb !important; color: #721c24; }
+
+/* Khung chứa danh sách câu hỏi */
+.question-list-panel {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+}
+.question-list-panel.collapsed {
+    transform: translate(calc(100% + 20px), -50%);
+}
+.toggle-sidebar-btn {
+    position: absolute;
+    left: -40px;
+    top: 20px;
+    width: 40px;
+    height: 40px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    cursor: pointer;
+    font-size: 1.2em;
+    box-shadow: -3px 0 6px rgba(0,0,0,0.1);
+}
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+.nav-grid-btn {
+    padding: 6px;
+    border: 1px solid #ccc;
+    background: #f8f9fa;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+}
+.nav-grid-btn.answered { background: #e2e6ea; font-weight: bold; }
+
+.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 15px 20px;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-sizing: border-box;
+    border-top: 3px solid #3498db;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.sticky-footer.hidden {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+.toggle-nav-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1001;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: background 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.toggle-nav-btn:hover { background-color: #2980b9; transform: translateY(-2px); }
+.toggle-nav-btn:active { transform: translateY(0); }
+.stats { font-size: 1.1em; color: #2c3e50; }
+.stats span { font-weight: bold; color: #e74c3c; font-size: 1.2em; margin-left: 5px; }
+.stats b { color: #2980b9; margin-left: 5px; font-size: 1.1em; }
+
+.global-check-btn {
+    padding: 12px 30px;
+    font-size: 1.1em;
+    background-color: #2ecc71;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(46, 204, 113, 0.3);
+}
+.global-check-btn:hover { background-color: #27ae60; transform: translateY(-1px); }
+.global-check-btn:active { transform: translateY(1px); }
+.reset-btn {
+    padding: 12px 20px;
+    font-size: 1.1em;
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(231, 76, 60, 0.3);
+}
+.reset-btn:hover { background-color: #c0392b; transform: translateY(-1px); }
+.reset-btn:active { transform: translateY(1px); }
+
+@media (max-width: 600px) {
+    .sticky-footer { flex-direction: column; gap: 10px; padding: 10px; }
+    .global-check-btn { width: 100%; }
+}
+
+/* Câu có đoạn văn viết liền trong "question" */
+.q-intro { margin-bottom: 10px; font-weight: bold; }
+.q-passage { margin: 0 0 10px 25px; font-weight: normal; }
+.q-ask { margin-top: 10px; font-weight: bold; }
+.passage-intro { margin-top: 0; }
+
+/* Câu tự điền */
+.fill-input { width: 100%; max-width: 320px; padding: 10px; font-size: 1em; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; outline: none; }
+.correct-input { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; font-weight: bold; }
+.wrong-input { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; font-weight: bold; }
+.answer-entry { margin-top: 10px; }
+.answer-feedback { margin-top: 8px; font-weight: bold; font-size: 0.95em; }
+.answer-feedback .is-correct { color: #1e8449; }
+.answer-feedback .is-wrong { color: #c0392b; }
+
+/* Câu thiếu dữ liệu, không tính điểm */
+.question-void-note { padding: 14px 16px; border: 1px dashed #dfb43e; border-radius: 10px; background: #fffaf0; color: #6b4e00; }
+
+.quiz-hint { text-align: center; color: #7f8c8d; }
+.sticky-footer-actions { display: flex; gap: 10px; }

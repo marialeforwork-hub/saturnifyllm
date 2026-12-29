@@ -41,9 +41,9 @@
         return sentenceStarts.length ? sentenceStarts[sentenceStarts.length - 1].index + sentenceStarts[sentenceStarts.length - 1][0].length : 0;
     }
 
-    function separateQuestionStem(textEl) {
+    function separateQuestionStem(textEl, isAllStem) {
         const text = textEl.textContent;
-        const start = findQuestionStemStart(text);
+        const start = isAllStem ? 0 : findQuestionStemStart(text);
         if (start === 0) {
             const stem = document.createElement('span');
             stem.className = 'question-stem';
@@ -93,7 +93,8 @@
 
         if (questionText) {
             stripQuestionPrefix(questionText);
-            if (!isMathQuiz()) separateQuestionStem(questionText);
+            // Đã có đoạn văn riêng thì cả phần chữ còn lại chính là câu hỏi.
+            if (!isMathQuiz()) separateQuestionStem(questionText, Boolean(passage));
         }
 
         const bar = document.createElement('div');
@@ -147,6 +148,8 @@
             try { localStorage.setItem(stateKey, JSON.stringify({ current, flagged: flaggedIndexes })); } catch (e) {}
         };
 
+        const isTestMode = new URLSearchParams(window.location.search).get('saturnifyMode') === 'test';
+
         const showToast = message => {
             document.querySelector('.qp-toast')?.remove();
             const toast = document.createElement('div');
@@ -172,7 +175,7 @@
         const checkBtn = document.createElement('button');
         checkBtn.type = 'button';
         checkBtn.className = 'qp-check-btn';
-        checkBtn.innerHTML = '✅ <span class="qp-label">Kiểm tra</span>';
+        checkBtn.innerHTML = `✅ <span class="qp-label">${isTestMode ? 'Nộp bài' : 'Kiểm tra'}</span>`;
         const saveBtn = document.createElement('button');
         saveBtn.type = 'button';
         saveBtn.className = 'qp-save-btn';
