@@ -16,6 +16,7 @@
         const blocks = [...document.querySelectorAll('.question-block')];
         if (blocks.length !== 98) throw new Error('Đề cần đủ 98 câu để chia phần.');
         const studentId = sessionStorage.getItem('studentId') || sessionStorage.getItem('studentName') || 'guest';
+        const displayTitle = document.body.dataset.displayTitle || document.title;
         const storageKey = `quiz_timer_${studentId}_${document.title}`;
         let state;
         try {
@@ -85,7 +86,7 @@
         }
 
         function showModes() {
-            showSetup(document.title);
+            showSetup(displayTitle);
             button('Làm full', startFull, true).focus();
             button('Làm từng phần', showSections);
         }
@@ -196,7 +197,7 @@
         }
 
         function finishFull() {
-            const result = quiz.result(0, 98, document.title, true, !resultSent);
+            const result = quiz.result(0, 98, displayTitle, true, !resultSent);
             if (!setup.hidden) openSection(sections.length - 1, true);
             checked = true;
             window.__saturnifyPauseQuestionTime?.();
@@ -218,7 +219,7 @@
                 else finishFull();
             } else {
                 const section = sections[active];
-                const result = quiz.result(section.start, section.end, `${document.title} — ${section.title}`, false, !resultSent);
+                const result = quiz.result(section.start, section.end, `${displayTitle} — ${section.title}`, false, !resultSent);
                 resultSent = true;
                 pager.checkButton.textContent = 'Chọn phần khác';
                 window.__saturnifyShowToast(`Kết quả: ${result.score}/${result.total}`);

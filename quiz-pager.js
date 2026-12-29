@@ -181,7 +181,7 @@
         header.className = 'qp-header';
         const title = document.createElement('div');
         title.className = 'qp-title';
-        title.textContent = document.title;
+        title.textContent = document.body.dataset.displayTitle || document.title;
         const topbar = document.createElement('div');
         topbar.className = 'qp-topbar';
         const resetBtn = document.createElement('button');
@@ -269,7 +269,7 @@
                 </div>
                 <div class="qp-grid"></div>
             </div>`;
-        modal.querySelector('.qp-modal-title').textContent = document.title;
+        modal.querySelector('.qp-modal-title').textContent = document.body.dataset.displayTitle || document.title;
         const grid = modal.querySelector('.qp-grid');
         const navButtons = blocks.map((_, index) => {
             const btn = document.createElement('button');
