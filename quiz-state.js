@@ -5,6 +5,40 @@
     let activeQuestionStartedAt = 0;
     let printScrollY = null;
     let printScope = 'all';
+    const MAX_POSITIVE_ANSWER_LENGTH = 5;
+    const MAX_NEGATIVE_ANSWER_LENGTH = 6;
+
+    function constrainFillInput(input) {
+        if (!(input instanceof HTMLInputElement) || !input.classList.contains('fill-input')) return;
+
+        const maxLength = input.value.startsWith('-')
+            ? MAX_NEGATIVE_ANSWER_LENGTH
+            : MAX_POSITIVE_ANSWER_LENGTH;
+        if (input.value.length <= maxLength) return;
+
+        const selectionStart = input.selectionStart;
+        const selectionEnd = input.selectionEnd;
+        input.value = input.value.slice(0, maxLength);
+        if (selectionStart !== null) {
+            input.setSelectionRange(
+                Math.min(selectionStart, maxLength),
+                Math.min(selectionEnd ?? selectionStart, maxLength)
+            );
+        }
+    }
+
+    function constrainAddedFillInputs(records) {
+        records.forEach(record => {
+            if (record.type === 'attributes') {
+                constrainFillInput(record.target);
+            }
+            record.addedNodes.forEach(node => {
+                if (!(node instanceof Element)) return;
+                constrainFillInput(node);
+                node.querySelectorAll('.fill-input').forEach(constrainFillInput);
+            });
+        });
+    }
 
     function getQuestionBlocks() {
         return [...document.querySelectorAll('.question-block, .question')];
@@ -1543,6 +1577,8 @@
     }
 
     function initialize() {
+        document.querySelectorAll('.fill-input').forEach(constrainFillInput);
+        document.addEventListener('input', event => constrainFillInput(event.target), true);
         unwrapQuestionLayoutWrappers();
         formatQuestionTables();
         emphasizeQuotedVocabularyQuestions();
@@ -1564,7 +1600,8 @@
             openResetChooserModal();
         }, true);
 
-        const observer = new MutationObserver(() => {
+        const observer = new MutationObserver(records => {
+            constrainAddedFillInputs(records);
             unwrapQuestionLayoutWrappers();
             formatQuestionTables();
             emphasizeQuotedVocabularyQuestions();

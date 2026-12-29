@@ -810,6 +810,10 @@
             .action-btns { width: 100%; }
         }
     </style>
+    <style>
+        body,
+        body * { font-family: 'Nunito', 'Trebuchet MS', sans-serif !important; }
+    </style>
 </head>
 <body>
 
@@ -1448,8 +1452,8 @@
 
         <div id="catBluebook" class="quiz-category hidden">
             <div class="category-title">
-                <span>📘 11/2026_US</span>
-                <button class="category-toggle" type="button" aria-expanded="true" aria-controls="bluebookQuizList" onclick="toggleQuizCategory('catBluebook', this)" title="Thu gọn Bluebook">Thu gọn</button>
+                <span>📘 REAL TEST</span>
+                <button class="category-toggle" type="button" aria-expanded="true" aria-controls="bluebookQuizList" onclick="toggleQuizCategory('catBluebook', this)" title="Thu gọn REAL TEST">Thu gọn</button>
             </div>
             <ul id="bluebookQuizList" class="quiz-list">
                 <li class="quiz-item" data-title="11/2026_US/ORG_1" data-storage-key="11/2026_US/ORG_1" data-total="147">
@@ -1856,12 +1860,21 @@
 
     function getQuizGroup(title) {
         const normalizedTitle = title.trim().toLowerCase();
+        const realTestMatch = normalizedTitle.match(/^(\d{1,2})\/(\d{4})_us\//);
+        if (realTestMatch) {
+            return {
+                match: /.*/,
+                title: `${realTestMatch[1]}/${realTestMatch[2]}`,
+                description: `Các bài Real Test tháng ${realTestMatch[1]}/${realTestMatch[2]}.`
+            };
+        }
         const groups = [
-            { match: /^đề practice ex\d+$/, title: 'Đề Practice SAT', description: 'Các đề luyện tập theo mã bài.' },
+            { match: /^(?:đề practice ex\d+|prepx\b)/, title: 'Đề Practice SAT', description: 'Các đề luyện tập theo mã bài.' },
             { match: /^math practice - orxan\b/, title: 'Math Practice - ORXAN', description: 'Các đề ORXAN và bài tuyển chọn.' },
             { match: /^basic arithmetic - /, title: 'Basic Arithmetic', description: 'Luyện tập số học theo từng cấp độ.' },
             { match: /^function - /, title: 'Function', description: 'Luyện tập hàm số theo từng cấp độ.' },
-            { match: /^circular - /, title: 'Circular', description: 'Luyện tập dạng Circular theo từng cấp độ.' },
+            { match: /(?:circular|_?geometry)/, title: 'GEOMETRY', description: 'Các bài luyện hình học, gồm Circular và bài Geometry.' },
+            { match: /^coe(?:[\s_-]|$)/, title: 'Command of Evidence', description: 'Các bài luyện Command of Evidence theo mức độ và chủ đề.' },
             { match: /^word in context\b/, title: 'Word in Context', description: 'Các bài luyện từ vựng trong ngữ cảnh.' },
             { match: /^rhetorical synthesis\b/, title: 'Rhetorical Synthesis', description: 'Các bài luyện tổng hợp thông tin và mục đích tu từ.' },
             { match: /^text structure and purpose\b/, title: 'Text Structure and Purpose', description: 'Các bài đọc về cấu trúc và mục đích văn bản.' },

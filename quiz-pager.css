@@ -216,7 +216,7 @@ body.quiz-paged .qp-topbar .quiz-export-pdf[hidden] { display: none !important; 
     box-shadow: 0 -5px 20px rgba(77, 83, 162, .12); font-family: var(--qp-ui);
 }
 .qp-footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--qp-gradient); }
-.qp-brand { display: flex; align-items: center; gap: .6rem; font: 800 1.15rem var(--qp-ui); color: var(--sat-ink); }
+.qp-brand { display: flex; align-items: center; gap: .6rem; font: 800 1.15rem 'Nunito', 'Trebuchet MS', sans-serif; color: var(--sat-ink); }
 .qp-brand img { width: 2.2rem; height: 2.2rem; border-radius: 50%; object-fit: cover; }
 .qp-nav-pill { padding: .6rem 1.3rem; border: 0; border-radius: 999px; background: linear-gradient(105deg, var(--sat-ink), #7a5cc4 60%, var(--sat-pink)); color: #fff; font: 700 .82rem var(--qp-mono); cursor: pointer; box-shadow: 0 4px 10px rgba(77, 83, 162, .25); }
 .qp-footer-nav { display: flex; justify-content: flex-end; gap: .6rem; }

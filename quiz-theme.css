@@ -25,8 +25,7 @@ select,
 .question-text,
 .options,
 .options label,
-.sticky-footer,
-#quizNavBox {
+.sticky-footer {
     font-family: Arial, Helvetica, sans-serif !important;
 }
 
@@ -1521,3 +1520,36 @@ body {
     line-height: 1;
 }
 .question-block > .qp-qbar { align-self: start; height: 2.2rem; }
+
+@media screen {
+    #navGrid button,
+    .nav-grid button,
+    .nav-grid-btn {
+        font-family: 'Nunito', 'Trebuchet MS', sans-serif !important;
+    }
+
+    body,
+    body :not(
+        .question-text, .question-text *,
+        .options, .options *,
+        .question-passage, .question-passage *,
+        .answer-feedback, .answer-feedback *,
+        .explanation, .explanation *
+    ) {
+        font-family: 'Nunito', 'Trebuchet MS', sans-serif !important;
+    }
+}
+
+@media print {
+    body,
+    body :not(
+        .question-text, .question-text *,
+        .options, .options *,
+        .question-passage, .question-passage *,
+        .answer-feedback, .answer-feedback *,
+        .explanation, .explanation *,
+        .fill-input
+    ) {
+        font-family: Arial, Helvetica, sans-serif !important;
+    }
+}
