@@ -260,7 +260,7 @@
         if (button) button.hidden = !hasCheckedAnswers();
     }
 
-    const MARK_EXCLUDED = '.quiz-note-toolbar, .question-header, .qp-qbar, .question-annotation-canvas, .question-note-print, .quiz-highlight-toolbar, .question-markup-menu, .btn-eliminate-option, .question-note-panel, mjx-container, script, style';
+    const MARK_EXCLUDED = '.quiz-note-toolbar, .question-header, .qp-qbar, .question-annotation-canvas, .question-note-print, .quiz-highlight-toolbar, .question-markup-menu, .btn-eliminate-option, .question-note-panel, mjx-container, math, script, style';
 
     // Highlight spans must not become extra flex/grid items of an option label.
     function ensureInlineTextWrapper(textNode) {
@@ -587,9 +587,10 @@
 
             const canvas = block.querySelector('.question-annotation-canvas');
             const state = canvas?.__saturnifyDrawingState;
-            const width = Math.max(1, block.clientWidth);
-            const height = Math.max(1, block.scrollHeight);
-            const strokes = (state?.strokes || []).map(stroke => {
+            const width = block.clientWidth || state?.width || 1;
+            const height = (block.clientWidth ? block.scrollHeight : state?.height) || 1;
+            // Strokes not drawn yet (question never shown) are still in their saved, relative form.
+            const strokes = state?.pending || (state?.strokes || []).map(stroke => {
                 const isLegacyStroke = Array.isArray(stroke);
                 const points = isLegacyStroke ? stroke : stroke.points;
                 return {
@@ -686,19 +687,37 @@
         };
         canvas.__saturnifyClearDrawing = () => {
             state.strokes = [];
+            state.pending = null;
             state.currentStroke = null;
             redrawCanvas();
         };
         canvas.__saturnifyResizeDrawing = () => resizeCanvas();
 
         const resizeCanvas = () => {
+            // A hidden question has no size yet; the ResizeObserver below calls back once it is shown.
+            if (!block.clientWidth) return;
             const ratio = window.devicePixelRatio || 1;
             const width = Math.max(1, block.clientWidth);
             const height = Math.max(1, block.scrollHeight);
+            state.width = width;
+            state.height = height;
             canvas.width = width * ratio;
             canvas.height = height * ratio;
             canvas.style.width = `${width}px`;
             canvas.style.height = `${height}px`;
+            if (state.pending) {
+                state.strokes = state.pending.map(stroke => {
+                    const isLegacyStroke = Array.isArray(stroke);
+                    const points = isLegacyStroke ? stroke : stroke.points;
+                    return {
+                        mode: isLegacyStroke ? 'draw' : stroke.mode || 'draw',
+                        color: isLegacyStroke ? '#d94f5c' : stroke.color || '#d94f5c',
+                        width: isLegacyStroke ? 3 : Number(stroke.width) || (stroke.mode === 'erase' ? 18 : 3),
+                        points: points.map(point => ({ x: point.x * width, y: point.y * height }))
+                    };
+                });
+                state.pending = null;
+            }
             redrawCanvas();
         };
 
@@ -723,20 +742,9 @@
                     option.classList.toggle('is-selected', option.style.backgroundColor === state.drawColor);
                 });
             }
+            state.strokes = [];
+            state.pending = savedStrokes;
             resizeCanvas();
-            const width = Math.max(1, block.clientWidth);
-            const height = Math.max(1, block.scrollHeight);
-            state.strokes = savedStrokes.map(stroke => {
-                const isLegacyStroke = Array.isArray(stroke);
-                const points = isLegacyStroke ? stroke : stroke.points;
-                return {
-                    mode: isLegacyStroke ? 'draw' : stroke.mode || 'draw',
-                    color: isLegacyStroke ? '#d94f5c' : stroke.color || '#d94f5c',
-                    width: isLegacyStroke ? 3 : Number(stroke.width) || (stroke.mode === 'erase' ? 18 : 3),
-                    points: points.map(point => ({ x: point.x * width, y: point.y * height }))
-                };
-            });
-            redrawCanvas();
         };
 
         const setDrawingMode = mode => {
@@ -791,6 +799,7 @@
                 state.currentStroke = null;
                 redrawCanvas();
             }));
+            new ResizeObserver(() => canvas.__saturnifyResizeDrawing()).observe(block);
             canvas.__saturnifyDrawingReady = true;
         }
 

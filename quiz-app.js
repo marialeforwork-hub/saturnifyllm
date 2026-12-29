@@ -86,10 +86,12 @@
     }
 
     function formatNotes(text, prefix) {
-        const match = text.match(/^(.*?taken the following notes:\s*)([\s\S]*?)(\s*The student wants to\b[\s\S]*)$/i);
-        if (!match) return prefix + safeInline(text);
+        const cleaned = text.replace(/(?:<br\s*\/?>|\s)*Nháp\s*:?/gi, ' ').trim();
+        // Một số câu không có lời dẫn "taken the following notes", chỉ gồm các dòng "•" rồi tới câu hỏi.
+        const match = cleaned.match(/^([\s\S]*?taken the following notes:\s*)?([\s\S]*?)(\s*\b(?:The student wants to|Which choice)\b[\s\S]*)$/i);
+        if (!match || (!match[1] && !match[2].includes('•'))) return prefix + safeInline(cleaned);
 
-        const [, before, notes, after] = match;
+        const [, before = '', notes, after] = match;
         let statements;
         if (/<br\s*\/?>|•|\n/i.test(notes)) {
             // Ghi chú đã xuống dòng hoặc có dấu chấm đầu dòng sẵn

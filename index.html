@@ -1512,6 +1512,81 @@
                 </li>
             </ul>
         </div>
+
+        <div id="catBluebook" class="quiz-category hidden">
+            <div class="category-title">
+                <span>📘 REAL TEST</span>
+                <button class="category-toggle" type="button" aria-expanded="true" aria-controls="bluebookQuizList" onclick="toggleQuizCategory('catBluebook', this)" title="Thu gọn REAL TEST">Thu gọn</button>
+            </div>
+            <ul id="bluebookQuizList" class="quiz-list">
+                <li class="quiz-item" data-title="Real Test 11/2026 Version 1" data-storage-key="11/2026_US/ORG_1" data-total="147">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 11/2026 Version 1</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_1.html', 'Real Test 11/2026 Version 1', '11/2026_US/ORG_1')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_1')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="Real Test 11/2026 Version 2" data-storage-key="11/2026_US/ORG_2" data-total="147">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 11/2026 Version 2</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_2.html', 'Real Test 11/2026 Version 2', '11/2026_US/ORG_2')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_2')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="Real Test 11/2026 Version 4" data-storage-key="11/2026_US/ORG_4" data-total="26">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 11/2026 Version 4</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_4.html', 'Real Test 11/2026 Version 4', '11/2026_US/ORG_4')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_4')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="Real Test 11/2026 Version 5" data-storage-key="11/2026_US/ORG_5" data-total="27">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 11/2026 Version 5</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_5.html', 'Real Test 11/2026 Version 5', '11/2026_US/ORG_5')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_5')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="Real Test 11/2026 Version 6" data-storage-key="11/2026_US/ORG_6" data-total="27">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 11/2026 Version 6</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_6.html', 'Real Test 11/2026 Version 6', '11/2026_US/ORG_6')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_6')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="Real Test 11/2026 Version 7" data-storage-key="11/2026_US/ORG_7" data-total="26">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 11/2026 Version 7</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_7.html', 'Real Test 11/2026 Version 7', '11/2026_US/ORG_7')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_7')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+            </ul>
+        </div>
     </div>
 </div>
 
@@ -1861,15 +1936,19 @@
             document.getElementById('adminLink').classList.remove('hidden');
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.remove('hidden');
+            document.getElementById('catBluebook').classList.remove('hidden');
         } else if (role === 'math_only') {
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.add('hidden');
+            document.getElementById('catBluebook').classList.add('hidden');
         } else if (role === 'reading_only') {
             document.getElementById('catMath').classList.add('hidden');
             document.getElementById('catEng').classList.remove('hidden');
+            document.getElementById('catBluebook').classList.add('hidden');
         } else if (role === 'full_student') {
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.remove('hidden');
+            document.getElementById('catBluebook').classList.remove('hidden');
         }
 
         updateAllProgressBars();
@@ -1884,7 +1963,7 @@
 
     function getQuizGroup(title) {
         const normalizedTitle = title.trim().toLowerCase();
-        const realTestMatch = normalizedTitle.match(/^(\d{1,2})\/(\d{4})_us\//);
+        const realTestMatch = normalizedTitle.match(/^real test (\d{1,2})\/(\d{4})\b/);
         if (realTestMatch) {
             return {
                 match: /.*/,
@@ -2445,9 +2524,11 @@
         const studentId = sessionStorage.getItem('studentId');
         if (!studentId) return;
 
-        if (confirm(`Bạn có chắc muốn xóa toàn bộ nháp bài "${quizStorageKey}" để làm lại từ đầu?`)) {
-            const item = [...document.querySelectorAll('.quiz-item')]
-                .find(quizItem => quizItem.getAttribute('data-storage-key') === quizStorageKey);
+        const item = [...document.querySelectorAll('.quiz-item')]
+            .find(quizItem => quizItem.getAttribute('data-storage-key') === quizStorageKey);
+        const title = item?.dataset.title || quizStorageKey;
+
+        if (confirm(`Bạn có chắc muốn xóa toàn bộ nháp bài "${title}" để làm lại từ đầu?`)) {
             const documentTitle = item?.dataset.documentTitle || '';
             clearQuizProgressStorage(studentId, quizStorageKey, documentTitle);
             updateAllProgressBars();
@@ -2466,6 +2547,7 @@
             localStorage.removeItem(`quiz_attempt_${studentId}_${key}`);
             localStorage.removeItem(`quiz_submitted_${studentId}_${key}`);
             localStorage.removeItem(`quiz_pager_${studentId}_${key}`);
+            localStorage.removeItem(`quiz_timer_${studentId}_${key}`);
             sessionStorage.removeItem(`timer_end_${studentId}_${key}`);
             if (clearCloud) {
                 window.deleteDraftFromFirebase(studentId, key).catch(error => {
@@ -3381,7 +3463,7 @@
             resultData.total = normalizedScore.total;
             mergeIntoAttempt(sessionStorage.getItem('studentId') || 'guest', selectedQuizStorageKey, resultData);
             const isFinal = isFinalSubmission;
-            const isComplete = isFinal || resultData.answeredCount >= resultData.total;
+            const isComplete = isFinal || resultData.routeFinished === true || resultData.answeredCount >= resultData.total;
             resultData.submissionType = 'checked';
             const loggedName = sessionStorage.getItem('studentName');
             const loggedId = sessionStorage.getItem('studentId');
