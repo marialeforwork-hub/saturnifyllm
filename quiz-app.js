@@ -235,7 +235,8 @@
     }
 
     function toNumber(value) {
-        const clean = String(value).replace(/[\s$%,]/g, '').replace(/−/g, '-');
+        const clean = String(value).replace(/\\(?:d?frac)\{([^{}]+)\}\{([^{}]+)\}/g, '$1/$2')
+            .replace(/\\[()[\]]/g, '').replace(/[\s$%,]/g, '').replace(/−/g, '-');
         const fraction = clean.match(/^([-+]?\d*\.?\d+)\/(\d*\.?\d+)$/);
         if (fraction) return Number(fraction[2]) ? Number(fraction[1]) / Number(fraction[2]) : NaN;
         return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(clean) ? Number(clean) : NaN;
@@ -363,6 +364,76 @@
     function updateScoreBoard() {
         document.getElementById('progressText').textContent = `${checkedCount}/${scored.length}`;
         document.getElementById('scoreText').textContent = String(score);
+    }
+
+    if (document.body.hasAttribute('data-section-quiz')) {
+        window.__saturnifySectionQuiz = {
+            grade(start, end) {
+                scored.slice(start, end).forEach(question => {
+                    if (blockOf(question).dataset.locked === 'true') return;
+                    const response = getResponse(question);
+                    if (response) gradeQuestion(question, response);
+                    else lockQuestion(question);
+                });
+                updateScoreBoard();
+            },
+            unlock(start, end) {
+                scored.slice(start, end).forEach(question => {
+                    const block = blockOf(question);
+                    if (block.dataset.locked !== 'true') return;
+                    const response = getResponse(question);
+                    if (response) {
+                        checkedCount--;
+                        if (question.isChoice ? response.toLowerCase() === question.answer.toLowerCase() : isSameAnswer(response, question.answer)) score--;
+                    }
+                    block.dataset.locked = 'false';
+                    block.querySelectorAll('.options input, .fill-input').forEach(input => { input.disabled = false; });
+                    block.querySelectorAll('.correct-answer-label, .wrong-answer-label, .correct-input, .wrong-input')
+                        .forEach(element => element.classList.remove('correct-answer-label', 'wrong-answer-label', 'correct-input', 'wrong-input'));
+                    document.getElementById(`feedback-${question.id}`)?.replaceChildren();
+                });
+                updateScoreBoard();
+            },
+            result(start, end, title, routeFinished, report = true) {
+                const selected = scored.slice(start, end);
+                const answers = {};
+                let correct = 0;
+                let answered = 0;
+                selected.forEach(question => {
+                    const response = getResponse(question);
+                    const isCorrect = Boolean(response) && (question.isChoice
+                        ? response.toLowerCase() === question.answer.toLowerCase()
+                        : isSameAnswer(response, question.answer));
+                    if (response) answered++;
+                    if (isCorrect) correct++;
+                    answers[`Câu ${question.id}`] = {
+                        questionText: blockOf(question).querySelector('.question-text')?.textContent.trim() || '',
+                        userChoice: response || 'Bỏ trống',
+                        correctAnswer: question.answer,
+                        isCorrect,
+                        isAnswered: Boolean(response)
+                    };
+                });
+                const endTime = new Date();
+                const stamp = date => `${date.toLocaleTimeString('vi-VN')} ${date.toLocaleDateString('vi-VN')}`;
+                const result = {
+                    id: Date.now(), quizTitle: title, studentName: studentId,
+                    score: correct, total: selected.length, answeredCount: answered,
+                    percentage: `${Math.round(correct / selected.length * 100)}%`,
+                    answers, routeFinished, sectionOnly: !routeFinished, moduleResult: true,
+                    startTime: stamp(startTime), endTime: stamp(endTime),
+                    duration: `${Math.max(0, Math.round((endTime - startTime) / 1000))} giây`
+                };
+                if (!report) return result;
+                if (embedded) window.parent.postMessage({ type: 'SAT_SUBMIT_RESULT', data: result }, window.location.origin === 'null' ? '*' : window.location.origin);
+                else {
+                    const history = JSON.parse(localStorage.getItem('sat_results') || '[]');
+                    history.push(result);
+                    localStorage.setItem('sat_results', JSON.stringify(history));
+                }
+                return result;
+            }
+        };
     }
 
     function resetQuiz() {

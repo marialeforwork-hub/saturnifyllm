@@ -148,6 +148,8 @@
         const studentId = sessionStorage.getItem('studentId') || sessionStorage.getItem('studentName') || 'guest';
         const stateKey = `quiz_pager_${studentId}_${document.title}`;
         let current = 0;
+        let rangeStart = 0;
+        let rangeEnd = blocks.length;
         const isFlagged = index => blocks[index].classList.contains('flagged-for-review');
         try {
             const saved = JSON.parse(localStorage.getItem(stateKey) || 'null');
@@ -313,19 +315,41 @@
 
         function updateUI() {
             blocks.forEach((block, index) => block.classList.toggle('qp-active', index === current));
-            pill.textContent = `Câu ${current + 1} / ${blocks.length} ⌃`;
-            backBtn.disabled = current === 0;
-            nextBtn.disabled = current === blocks.length - 1;
+            pill.textContent = `Câu ${current - rangeStart + 1} / ${rangeEnd - rangeStart} ⌃`;
+            backBtn.disabled = current === rangeStart;
+            nextBtn.disabled = current === rangeEnd - 1;
             window.__saturnifyActivateQuestion?.(current);
+            if (rangeStart || rangeEnd !== blocks.length) {
+                window.__saturnifyCurrentQuestion = { number: current + 1, label: `${title.textContent} · Câu ${current - rangeStart + 1}/${rangeEnd - rangeStart}` };
+            }
             refreshStates();
         }
 
         function goTo(index) {
-            current = Math.max(0, Math.min(blocks.length - 1, index));
+            current = Math.max(rangeStart, Math.min(rangeEnd - 1, index));
             updateUI();
             window.__saturnifyCloseFloatingHighlightTools?.();
             blocks[current].querySelectorAll('.question-annotation-canvas').forEach(c => c.__saturnifyResizeDrawing?.());
         }
+
+        window.__saturnifyPager = {
+            setRange(start, end, label) {
+                rangeStart = start;
+                rangeEnd = end;
+                title.textContent = label;
+                modal.querySelector('.qp-modal-title').textContent = label;
+                navButtons.forEach((button, index) => {
+                    button.hidden = index < start || index >= end;
+                    button.textContent = String(index - start + 1);
+                    blocks[index].querySelector('.qp-qnum').textContent = String(index >= start && index < end ? index - start + 1 : index + 1);
+                });
+                goTo(current >= start && current < end ? current : start);
+            },
+            goTo,
+            refresh: updateUI,
+            header,
+            checkButton: checkBtn
+        };
 
         backBtn.addEventListener('click', () => goTo(current - 1));
         nextBtn.addEventListener('click', () => goTo(current + 1));
@@ -386,6 +410,10 @@
         }
 
         checkBtn.addEventListener('click', () => {
+            if (typeof window.__saturnifySectionCheck === 'function') {
+                window.__saturnifySectionCheck();
+                return;
+            }
             document.getElementById('checkBtn')?.click();
             setTimeout(refreshStates, 0);
         });

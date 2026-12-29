@@ -1,0 +1,53 @@
+body[data-section-quiz] .section-setup {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: grid;
+    place-items: center;
+    overflow: auto;
+    padding: 1.5rem;
+    background: var(--sat-surface, #f8f8fc);
+    color: var(--sat-ink, #4d53a2);
+    font-family: var(--qp-ui, sans-serif);
+}
+body[data-section-quiz] .section-setup[hidden] { display: none; }
+.section-setup-card { width: min(100%, 42rem); padding: 2rem; border: 1px solid var(--sat-line, #ddd); border-radius: 1rem; background: white; }
+.section-setup h1 { margin: 0 0 1.5rem; font-size: 1.5rem; text-align: left; }
+.section-setup-buttons { display: grid; gap: .75rem; }
+.section-setup button {
+    min-height: 3rem;
+    padding: .7rem 1rem;
+    border: 1px solid var(--sat-line, #ddd);
+    border-radius: .6rem;
+    background: white;
+    color: var(--sat-ink, #4d53a2);
+    font: 700 1rem var(--qp-ui, sans-serif);
+    text-align: left;
+    cursor: pointer;
+}
+.section-setup button:hover, .section-setup button:focus-visible { background: var(--sat-cyan-soft, #e6f7fa); }
+.section-setup .section-primary { background: var(--sat-cyan, #a9e5f2); }
+.section-timer { position: relative; flex: 0 0 auto; color: var(--sat-ink); font: 700 1rem var(--qp-mono); white-space: nowrap; }
+.section-timer.is-low { color: #b42318; }
+body[data-section-quiz].quiz-paged .qp-title { display: block; font-size: .85rem; }
+@media (max-width: 600px) {
+    .section-setup-card { padding: 1.25rem; }
+    .section-timer { font-size: .85rem; }
+    body[data-section-quiz].quiz-paged { --qp-header-h: 6rem !important; }
+    body[data-section-quiz].quiz-paged .qp-header {
+        box-sizing: border-box;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: 1.5rem auto;
+        gap: .2rem .5rem;
+        padding: .35rem .5rem;
+    }
+    body[data-section-quiz].quiz-paged .qp-topbar {
+        grid-column: 1 / -1;
+        justify-content: center;
+        gap: .3rem;
+    }
+    body[data-section-quiz].quiz-paged .qp-topbar button { min-height: 2.4rem; padding: .35rem .5rem; }
+    body[data-section-quiz].quiz-paged .qp-reset-btn .qp-label { display: none; }
+    body[data-section-quiz].quiz-paged .qp-size { display: none; }
+}

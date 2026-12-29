@@ -26,6 +26,13 @@ Trang luyện SAT, chạy trên GitHub Pages.
 Chữ dùng được `<u>`, `<b>`, `<i>`, `<br>`, bảng và ảnh. Công thức viết `\\( ... \\)` hoặc `\\[ ... \\]`.
 Câu trắc nghiệm bị trống lựa chọn sẽ hiện thông báo và không tính điểm.
 
+## Real Test 9/2025 Version 1
+
+Đề có bốn module: Reading & Writing câu 1–27 và 28–54, Math câu 55–76 và 77–98.
+Làm full có đồng hồ riêng 32 phút cho mỗi module Reading & Writing và 35 phút cho mỗi
+module Math; làm từng phần không giới hạn giờ. Thời gian còn lại được lưu trên thiết bị
+và tạm dừng khi thoát bài. Đề chỉ có một bộ Module 2 cho mỗi môn.
+
 ## Các file dùng chung
 
 | File | Việc |

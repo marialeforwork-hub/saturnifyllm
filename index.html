@@ -852,6 +852,26 @@
         .result-review { border: 0; background: var(--ink-950); color: #fff; }
         .result-exit { border: 1px solid var(--sand-200); background: #fff; color: var(--ink-950); }
 
+        .history-review-summary { margin-bottom: 1rem; padding: .8rem; border-radius: 6px; background: #eef2f5; }
+        .history-review-summary p { margin: .25rem 0; }
+        .history-review-nav { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 10rem; overflow-y: auto; margin-bottom: 1rem; padding: .65rem; border: 1px solid #e9ecef; border-radius: 8px; background: #f8f9fa; }
+        .history-review-nav button { min-width: 2.75rem; min-height: 2.75rem; padding: .3rem; border: 1px solid #ced4da; background: #fff; color: #344054; font-weight: 800; cursor: pointer; }
+        .history-review-nav .is-correct, .history-review-status.is-correct { border-color: #c3e6cb; background: #d4edda; color: #155724; }
+        .history-review-nav .is-wrong, .history-review-status.is-wrong { border-color: #f5c6cb; background: #f8d7da; color: #721c24; }
+        .history-review-nav .is-unanswered, .history-review-status.is-unanswered { border-color: #ffeeba; background: #fff3cd; color: #856404; }
+        .history-review-nav .is-unknown, .history-review-status.is-unknown { border-color: #bee5eb; background: #d1ecf1; color: #0c5460; }
+        .history-review-nav button:focus-visible { outline: 3px solid var(--admin-blue); outline-offset: 2px; }
+        .history-review-item { padding: .85rem .25rem; border-bottom: 1px solid #edf2f7; overflow-wrap: anywhere; scroll-margin-top: .5rem; }
+        .history-review-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+        .history-review-heading p { margin: 0; white-space: pre-wrap; }
+        .history-review-status { flex: 0 0 auto; padding: .25rem .5rem; border: 1px solid; border-radius: 999px; font-size: .75rem; font-weight: 800; }
+        .history-review-answers { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .5rem; }
+        .history-review-time { display: inline-block; margin-top: .45rem; color: #667085; }
+        @media (max-width: 600px) {
+            #historyDetailModal > div { padding: 1rem !important; }
+            .history-review-heading { flex-wrap: wrap; }
+        }
+
         @media (max-width: 600px) {
             #mainContent.is-signed-in { gap: .6rem .8rem; padding-top: .9rem; }
             #mainContent.is-signed-in > .brand-lockup { width: 4rem; }
@@ -1624,11 +1644,11 @@
 </div>
 
 <!-- Modal Xem Chi Tiết Đáp Án Lịch Sử -->
-<div id="historyDetailModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 10002;">
-    <div style="background: white; padding: 25px; border-radius: 12px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 5px 20px rgba(0,0,0,0.3);">
+<div id="historyDetailModal" role="dialog" aria-modal="true" aria-labelledby="historyDetailTitle" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 10002;">
+    <div style="background: white; padding: 25px; border-radius: 12px; max-width: 750px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 5px 20px rgba(0,0,0,0.3);">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #3498db; padding-bottom: 10px;">
             <h3 id="historyDetailTitle" style="margin: 0; color: #2c3e50;">🔍 Chi Tiết Bài Làm</h3>
-            <button onclick="closeHistoryDetailModal()" style="background: #7f8c8d; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">✕ Đóng</button>
+            <button id="historyDetailClose" onclick="closeHistoryDetailModal()" style="background: #7f8c8d; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">✕ Đóng</button>
         </div>
         <div id="historyDetailContent" style="margin-top: 15px;"></div>
     </div>
@@ -2404,22 +2424,28 @@
         };
     }
 
-    function isReviewableHistoryItem(item) {
-        const answers = item.answers;
-        if (!answers || typeof answers !== 'object') return false;
-        const values = Array.isArray(answers) ? answers : Object.values(answers);
-        return values.some(value => {
-            const answer = typeof value === 'object' && value !== null
-                ? value.userChoice || value.selected || value.userAnswer || value.choice || ''
-                : value;
-            const clean = String(answer ?? '').trim();
-            return clean !== '' && clean !== 'Bỏ trống' && clean !== 'Chưa chọn' && clean !== 'null' && clean !== 'undefined';
-        });
+    function getHistoryAnswerEntries(item) {
+        const answers = [item.details, item.answers, item.userAnswers]
+            .find(value => value && typeof value === 'object' && Object.keys(value).length);
+        if (!answers) return [];
+        return Object.entries(answers).map(([key, value], index) => {
+            const question = value && typeof value === 'object' ? value : { userChoice: value };
+            const number = Array.isArray(answers)
+                ? Number(question.id) || index + 1
+                : Number(String(key).match(/\d+/)?.[0]) || Number(question.id) || index + 1;
+            return { question, number };
+        }).sort((left, right) => left.number - right.number);
     }
+
+    function isReviewableHistoryItem(item) {
+        return getHistoryAnswerEntries(item).length > 0;
+    }
+
+    let historyDetailReturnFocus = null;
 
     function openHistoryDetailModal(index) {
         const currentName = sessionStorage.getItem('studentName');
-        const history = JSON.parse(localStorage.getItem('sat_results') || '[]');
+        const history = readLocalResultHistory();
         const currentId = sessionStorage.getItem('studentId');
         // Phải lọc giống renderStudentHistory thì số thứ tự mới khớp.
         const studentHistory = history.filter(h =>
@@ -2433,71 +2459,106 @@
             return;
         }
 
-        document.getElementById('historyDetailTitle').innerText = `🔍 Chi Tiết: ${item.quizTitle || 'Bài Tập'}`;
+        document.getElementById('historyDetailTitle').innerText = `🔍 Chi Tiết: ${item.quizTitle || item.title || 'Bài Tập'}`;
         const container = document.getElementById('historyDetailContent');
         const normalizedScore = normalizeQuizScore(item);
         const historyScoreText = normalizedScore.score === null
             ? `${item.percentage || 'Chưa rõ'} (${normalizedScore.total} câu)`
             : `${normalizedScore.estimated ? '~' : ''}${normalizedScore.score}/${normalizedScore.total}`;
         
-        let html = `<div style="margin-bottom: 15px; background: #eef2f5; padding: 12px; border-radius: 6px;">
-            <p style="margin:4px 0;"><strong>Thời gian nộp:</strong> ${escapeHtml(item.displayTime || 'N/A')}</p>
-            <p style="margin:4px 0;"><strong>Điểm số:</strong> <span style="color:#27ae60; font-weight:bold;">${escapeHtml(historyScoreText)}</span></p>
-        </div>`;
-
-        const answers = item.answers || {};
-        const entries = Object.entries(answers);
+        const entries = getHistoryAnswerEntries(item);
         const questionTimes = item.questionTimes || {};
-
-        if (entries.length === 0) {
-            html += `<p style="color: #7f8c8d; text-align: center;">Không tìm thấy dữ liệu câu trả lời chi tiết.</p>`;
-        } else {
-            html += `<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; margin-top:10px;">
-                <thead>
-                    <tr style="background:#3498db; color:white;">
-                        <th style="padding:8px; border:1px solid #ddd;">Câu</th>
-                        <th style="padding:8px; border:1px solid #ddd;">Bạn chọn</th>
-                        <th style="padding:8px; border:1px solid #ddd;">Kết quả</th>
-                        <th style="padding:8px; border:1px solid #ddd;">Đáp án đúng</th>
-                        <th style="padding:8px; border:1px solid #ddd;">Thời gian</th>
-                    </tr>
-                </thead>
-                <tbody>`;
-            entries.forEach(([qKey, qVal], index) => {
-                const question = qVal && typeof qVal === 'object' ? qVal : { userChoice: qVal };
-                const userChoice = question.userChoice ?? question.selected ?? question.userAnswer ?? question.choice ?? '';
-                const isAnswered = question.isAnswered === true ||
-                    (question.isAnswered !== false && String(userChoice).trim() !== '' &&
-                        !['Bỏ trống', 'Chưa chọn', 'null', 'undefined'].includes(String(userChoice).trim()));
-                const correctAnswer = isAnswered
-                    ? question.correctAnswer ?? question.correctChoice ?? question.answer ??
-                        (typeof question.correct === 'string' ? question.correct : '')
+        const answerKey = item.correctAnswers || item.answerKey || item.correctKeys || item.quizAnswers || item.answersKey || item.corrects || item.correctList;
+        const counts = { correct: 0, wrong: 0, unanswered: 0, unknown: 0 };
+        const questions = entries.map(({ question, number }) => {
+            const choice = String(question.userChoice ?? question.selected ?? question.userAnswer ?? question.choice ?? question.selectedOption ?? '').trim();
+            const answered = question.isAnswered !== false && choice !== '' &&
+                !['bỏ trống', 'chưa chọn', 'null', 'undefined'].includes(choice.toLowerCase());
+            const keyAnswer = Array.isArray(answerKey)
+                ? answerKey[number - 1]
+                : answerKey && typeof answerKey === 'object'
+                    ? answerKey[`Câu ${number}`] ?? answerKey[`question${number}`] ?? answerKey[`question_${number}`] ?? answerKey[`q${number}`] ?? answerKey[number]
                     : '';
-                const isCorrect = question.isCorrect === true || question.correct === true;
-                const resultText = !isAnswered ? 'Chưa làm' :
-                    typeof question.isCorrect === 'boolean' || typeof question.correct === 'boolean'
-                        ? (isCorrect ? 'Đúng' : 'Sai')
-                        : 'Chưa có dữ liệu';
-                const questionNumber = Number(String(qKey).match(/\d+/)?.[0]) || index + 1;
-                const duration = formatQuestionDuration(questionTimes, questionNumber, question);
-                html += `<tr>
-                    <td style="padding:8px; border:1px solid #ddd; text-align:center; font-weight:bold;">Câu ${questionNumber}</td>
-                    <td style="padding:8px; border:1px solid #ddd; text-align:center; color:#2980b9; font-weight:bold;">${isAnswered ? escapeHtml(userChoice) : '—'}</td>
-                    <td style="padding:8px; border:1px solid #ddd; text-align:center; color:${isCorrect ? '#16803c' : isAnswered ? '#c0392b' : '#7f8c8d'}; font-weight:bold;">${resultText}</td>
-                    <td style="padding:8px; border:1px solid #ddd; text-align:center; color:#16803c; font-weight:bold;">${isAnswered && correctAnswer !== '' ? escapeHtml(correctAnswer) : '—'}</td>
-                    <td style="padding:8px; border:1px solid #ddd; text-align:center;">${escapeHtml(duration)}</td>
-                </tr>`;
-            });
-            html += `</tbody></table></div>`;
-        }
+            const storedCorrect = question.correctAnswer ?? question.correctChoice ?? question.correct_answer ??
+                question.correctOption ?? question.rightAnswer ?? question.answer ??
+                (typeof question.correct === 'string' ? question.correct : '');
+            const correct = storedCorrect === '' || storedCorrect === 'N/A' ? keyAnswer ?? '' : storedCorrect;
+            const normalizedCorrect = String(correct).replace(/\s+/g, '').toUpperCase();
+            const normalizedChoice = choice.replace(/\s+/g, '').toUpperCase();
+            const knownCorrectness = typeof question.isCorrect === 'boolean' ? question.isCorrect :
+                typeof question.correct === 'boolean' ? question.correct :
+                normalizedCorrect && normalizedChoice === normalizedCorrect ? true :
+                /^[A-H]$/.test(normalizedChoice) && /^[A-H]$/.test(normalizedCorrect) ? false : null;
+            const status = !answered ? 'unanswered' : knownCorrectness === true ? 'correct' :
+                knownCorrectness === false ? 'wrong' : 'unknown';
+            const label = { correct: 'Đúng', wrong: 'Sai', unanswered: 'Chưa làm', unknown: 'Chưa có kết quả' }[status];
+            counts[status]++;
+            return {
+                number, choice, correct, answered, status, label,
+                text: question.questionText || question.title || question.question || question.qText || '',
+                duration: formatQuestionDuration(questionTimes, number, question)
+            };
+        });
 
-        container.innerHTML = html;
-        document.getElementById('historyDetailModal').style.display = 'flex';
+        const summary = `<div class="history-review-summary">
+            <p><strong>Thời gian nộp:</strong> ${escapeHtml(item.displayTime || 'N/A')}</p>
+            <p><strong>Điểm số:</strong> ${escapeHtml(historyScoreText)}</p>
+            <p><strong>Chi tiết đã lưu:</strong> Đúng ${counts.correct} · Sai ${counts.wrong} · Chưa làm ${counts.unanswered}${counts.unknown ? ` · Chưa có kết quả ${counts.unknown}` : ''}</p>
+        </div>`;
+        const navigation = questions.map((question, index) =>
+            `<button type="button" class="is-${question.status}" data-review-index="${index}" aria-label="Câu ${question.number}: ${question.label}">${question.number}</button>`
+        ).join('');
+        const details = questions.map((question, index) => `
+            <article class="history-review-item" id="history-review-question-${index}">
+                <div class="history-review-heading">
+                    <p><strong>Câu ${question.number}:</strong> ${question.text ? escapeHtml(question.text) : '<em>Không có nội dung câu hỏi trong lượt lưu này.</em>'}</p>
+                    <span class="history-review-status is-${question.status}">${question.label}</span>
+                </div>
+                <div class="history-review-answers">
+                    <span>Đã chọn: <strong>${question.answered ? escapeHtml(question.choice) : 'Chưa chọn đáp án'}</strong></span>
+                    <span>Đáp án đúng: <strong>${question.correct !== '' && question.correct != null ? escapeHtml(question.correct) : 'Chưa có dữ liệu'}</strong></span>
+                </div>
+                <small class="history-review-time">⏱ ${escapeHtml(question.duration)}</small>
+            </article>
+        `).join('');
+        container.innerHTML = `${summary}<nav class="history-review-nav" aria-label="Chuyển nhanh đến câu hỏi">${navigation}</nav>${details}`;
+        container.querySelectorAll('[data-review-index]').forEach(button => {
+            button.addEventListener('click', () => {
+                const target = container.querySelector(`#history-review-question-${button.dataset.reviewIndex}`);
+                target?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            });
+        });
+        const modal = document.getElementById('historyDetailModal');
+        historyDetailReturnFocus = document.activeElement;
+        modal.style.display = 'flex';
+        modal.firstElementChild.scrollTop = 0;
+        document.getElementById('historyDetailClose').focus();
     }
 
     function closeHistoryDetailModal() {
         document.getElementById('historyDetailModal').style.display = 'none';
+        historyDetailReturnFocus?.focus();
+        historyDetailReturnFocus = null;
     }
+
+    document.addEventListener('keydown', event => {
+        const modal = document.getElementById('historyDetailModal');
+        if (modal.style.display !== 'flex') return;
+        if (event.key === 'Escape') {
+            closeHistoryDetailModal();
+        } else if (event.key === 'Tab') {
+            const buttons = [...modal.querySelectorAll('button:not([disabled])')];
+            const first = buttons[0];
+            const last = buttons[buttons.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
 
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -2575,6 +2636,10 @@
         selectedQuizTitle = title;
         selectedQuizStorageKey = storageKey || title;
         document.getElementById('enableQuestionTimer').checked = true;
+        if (storageKey === '9_2025_1') {
+            startQuizWithTimer(true);
+            return;
+        }
         document.getElementById('timerModal').style.display = 'flex';
     }
 
@@ -2589,8 +2654,8 @@
         document.getElementById('countdownInput').style.display = show ? 'block' : 'none';
     }
 
-    function startQuizWithTimer() {
-        currentQuizMode = document.querySelector('input[name="quizMode"]:checked').value;
+    function startQuizWithTimer(sectionQuiz = false) {
+        currentQuizMode = sectionQuiz ? 'practice' : document.querySelector('input[name="quizMode"]:checked').value;
         questionTimingEnabled = document.getElementById('enableQuestionTimer').checked;
         document.getElementById('questionTimerText').hidden = true;
         trackedQuestionNumber = 0;
@@ -2604,7 +2669,7 @@
         const timerStorageKey = `timer_end_${studentId}_${selectedQuizStorageKey}`;
 
         if (currentQuizMode === 'practice') {
-            document.getElementById('timerLabel').innerText = "📖 Chế độ: Luyện tập";
+            document.getElementById('timerLabel').innerText = sectionQuiz ? "📝 Real Test" : "📖 Chế độ: Luyện tập";
             document.getElementById('timerText').innerText = "";
             sessionStorage.removeItem(timerStorageKey);
         } else {
@@ -3465,7 +3530,7 @@
             };
             resultData.questionTimingEnabled = questionTimingEnabled;
             try {
-                const checkedResult = collectCheckedAnswerDetails(document.getElementById('quizIframe').contentWindow.document);
+                const checkedResult = resultData.moduleResult ? null : collectCheckedAnswerDetails(document.getElementById('quizIframe').contentWindow.document);
                 if (checkedResult) Object.assign(resultData, checkedResult);
             } catch (error) {
                 console.warn('Không thể lấy trạng thái chấm từ bài quiz:', error);
@@ -3473,9 +3538,9 @@
             const normalizedScore = normalizeQuizScore(resultData);
             resultData.score = normalizedScore.score;
             resultData.total = normalizedScore.total;
-            mergeIntoAttempt(sessionStorage.getItem('studentId') || 'guest', selectedQuizStorageKey, resultData);
+            if (!resultData.sectionOnly) mergeIntoAttempt(sessionStorage.getItem('studentId') || 'guest', selectedQuizStorageKey, resultData);
             const isFinal = isFinalSubmission;
-            const isComplete = isFinal || resultData.routeFinished === true || resultData.answeredCount >= resultData.total;
+            const isComplete = isFinal || resultData.routeFinished === true || resultData.sectionOnly === true || resultData.answeredCount >= resultData.total;
             resultData.submissionType = 'checked';
             const loggedName = sessionStorage.getItem('studentName');
             const loggedId = sessionStorage.getItem('studentId');
@@ -3497,7 +3562,7 @@
             resultData.displayTime = now.toLocaleTimeString('vi-VN') + ' - ' + now.toLocaleDateString('vi-VN');
 
             let history = readLocalResultHistory();
-            const existingResultIndex = history.findIndex(result => result.attemptId === resultData.attemptId ||
+            const existingResultIndex = history.findIndex(result => (resultData.attemptId && result.attemptId === resultData.attemptId) ||
                 (localResultId != null && result.localResultId != null && String(result.localResultId) === String(localResultId)) ||
                 (localResultId != null && result.id != null && String(result.id) === String(localResultId))
             );
@@ -3514,7 +3579,7 @@
             saveLocalResultHistory(history);
 
             if (isComplete) {
-                finishAttempt(sessionStorage.getItem('studentId') || 'guest', selectedQuizStorageKey, resultData);
+                if (!resultData.sectionOnly) finishAttempt(sessionStorage.getItem('studentId') || 'guest', selectedQuizStorageKey, resultData);
                 openResultModal(resultData, isFinal);
             } else {
                 showToast(`Đúng ${resultData.score}/${resultData.answeredCount} câu đã kiểm tra. Còn ${resultData.total - resultData.answeredCount} câu chưa làm.`, 4000);
