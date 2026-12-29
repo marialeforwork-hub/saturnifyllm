@@ -424,10 +424,41 @@
         body,
         body * { font-family: 'Nunito', 'Trebuchet MS', sans-serif !important; }
     </style>
+    <style>
+        body.is-locked #adminContent, body:not(.is-locked) #adminLogin { display: none; }
+        .admin-login { width: min(100%, 24rem); margin: 8vh auto; padding: 2rem 1.5rem; border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-card); text-align: center; }
+        .admin-login img { width: 6rem; border-radius: 50%; }
+        .admin-login h1 { margin: .8rem 0 1.2rem; font-size: 1.5rem; }
+        .admin-login form { display: grid; gap: .9rem; text-align: left; }
+        .admin-login label { display: grid; gap: .3rem; font-weight: 700; }
+        .admin-login input, .add-student input, .add-student select { min-height: 2.9rem; padding: .5rem .9rem; border: 1px solid var(--slate-500); border-radius: var(--radius-md); background: #fff; font-size: 1rem; }
+        .admin-login button { min-height: 2.9rem; border: 0; border-radius: 999px; background: var(--ink-950); color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer; }
+        .admin-login button:disabled { opacity: .6; }
+        .admin-login a { color: var(--ink-800); }
+        #adminLoginError { margin: 0; color: #b3261e; font-weight: 700; }
+        .add-student { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .add-student input { flex: 1 1 11rem; min-width: 0; }
+        .new-code { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .8rem 0; padding: .9rem 1.1rem; border-radius: var(--radius-md); background: #fff6d6; }
+        .new-code[hidden] { display: none; }
+        .new-code p { margin: 0; }
+        .new-code strong { font: 700 1.5rem 'DM Mono', Consolas, monospace; letter-spacing: .06em; user-select: all; }
+    </style>
 </head>
-<body>
+<body class="is-locked">
 
-<div class="container">
+<main id="adminLogin" class="admin-login">
+    <img src="logo.png" alt="SATURNIFY logo">
+    <h1>Trang giáo viên</h1>
+    <form id="adminLoginForm">
+        <label>Email<input type="email" id="adminEmail" autocomplete="username" required></label>
+        <label>Mật khẩu<input type="password" id="adminPassword" autocomplete="current-password" required></label>
+        <button type="submit" id="adminLoginButton">Đăng nhập</button>
+        <p id="adminLoginError" role="alert"></p>
+    </form>
+    <p><a href="index.html">Về trang học sinh</a></p>
+</main>
+
+<div class="container" id="adminContent">
     <div class="site-brand" aria-label="SATURNIFY">
         <img src="logo.png" alt="SATURNIFY logo">
     </div>
@@ -437,6 +468,7 @@
     <div class="header-actions">
         <a href="index.html" class="btn btn-home">🏠 Về Trang Bài Tập Index</a>
         <button class="btn btn-refresh" type="button" onclick="window.location.reload()" title="Tải lại dữ liệu từ Firebase">↻ Làm mới</button>
+        <button class="btn btn-home" type="button" id="adminLogout">Đăng xuất</button>
         <button class="btn btn-clear" onclick="confirmClearCloudData()">🗑️ Xóa Tất Cả Dữ Liệu Kết Quả</button>
     </div>
 
@@ -451,6 +483,30 @@
             <div class="value" id="statActiveStudents">0</div>
         </div>
     </div>
+
+    <section class="student-tracking-panel" aria-labelledby="accountsTitle">
+        <div class="student-tracking-header">
+            <div>
+                <h2 id="accountsTitle">🔑 Mã đăng nhập của học sinh</h2>
+                <p>Mã chỉ hiện một lần lúc tạo. Quên mã thì bấm Đổi mã, bài làm cũ vẫn giữ nguyên.</p>
+            </div>
+            <form id="addStudentForm" class="add-student">
+                <input type="text" id="newStudentName" placeholder="Tên học sinh mới" aria-label="Tên học sinh mới" autocomplete="off" required>
+                <select id="newStudentRole" aria-label="Quyền"><option value="full_student">Math và Reading</option><option value="math_only">Chỉ Math</option></select>
+                <button type="submit" class="btn btn-refresh">Thêm và tạo mã</button>
+            </form>
+        </div>
+        <div id="newCodeBox" class="new-code" role="status" hidden>
+            <p id="newCodeText"></p><strong id="newCodeValue"></strong>
+            <button type="button" class="btn btn-refresh" id="copyNewCode">Copy mã</button>
+        </div>
+        <div class="student-tracking-table">
+            <table>
+                <thead><tr><th>Học sinh</th><th>Quyền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                <tbody id="accountsTableBody"><tr><td colspan="4">Đang tải…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
 
     <section class="student-tracking-panel" aria-labelledby="studentTrackingTitle">
         <div class="student-tracking-header">
@@ -615,21 +671,8 @@
 </script>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-    import { getFirestore, collection, collectionGroup, onSnapshot, query, orderBy, writeBatch, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyBWAaxOqQHJQTFjp2hxkWwDCSvagb6KvSg",
-        authDomain: "saturnifyllm.firebaseapp.com",
-        projectId: "saturnifyllm",
-        storageBucket: "saturnifyllm.firebasestorage.app",
-        messagingSenderId: "679587062435",
-        appId: "1:679587062435:web:f10555b0cbbdb9fb89d516",
-        measurementId: "G-YV0NEJKNNH"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    import { collection, collectionGroup, onSnapshot, query, orderBy, writeBatch, getDocs, setDoc, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+    import { db, signInAdmin, signOutNow, onUser, checkIsAdmin, createCode, createStudentAccount, explainAuthError } from "./firebase-init.js";
 
     let rawResultsData = [];
     let rawDraftsData = [];
@@ -834,7 +877,7 @@
 
     // 1. LẮNG NGHE KẾT QUẢ REALTIME
     const resultsQuery = query(collection(db, "results"), orderBy("timestamp", "desc"));
-    onSnapshot(resultsQuery, (snapshot) => {
+    const listenResults = () => onSnapshot(resultsQuery, (snapshot) => {
         rawResultsData = [];
 
         snapshot.forEach((docSnap) => {
@@ -850,7 +893,8 @@
         renderStudentProgress();
         renderOnlineTracking();
         reconstructLegacyResultScores();
-    });
+        renderStudentAccounts();
+    }, showDataError);
 
     // 2. LẮNG NGHE DRAFTS REALTIME
     // Drafts saved by older index.html builds used keys like "11/2026_US/ORG_1" as document IDs, which
@@ -881,7 +925,7 @@
         renderOnlineTracking();
     }
 
-    onSnapshot(collection(db, "drafts"), (snapshot) => {
+    const listenDrafts = () => onSnapshot(collection(db, "drafts"), (snapshot) => {
         currentDrafts = [];
         snapshot.forEach((docSnap) => {
             const data = docSnap.data();
@@ -889,9 +933,10 @@
             currentDrafts.push(data);
         });
         rebuildDrafts();
-    });
+        renderStudentAccounts();
+    }, showDataError);
 
-    LEGACY_NESTED_DRAFT_GROUPS.forEach(groupId => {
+    const listenLegacyDrafts = () => LEGACY_NESTED_DRAFT_GROUPS.forEach(groupId => {
         onSnapshot(collectionGroup(db, groupId), (snapshot) => {
             legacyNestedDrafts[groupId] = snapshot.docs
                 .filter(docSnap => docSnap.ref.path.startsWith('drafts/'))
@@ -1081,9 +1126,9 @@
                 ? '<span class="badge badge-warning tracking-status">🟡 Đang làm</span>'
                 : '<span class="badge badge-success tracking-status">🟢 Hoàn tất</span>';
             const detailButton = draft
-                ? `<button class="btn-act btn-view" onclick="viewDraftDetail('${draft._docId}')">Chi tiết</button>`
+                ? `<button class="btn-act btn-view" data-draft-view="${escapeTrackingText(draft._docId)}">Chi tiết</button>`
                 : result
-                    ? `<button class="btn-act btn-view" onclick="viewDetail('${result._docId}')">Chi tiết</button>`
+                    ? `<button class="btn-act btn-view" data-result-view="${escapeTrackingText(result._docId)}">Chi tiết</button>`
                     : '';
             const row = document.createElement('tr');
             row.innerHTML = `
@@ -1129,7 +1174,7 @@
                     <small>${answered}/${total} câu (${percentage}%)</small>
                 </td>
                 <td><span class="badge badge-online">🟢 ${escapeTrackingText(updatedTime)}</span></td>
-                <td><button class="btn-act btn-view" onclick="viewDraftDetail('${draft._docId}')">Chi tiết</button></td>
+                <td><button class="btn-act btn-view" data-draft-view="${escapeTrackingText(draft._docId)}">Chi tiết</button></td>
             `;
             body.appendChild(row);
         });
@@ -1222,16 +1267,16 @@
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><strong>${draft.studentName || 'Học sinh'} (${draft.studentId || 'N/A'})</strong></td>
-                    <td>${draft.quizTitle || draft.storageKey}</td>
+                    <td><strong>${escapeTrackingText(draft.studentName || 'Học sinh')} (${escapeTrackingText(draft.studentId || 'N/A')})</strong></td>
+                    <td>${escapeTrackingText(draft.quizTitle || draft.storageKey)}</td>
                     <td><span class="badge ${online ? 'badge-online' : 'badge-offline'}">${online ? '🟢 Online' : '⚪ Offline'}</span>${currentQuestion ? `<br><small>Đang ở câu ${currentQuestion}</small>` : ''}</td>
                     <td><strong>${answered}</strong> câu</td>
                     <td>${total} câu</td>
                     <td><span class="badge badge-warning">${pct}%</span></td>
                     <td>${updatedTime}</td>
                     <td>
-                        <button class="btn-act btn-view" onclick="viewDraftDetail('${draft._docId}')">👁️ Chi tiết</button>
-                        <button class="btn-act btn-del" onclick="deleteSingleDraft('${draft._docId}')">🗑️ Xóa bài dở</button>
+                        <button class="btn-act btn-view" data-draft-view="${escapeTrackingText(draft._docId)}">👁️ Chi tiết</button>
+                        <button class="btn-act btn-del" data-draft-delete="${escapeTrackingText(draft._docId)}">🗑️ Xóa bài dở</button>
                     </td>
                 `;
                 draftsBody.appendChild(tr);
@@ -1411,12 +1456,12 @@
             } else if (isCorrect) {
                 correctCount++;
                 badgeHTML = '<span class="badge badge-success">🟢 ĐÚNG</span>';
-                userChoiceText = `<strong style="color: #27ae60;">${userChoiceClean}</strong>`;
+                userChoiceText = `<strong style="color: #27ae60;">${escapeTrackingText(userChoiceClean)}</strong>`;
                 navClass = 'nav-correct';
             } else {
                 incorrectCount++;
                 badgeHTML = '<span class="badge badge-danger">🔴 SAI</span>';
-                userChoiceText = `<strong style="color: #e74c3c;">${userChoiceClean}</strong>`;
+                userChoiceText = `<strong style="color: #e74c3c;">${escapeTrackingText(userChoiceClean)}</strong>`;
                 navClass = 'nav-wrong';
             }
 
@@ -1430,12 +1475,12 @@
             htmlContent += `
                 <div class="q-item" id="q-item-${idx}">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;" class="q-title">
-                        <div><strong>Câu ${idx + 1}:</strong> ${qTitleText}</div>
+                        <div><strong>Câu ${idx + 1}:</strong> ${escapeTrackingText(qTitleText)}</div>
                         <div>${badgeHTML}</div>
                     </div>
                     <div class="q-ans" style="margin-top: 6px;">
                         <span>Đã chọn: ${userChoiceText}</span> &nbsp;|&nbsp; 
-                        <span>Đáp án đúng: <strong style="color: #27ae60;">${correctChoice}</strong></span>
+                        <span>Đáp án đúng: <strong style="color: #27ae60;">${escapeTrackingText(correctChoice)}</strong></span>
                     </div>
                     <small class="question-time">⏱ ${questionDuration}</small>
                 </div>
@@ -1443,7 +1488,7 @@
         });
 
         document.getElementById('modalSubInfo').innerHTML = `
-            📘 Bài tập: <strong>${item.quizTitle || 'Bài làm'}</strong><br>
+            📘 Bài tập: <strong>${escapeTrackingText(item.quizTitle || 'Bài làm')}</strong><br>
             📊 Thống kê câu hỏi: 
             <span class="badge badge-success">Đúng: ${correctCount}</span> 
             <span class="badge badge-danger">Sai: ${incorrectCount}</span> 
@@ -1526,7 +1571,7 @@
                     <div class="q-item" id="q-item-${i}">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <strong>Câu ${i + 1}:</strong>
-                            <span class="badge badge-info">🔵 ĐÃ CHỌN: ${choiceClean}</span>
+                            <span class="badge badge-info">🔵 ĐÃ CHỌN: ${escapeTrackingText(choiceClean)}</span>
                         </div>
                         <small style="display:block; margin-top:6px; color:#7674a5;">⏱ Thời gian: ${questionDuration}</small>
                     </div>
@@ -1547,7 +1592,7 @@
 
         const pct = totalQ > 0 ? Math.round((answeredCount / totalQ) * 100) : 0;
         document.getElementById('modalSubInfo').innerHTML = `
-            📘 Bài tập: <strong>${draft.quizTitle || draft.storageKey || 'Bài dở'}</strong><br>
+            📘 Bài tập: <strong>${escapeTrackingText(draft.quizTitle || draft.storageKey || 'Bài dở')}</strong><br>
             📊 Tiến độ hiện tại: <strong>${answeredCount} / ${totalQ} câu</strong> (${pct}%)<br>
             ⏱ Tổng thời gian các câu: <strong>${formatQuestionTotal(questionTimes, Array.from({ length: totalQ }, (_, index) => index + 1))}</strong>
         `;
@@ -1583,20 +1628,183 @@
 
     // 8. XÓA TẤT CẢ DỮ LIỆU KẾT QUẢ
     window.confirmClearCloudData = async function() {
-        if (confirm("⚠️ CẢNH BÁO: Bạn có chắc chắn muốn XÓA SẠCH toàn bộ kết quả nộp bài trên Cloud?")) {
+        const typed = prompt("⚠️ XÓA SẠCH toàn bộ kết quả nộp bài của mọi học sinh, không lấy lại được.\n\nGõ XOA HET để xác nhận:");
+        if (typed?.trim().toUpperCase() === "XOA HET") {
             try {
                 const snapshot = await getDocs(collection(db, "results"));
-                const batch = writeBatch(db);
-                snapshot.forEach((docSnap) => {
-                    batch.delete(docSnap.ref);
-                });
-                await batch.commit();
+                for (let start = 0; start < snapshot.docs.length; start += 400) {
+                    const batch = writeBatch(db);
+                    snapshot.docs.slice(start, start + 400).forEach(docSnap => batch.delete(docSnap.ref));
+                    await batch.commit();
+                }
                 alert("✅ Đã xóa toàn bộ dữ liệu thành công!");
             } catch (err) {
                 alert("❌ Lỗi khi xóa dữ liệu: " + err.message);
             }
         }
     };
+
+    // Nút trong bảng dùng data-* thay cho onclick để tên đề có ký tự lạ cũng không chạy thành code.
+    document.addEventListener('click', event => {
+        const button = event.target.closest('[data-draft-view], [data-draft-delete], [data-result-view]');
+        if (!button) return;
+        if (button.dataset.draftView !== undefined) viewDraftDetail(button.dataset.draftView);
+        else if (button.dataset.draftDelete !== undefined) deleteSingleDraft(button.dataset.draftDelete);
+        else viewDetail(button.dataset.resultView);
+    });
+
+    // 9. MÃ ĐĂNG NHẬP CỦA HỌC SINH
+    let studentAccounts = null;
+    const listenAccounts = () => onSnapshot(collection(db, 'users'), snapshot => {
+        studentAccounts = snapshot.docs.map(docSnap => ({ uid: docSnap.id, ...docSnap.data() }));
+        renderStudentAccounts();
+    }, showDataError);
+
+    // Học sinh cũ: có bài làm nhưng chưa có tài khoản mới.
+    function findStudentsWithoutAccount() {
+        const known = new Set((studentAccounts || []).map(account => account.studentId));
+        const found = new Map();
+        [...rawResultsData.map(item => [item.id, item.name || item.studentName]),
+            ...rawDraftsData.map(item => [item.studentId, item.studentName])].forEach(([studentId, name]) => {
+            if (!studentId || !name || ['N/A', 'ADMIN'].includes(studentId) || name === 'Admin' || known.has(studentId)) return;
+            if (!found.has(studentId)) found.set(studentId, String(name));
+        });
+        return [...found].map(([studentId, name]) => ({ studentId: String(studentId), name }));
+    }
+
+    function renderStudentAccounts() {
+        const body = document.getElementById('accountsTableBody');
+        if (!studentAccounts) return;
+        const cell = (...content) => { const td = document.createElement('td'); td.append(...content); return td; };
+        const action = (label, className, handler) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = `btn-act ${className}`;
+            button.textContent = label;
+            button.addEventListener('click', () => handler(button));
+            return button;
+        };
+        const rows = [
+            ...findStudentsWithoutAccount().map(student => ({ ...student, isOld: true })),
+            ...[...studentAccounts].sort((a, b) => String(a.name).localeCompare(String(b.name), 'vi'))
+        ];
+        body.replaceChildren(...rows.map(student => {
+            const tr = document.createElement('tr');
+            const name = document.createElement('strong');
+            name.textContent = student.name;
+            tr.append(
+                cell(name),
+                cell(student.isOld ? '' : student.role === 'math_only' ? 'Chỉ Math' : 'Math và Reading'),
+                cell(student.isOld ? 'Chưa có mã mới' : 'Đang dùng được'),
+                student.isOld
+                    ? cell(action('Cấp mã mới', 'btn-view', button => issueCode(student, button)))
+                    : cell(action('Đổi mã', 'btn-view', button => replaceCode(student, button)), ' ', action('Khóa', 'btn-del', () => lockAccount(student)))
+            );
+            return tr;
+        }));
+        if (!rows.length) body.replaceChildren(Object.assign(document.createElement('tr'), { innerHTML: '<td colspan="4">Chưa có học sinh nào. Thêm tên ở trên.</td>' }));
+    }
+
+    async function issueCode({ name, studentId, role }, button) {
+        if (button) button.disabled = true;
+        try {
+            const code = createCode();
+            const uid = await createStudentAccount(code);
+            await setDoc(doc(db, 'users', uid), { name, studentId, role: role || 'full_student', createdAt: serverTimestamp() });
+            document.getElementById('newCodeText').textContent = `Mã của ${name}. Gửi cho em ấy ngay, mã sẽ không hiện lại:`;
+            document.getElementById('newCodeValue').textContent = code;
+            document.getElementById('newCodeBox').hidden = false;
+            document.getElementById('newCodeBox').scrollIntoView({ block: 'center' });
+            return uid;
+        } catch (error) {
+            console.error('Không tạo được mã:', error);
+            alert(`❌ Chưa tạo được mã. ${explainAuthError(error)}`);
+            return null;
+        } finally {
+            if (button) button.disabled = false;
+        }
+    }
+
+    async function replaceCode(student, button) {
+        if (!confirm(`Đổi mã của ${student.name}? Mã cũ sẽ không vào được nữa.`)) return;
+        if (await issueCode(student, button)) await deleteDoc(doc(db, 'users', student.uid));
+    }
+
+    async function lockAccount(student) {
+        if (!confirm(`Khóa ${student.name}? Em ấy không vào được nữa, bài làm cũ vẫn còn.`)) return;
+        try {
+            await deleteDoc(doc(db, 'users', student.uid));
+        } catch (error) {
+            alert(`❌ Chưa khóa được. ${explainAuthError(error)}`);
+        }
+    }
+
+    document.getElementById('addStudentForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const input = document.getElementById('newStudentName');
+        const name = input.value.trim();
+        if (!name) return;
+        const studentId = `HS${Date.now().toString(36).toUpperCase()}`;
+        if (await issueCode({ name, studentId, role: document.getElementById('newStudentRole').value }, event.submitter)) input.value = '';
+    });
+    document.getElementById('copyNewCode').addEventListener('click', async event => {
+        const button = event.currentTarget;
+        try {
+            await navigator.clipboard.writeText(document.getElementById('newCodeValue').textContent);
+            button.textContent = 'Đã copy';
+        } catch (error) {
+            button.textContent = 'Bôi đen mã để copy';
+        }
+        setTimeout(() => { button.textContent = 'Copy mã'; }, 1800);
+    });
+
+    // 10. ĐĂNG NHẬP ADMIN: chưa xác nhận thì không tải dữ liệu nào.
+    function showDataError(error) {
+        console.error('Không đọc được dữ liệu:', error);
+        document.getElementById('adminLoginError').textContent = explainAuthError(error);
+    }
+
+    let isListening = false;
+    onUser(async user => {
+        const errorLine = document.getElementById('adminLoginError');
+        if (!user) { document.body.classList.add('is-locked'); return; }
+        try {
+            if (!await checkIsAdmin()) {
+                errorLine.textContent = 'Tài khoản này không phải giáo viên, hoặc email trong Firestore Rules chưa đúng.';
+                await signOutNow();
+                return;
+            }
+        } catch (error) {
+            errorLine.textContent = explainAuthError(error);
+            return;
+        }
+        document.body.classList.remove('is-locked');
+        if (isListening) return;
+        isListening = true;
+        listenResults();
+        listenDrafts();
+        listenLegacyDrafts();
+        listenAccounts();
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = document.getElementById('adminLoginButton');
+        const errorLine = document.getElementById('adminLoginError');
+        errorLine.textContent = '';
+        button.disabled = true;
+        try {
+            await signInAdmin(document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
+            document.getElementById('adminPassword').value = '';
+        } catch (error) {
+            errorLine.textContent = explainAuthError(error);
+        }
+        button.disabled = false;
+    });
+    document.getElementById('adminLogout').addEventListener('click', async () => {
+        await signOutNow();
+        location.reload();
+    });
 </script>
 
 </body>

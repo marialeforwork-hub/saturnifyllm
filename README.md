@@ -36,4 +36,6 @@ Câu trắc nghiệm bị trống lựa chọn sẽ hiện thông báo và khôn
 | `quiz-base.css`, `quiz-theme.css` | Kiểu chữ và màu |
 | `prepx-quiz.js` | Riêng cho PREPX 2 và 3 |
 | `index.html` | Trang chủ, khung làm bài, đồng hồ, lưu tiến độ và kết quả |
-| `admin.html` | Theo dõi học sinh |
+| `admin.html` | Trang giáo viên: theo dõi học sinh, cấp mã đăng nhập |
+| `firebase-init.js` | Kết nối và đăng nhập Firebase |
+| `firestore.rules` | Quy tắc ai được đọc, ghi dữ liệu. Dán vào Firebase Console, xem `HUONG-DAN-BAO-MAT.md` |
