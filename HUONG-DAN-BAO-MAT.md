@@ -21,16 +21,16 @@ Gộp (Merge) pull request bảo mật trên GitHub, đợi 1 đến 2 phút cho
 
 Chưa làm bước này thì dữ liệu vẫn mở cho người lạ, dù trang đã có ô đăng nhập.
 
-## 5. Cấp mã mới cho học sinh
+## 5. Bật mã cho học sinh
 1. Mở `admin.html`, đăng nhập bằng email và mật khẩu ở bước 2.
-2. Bảng **Mã đăng nhập của học sinh** hiện sẵn các em đã từng làm bài. Bấm **Cấp mã mới** từng em,
-   copy mã và gửi riêng. Bài làm và lịch sử cũ vẫn giữ nguyên.
-3. Em nào mới thì gõ tên rồi bấm **Thêm và tạo mã**.
+2. Bảng **Mã đăng nhập của học sinh** hiện sẵn các em đã từng làm bài. Bấm **Giữ mã cũ cho tất cả** để các em
+   vào bằng mã như trước, hoặc bấm **Cấp mã khác** ở từng em. Bài làm và lịch sử vẫn giữ nguyên.
+3. Em nào chưa có trong bảng thì gõ tên, gõ mã muốn đặt (bỏ trống thì máy tự tạo) rồi bấm **Thêm học sinh**.
 
 ## Kiểm tra lại
 - Mở `admin.html` trong cửa sổ ẩn danh: phải thấy ô đăng nhập, không thấy dữ liệu.
-- Thử mã cũ ở trang học sinh: phải báo sai.
-- Vào bằng một mã mới, làm một câu, bấm Kiểm tra: trang giáo viên phải thấy kết quả.
+- Thử một mã bịa ở trang học sinh: phải báo sai.
+- Vào bằng mã của một em, làm một câu, bấm Kiểm tra: trang giáo viên phải thấy kết quả.
 
 Có trục trặc thì dán lại quy tắc cũ ở bước 4 và Revert pull request trên GitHub, trang sẽ chạy như trước.
 
@@ -38,4 +38,5 @@ Có trục trặc thì dán lại quy tắc cũ ở bước 4 và Revert pull re
 - Điểm do trình duyệt của học sinh gửi lên, nên em nào rành kỹ thuật vẫn có thể sửa điểm của chính mình.
   Các em không xem hay sửa được bài của người khác.
 - Đáp án nằm trong file đề nên xem được bằng công cụ của trình duyệt. Muốn chặn hẳn thì phải chấm trên máy chủ.
-- Tên và mã cũ vẫn còn trong lịch sử của repo. Mã cũ không dùng được nữa sau bước 4 và 5.
+- Tên và mã cũ vẫn còn trong lịch sử công khai của repo. Em nào giữ mã cũ thì người tìm được mã đó cũng vào được
+  tài khoản của em. Muốn chắc hơn thì bấm **Đổi mã**.

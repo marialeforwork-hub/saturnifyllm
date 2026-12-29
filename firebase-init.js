@@ -25,7 +25,7 @@ export const db = getFirestore(app);
 // Đóng tab là hết phiên, như trước giờ.
 const ready = setPersistence(auth, browserSessionPersistence).catch(() => {});
 
-export const cleanCode = code => String(code || '').replace(/[\s-]+/g, '').toUpperCase();
+export const cleanCode = code => String(code || '').normalize('NFC').replace(/[\s-]+/g, '').toUpperCase();
 
 // Học sinh chỉ nhập một mã. Mã đó là mật khẩu, còn tên tài khoản được suy ra từ mã,
 // nên không cần giữ danh sách mã ở bất cứ đâu trong code.
@@ -36,9 +36,15 @@ async function emailForCode(code) {
     return `hs-${hex.slice(0, 32)}@saturnifyllm.firebaseapp.com`;
 }
 
+// Firebase bắt mật khẩu ít nhất 6 ký tự, nên mã ngắn (mã cũ có mã 4 ký tự) được nối thêm phần đầu.
+function passwordForCode(code) {
+    const clean = cleanCode(code);
+    return clean.length < 6 ? `saturnify:${clean}` : clean;
+}
+
 export async function signInWithCode(code) {
     await ready;
-    return signInWithEmailAndPassword(auth, await emailForCode(code), cleanCode(code));
+    return signInWithEmailAndPassword(auth, await emailForCode(code), passwordForCode(code));
 }
 
 export async function signInAdmin(email, password) {
@@ -80,8 +86,19 @@ export async function createStudentAccount(code) {
         creatorAuth = getAuth(initializeApp(firebaseConfig, 'tao-tai-khoan'));
         await setPersistence(creatorAuth, inMemoryPersistence);
     }
-    const { user } = await createUserWithEmailAndPassword(creatorAuth, await emailForCode(code), cleanCode(code));
+    const login = [creatorAuth, await emailForCode(code), passwordForCode(code)];
+    let user;
+    try {
+        ({ user } = await createUserWithEmailAndPassword(...login));
+    } catch (error) {
+        if (error?.code !== 'auth/email-already-in-use') throw error;
+        // Mã từng được tạo. Nếu em giữ mã đó đã bị khóa hoặc đổi mã thì dùng lại được.
+        ({ user } = await signInWithEmailAndPassword(...login));
+    }
     await signOut(creatorAuth);
+    if ((await getDoc(doc(db, 'users', user.uid))).exists()) {
+        throw Object.assign(new Error('Mã đang có người dùng'), { code: 'code-taken' });
+    }
     return user.uid;
 }
 
@@ -97,6 +114,7 @@ export function explainAuthError(error) {
         'auth/network-request-failed': 'Mất mạng. Kiểm tra kết nối rồi thử lại.',
         'auth/operation-not-allowed': 'Firebase chưa bật đăng nhập Email/Password.',
         'auth/configuration-not-found': 'Firebase chưa bật Authentication.',
+        'code-taken': 'Mã này đang có học sinh dùng. Chọn mã khác.',
         'permission-denied': 'Tài khoản này không có quyền.'
     }[error?.code] || 'Chưa đăng nhập được. Thử lại sau ít phút.';
 }
