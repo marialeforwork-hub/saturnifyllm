@@ -813,6 +813,52 @@
     <style>
         body,
         body * { font-family: 'Nunito', 'Trebuchet MS', sans-serif !important; }
+
+        /* Đăng nhập rồi thì logo, lời chào và nút gom vào một hàng, để danh sách bài hiện ngay. */
+        #mainContent.is-signed-in { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem 1.25rem; padding-top: 1.25rem; }
+        #mainContent.is-signed-in > * { grid-column: 1 / -1; }
+        #mainContent.is-signed-in > .brand-lockup { grid-column: 1; width: 5.5rem; margin: 0; }
+        #mainContent.is-signed-in > #welcomeSection { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; width: auto; max-width: none; margin: 0; padding: .9rem 1.25rem; }
+        #mainContent.is-signed-in > #welcomeSection.hidden { display: none; }
+        #mainContent.is-signed-in #welcomeSection > div:last-child { display: flex; flex-wrap: wrap; gap: .5rem; }
+        #mainContent.is-signed-in #welcomeSection button { width: auto; min-height: 2.75rem; margin: 0; padding: .55rem 1.1rem !important; }
+        #mainContent.is-signed-in .user-info { margin: 0; text-align: left; }
+        #mainContent.is-signed-in .search-box { margin: .5rem 0 1.5rem; }
+
+        #loginSection #loginButton { margin-top: .6rem; }
+        .teacher-link { margin: 1rem 0 0; font-size: .9rem; }
+        .teacher-link a { color: var(--ink-800); }
+
+        .continue-section { margin: .5rem 0 1.25rem; }
+        .continue-section h2 { margin: 0 0 .7rem; color: var(--ink-950); font-size: 1.2rem; font-weight: 800; letter-spacing: 0; }
+        .continue-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+        .continue-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem .9rem; padding: .9rem 1rem; border: 1px solid var(--sand-200); border-radius: var(--radius-md); background: linear-gradient(105deg, rgba(248, 220, 99, .22), rgba(169, 229, 242, .22)); }
+        .continue-card strong { overflow-wrap: anywhere; line-height: 1.3; }
+        .continue-card small { color: var(--ink-800); }
+        .continue-card button { grid-column: 2; grid-row: 1 / span 2; min-height: 2.75rem; padding: .5rem 1.1rem; border: 0; border-radius: 999px; background: var(--ink-950); color: #fff; font-weight: 800; cursor: pointer; }
+        .continue-card button:hover { background: var(--ink-800); }
+
+        #resultModal { position: fixed; inset: 0; z-index: 10007; align-items: center; justify-content: center; padding: 1rem; background: rgba(62, 69, 139, .45); }
+        .result-card { width: min(100%, 26rem); max-height: 90vh; overflow-y: auto; padding: 1.6rem 1.5rem; border-radius: var(--radius-lg); background: #fff; color: var(--ink-950); text-align: center; box-shadow: var(--shadow-card); }
+        .result-card h2 { margin: 0 0 .5rem; font-size: 1.3rem; letter-spacing: 0; }
+        .result-score { margin: 0; font-weight: 700; }
+        .result-score strong { font-size: 3rem; line-height: 1.1; }
+        .result-percent { margin: 0 0 1rem; color: var(--color-muted); font-weight: 700; }
+        .result-card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .9rem; margin: 0 0 1.2rem; padding: .8rem 1rem; border-radius: var(--radius-md); background: var(--sand-100); text-align: left; }
+        .result-card dt { font-weight: 800; }
+        .result-card dd { margin: 0; overflow-wrap: anywhere; }
+        .result-actions { display: flex; gap: .6rem; }
+        .result-actions button { flex: 1; min-height: 2.9rem; border-radius: 999px; font-weight: 800; font-size: 1rem; cursor: pointer; }
+        .result-review { border: 0; background: var(--ink-950); color: #fff; }
+        .result-exit { border: 1px solid var(--sand-200); background: #fff; color: var(--ink-950); }
+
+        @media (max-width: 600px) {
+            #mainContent.is-signed-in { gap: .6rem .8rem; padding-top: .9rem; }
+            #mainContent.is-signed-in > .brand-lockup { width: 4rem; }
+            #mainContent.is-signed-in > #welcomeSection { padding: .7rem .8rem; }
+            #mainContent.is-signed-in #welcomeSection > div:last-child { width: 100%; }
+            #mainContent.is-signed-in #welcomeSection button { flex: 1; padding: .5rem .6rem !important; font-size: .82rem !important; }
+        }
     </style>
 </head>
 <body>
@@ -827,9 +873,10 @@
 
     <div id="loginSection" class="login-box">
         <h3 style="margin-top: 0;">🔑 Nhập Passcode để truy cập</h3>
-        <input type="text" id="passcode" placeholder="Mã Passcode..." onkeyup="if(event.key==='Enter') checkPasscode()">
-        <button onclick="checkPasscode()">Vào Bài Tập</button>
-        <p id="errorMsg" style="color: #e74c3c; display: none; margin-top: 12px; font-weight: bold;">❌ Mã Passcode không chính xác!</p>
+        <input type="text" id="passcode" placeholder="Mã Passcode..." autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mã Passcode" onkeyup="if(event.key==='Enter') checkPasscode()">
+        <button id="loginButton" onclick="checkPasscode()">Vào Bài Tập</button>
+        <p id="errorMsg" style="color: #e74c3c; display: none; margin-top: 12px; font-weight: bold;"></p>
+        <p class="teacher-link"><a href="admin.html">Giáo viên đăng nhập ở đây</a></p>
     </div>
 
     <div id="welcomeSection" class="login-box hidden">
@@ -841,6 +888,10 @@
     </div>
 
     <div id="quizContent" class="hidden">
+        <section id="continueSection" class="continue-section" aria-labelledby="continueTitle" hidden>
+            <h2 id="continueTitle">Làm tiếp bài đang dở</h2>
+            <div id="continueList" class="continue-list"></div>
+        </section>
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="🔍 Nhập tên bài tập để tìm kiếm..." onkeyup="filterQuizzes()">
         </div>
@@ -856,7 +907,7 @@
                 <button class="category-toggle" type="button" aria-expanded="true" aria-controls="mathQuizList" onclick="toggleQuizCategory('catMath', this)" title="Thu gọn SAT Math">Thu gọn</button>
             </div>
             <ul id="mathQuizList" class="quiz-list">
-                <li class="quiz-item" data-title="PREPX 2 SAT Math" data-storage-key="PREPX 2 SAT Math">
+                <li class="quiz-item" data-title="PREPX 2 SAT Math" data-storage-key="PREPX 2 SAT Math" data-total="35" data-document-title="PREPX 2 SAT Math">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 PREPX 2 — SAT Math</span>
                         <div class="action-btns">
@@ -867,7 +918,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="PREPX 3 SAT Math" data-storage-key="PREPX 3 SAT Math">
+                <li class="quiz-item" data-title="PREPX 3 SAT Math" data-storage-key="PREPX 3 SAT Math" data-total="35" data-document-title="PREPX 3 SAT Math">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 PREPX 3 — SAT Math</span>
                         <div class="action-btns">
@@ -878,7 +929,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="August SAT Math" data-storage-key="August SAT Math">
+                <li class="quiz-item" data-title="August SAT Math" data-storage-key="August SAT Math" data-total="131" data-document-title="ĐỀ THI SAT MATH 8/2026">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 August SAT Math (Tổng hợp)</span>
                         <div class="action-btns">
@@ -888,7 +939,8 @@
                     </div>
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
-                    <li class="quiz-item" data-title="Đề Practice EX3" data-storage-key="Đề Practice EX3">
+                </li>
+                <li class="quiz-item" data-title="Đề Practice EX3" data-storage-key="Đề Practice EX3" data-total="98" data-document-title="PRACTICE TEST: ELITE X3">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX3</span>
                         <div class="action-btns">
@@ -899,7 +951,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                 <li class="quiz-item" data-title="Đề Practice EX4" data-storage-key="Đề Practice EX4">
+                 <li class="quiz-item" data-title="Đề Practice EX4" data-storage-key="Đề Practice EX4" data-total="98" data-document-title="PRACTICE TEST: ELITE X4">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX4</span>
                         <div class="action-btns">
@@ -910,7 +962,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                 <li class="quiz-item" data-title="Đề Practice EX5" data-storage-key="Đề Practice EX5">
+                 <li class="quiz-item" data-title="Đề Practice EX5" data-storage-key="Đề Practice EX5" data-total="98" data-document-title="PRACTICE TEST: ELITE X5">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX5</span>
                         <div class="action-btns">
@@ -921,7 +973,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                 <li class="quiz-item" data-title="Đề Practice EX6" data-storage-key="Đề Practice EX6">
+                 <li class="quiz-item" data-title="Đề Practice EX6" data-storage-key="Đề Practice EX6" data-total="98" data-document-title="PRACTICE TEST: ELITE X6">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX6</span>
                         <div class="action-btns">
@@ -932,7 +984,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Đề Practice EX7" data-storage-key="Đề Practice EX7">
+                <li class="quiz-item" data-title="Đề Practice EX7" data-storage-key="Đề Practice EX7" data-total="98" data-document-title="PRACTICE TEST: ELITE X7">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX7</span>
                         <div class="action-btns">
@@ -943,7 +995,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Đề Practice EX8" data-storage-key="Đề Practice EX8">
+                <li class="quiz-item" data-title="Đề Practice EX8" data-storage-key="Đề Practice EX8" data-total="98" data-document-title="PRACTICE TEST: ELITE X8">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX8</span>
                         <div class="action-btns">
@@ -954,7 +1006,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Đề Practice EX9" data-storage-key="Đề Practice EX9">
+                <li class="quiz-item" data-title="Đề Practice EX9" data-storage-key="Đề Practice EX9" data-total="98" data-document-title="PRACTICE TEST: ELITE X9">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX9</span>
                         <div class="action-btns">
@@ -965,7 +1017,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Đề Practice EX10" data-storage-key="Đề Practice EX10">
+                <li class="quiz-item" data-title="Đề Practice EX10" data-storage-key="Đề Practice EX10" data-total="96" data-document-title="PRACTICE TEST: ELITE X10">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Đề Practice EX10</span>
                         <div class="action-btns">
@@ -976,7 +1028,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 1" data-storage-key="MATH PRACTICE - ORXAN 1">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 1" data-storage-key="MATH PRACTICE - ORXAN 1" data-total="40" data-document-title="MATH PRACTICE - ORXAN 1">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN 1</span>
                         <div class="action-btns">
@@ -987,7 +1039,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 2" data-storage-key="MATH PRACTICE - ORXAN 2">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 2" data-storage-key="MATH PRACTICE - ORXAN 2" data-total="40" data-document-title="MATH PRACTICE - ORXAN 2">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN 2</span>
                         <div class="action-btns">
@@ -998,7 +1050,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 3" data-storage-key="MATH PRACTICE - ORXAN 3">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 3" data-storage-key="MATH PRACTICE - ORXAN 3" data-total="40" data-document-title="MATH PRACTICE - ORXAN 3">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN 3</span>
                         <div class="action-btns">
@@ -1009,7 +1061,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 4" data-storage-key="MATH PRACTICE - ORXAN 4">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 4" data-storage-key="MATH PRACTICE - ORXAN 4" data-total="40" data-document-title="MATH PRACTICE - ORXAN 4">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN 4</span>
                         <div class="action-btns">
@@ -1020,7 +1072,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 5" data-storage-key="MATH PRACTICE - ORXAN 5">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 5" data-storage-key="MATH PRACTICE - ORXAN 5" data-total="40" data-document-title="MATH PRACTICE - ORXAN 5">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN 5</span>
                         <div class="action-btns">
@@ -1031,7 +1083,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 6" data-storage-key="MATH PRACTICE - ORXAN 6">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 6" data-storage-key="MATH PRACTICE - ORXAN 6" data-total="40" data-document-title="MATH PRACTICE - ORXAN 6">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN 6</span>
                         <div class="action-btns">
@@ -1042,7 +1094,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 7" data-storage-key="MATH PRACTICE - ORXAN 7">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN 7" data-storage-key="MATH PRACTICE - ORXAN 7" data-total="40" data-document-title="MATH PRACTICE - ORXAN 7">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN 7</span>
                         <div class="action-btns">
@@ -1053,7 +1105,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN SELECTION" data-storage-key="MATH PRACTICE - SELECTION">
+                <li class="quiz-item" data-title="MATH PRACTICE - ORXAN SELECTION" data-storage-key="MATH PRACTICE - ORXAN SELECTION">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 MATH PRACTICE - ORXAN SELECTION</span>
                         <div class="action-btns">
@@ -1064,7 +1116,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="67_GEOMETRY" data-storage-key="67_GEOMETRY">
+                <li class="quiz-item" data-title="67_GEOMETRY" data-storage-key="67_GEOMETRY" data-total="50" data-document-title="67_GEOMETRY">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 67_GEOMETRY</span>
                         <div class="action-btns">
@@ -1075,7 +1127,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="BASIC ARITHMETIC - EASY" data-storage-key="BASIC ARITHMETIC - EASY">
+                <li class="quiz-item" data-title="BASIC ARITHMETIC - EASY" data-storage-key="BASIC ARITHMETIC - EASY" data-total="59" data-document-title="BASIC ARITHMETIC - EASY">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 BASIC ARITHMETIC - EASY</span>
                         <div class="action-btns">
@@ -1086,7 +1138,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                 <li class="quiz-item" data-title="BASIC ARITHMETIC - MEDIUM" data-storage-key="BASIC ARITHMETIC - MEDIUM">
+                 <li class="quiz-item" data-title="BASIC ARITHMETIC - MEDIUM" data-storage-key="BASIC ARITHMETIC - MEDIUM" data-total="73" data-document-title="BASIC ARITHMETIC - HARD">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 BASIC ARITHMETIC - MEDIUM</span>
                         <div class="action-btns">
@@ -1097,7 +1149,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="BASIC ARITHMETIC - HARD" data-storage-key="BASIC ARITHMETIC - HARD">
+                <li class="quiz-item" data-title="BASIC ARITHMETIC - HARD" data-storage-key="BASIC ARITHMETIC - HARD" data-total="52" data-document-title="BASIC ARITHMETIC - HARD">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 BASIC ARITHMETIC - HARD</span>
                         <div class="action-btns">
@@ -1108,7 +1160,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="FUNCTION - EASY" data-storage-key="FUNCTION - EASY">
+                <li class="quiz-item" data-title="FUNCTION - EASY" data-storage-key="FUNCTION - EASY" data-total="60" data-document-title="FUNCTION - EASY">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 FUNCTION - EASY</span>
                         <div class="action-btns">
@@ -1119,7 +1171,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="FUNCTION - MEDIUM" data-storage-key="FUNCTION - MEDIUM">
+                <li class="quiz-item" data-title="FUNCTION - MEDIUM" data-storage-key="FUNCTION - MEDIUM" data-total="87" data-document-title="FUNCTION - MEDIUM">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 FUNCTION - MEDIUM</span>
                         <div class="action-btns">
@@ -1130,7 +1182,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="FUNCTION - HARD" data-storage-key="FUNCTION - HARD">
+                <li class="quiz-item" data-title="FUNCTION - HARD" data-storage-key="FUNCTION - HARD" data-total="24" data-document-title="FUNCTION - HARD">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 FUNCTION - HARD</span>
                         <div class="action-btns">
@@ -1141,7 +1193,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="CIRCULAR - MEDIUM" data-storage-key="CIRCULAR - MEDIUM">
+                <li class="quiz-item" data-title="CIRCULAR - MEDIUM" data-storage-key="CIRCULAR - MEDIUM" data-total="20" data-document-title="CIRCULAR - MEDIUM">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 CIRCULAR - MEDIUM</span>
                         <div class="action-btns">
@@ -1152,7 +1204,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="CIRCULAR - HARD" data-storage-key="CIRCULAR - HARD">
+                <li class="quiz-item" data-title="CIRCULAR - HARD" data-storage-key="CIRCULAR - HARD" data-total="13" data-document-title="CIRCULAR - HARD">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 CIRCULAR - HARD</span>
                         <div class="action-btns">
@@ -1172,7 +1224,7 @@
                 <button class="category-toggle" type="button" aria-expanded="true" aria-controls="readingQuizList" onclick="toggleQuizCategory('catEng', this)" title="Thu gọn SAT Reading & Writing">Thu gọn</button>
             </div>
             <ul id="readingQuizList" class="quiz-list">
-                <li class="quiz-item" data-title="Transitions Quiz" data-storage-key="Transitions Quiz">
+                <li class="quiz-item" data-title="Transitions Quiz" data-storage-key="Transitions Quiz" data-total="86" data-document-title="Logical Transitions">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Transitions Quiz</span>
                         <div class="action-btns">
@@ -1183,7 +1235,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Boundaries Quiz 107" data-storage-key="Boundaries Quiz 107">
+                <li class="quiz-item" data-title="Boundaries Quiz 107" data-storage-key="Boundaries Quiz 107" data-total="107" data-document-title="Boundaries">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Boundaries Quiz 107</span>
                         <div class="action-btns">
@@ -1194,7 +1246,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Form Structure and Sense" data-storage-key="Form Structure and Sense">
+                <li class="quiz-item" data-title="Form Structure and Sense" data-storage-key="Form Structure and Sense" data-total="104" data-document-title="Form Structure and Sense">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Form Structure and Sense</span>
                         <div class="action-btns">
@@ -1205,7 +1257,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="COE - QUESTION BANK - EASY" data-storage-key="COE_QB_EASY">
+                <li class="quiz-item" data-title="COE - QUESTION BANK - EASY" data-storage-key="COE_QB_EASY" data-total="71" data-document-title="COE - QUESTION BANK - EASY">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 COE - QUESTION BANK - EASY</span>
                         <div class="action-btns">
@@ -1216,7 +1268,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="COE - QUESTION BANK - HARD" data-storage-key="COE_QB_HARD">
+                <li class="quiz-item" data-title="COE - QUESTION BANK - HARD" data-storage-key="COE_QB_HARD" data-total="121" data-document-title="COE - QUESTION BANK - HARD">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 COE - QUESTION BANK - HARD</span>
                         <div class="action-btns">
@@ -1227,7 +1279,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="COE - QUESTION BANK - MEDIUM" data-storage-key="COE_QB_MEDIUM">
+                <li class="quiz-item" data-title="COE - QUESTION BANK - MEDIUM" data-storage-key="COE_QB_MEDIUM" data-total="85" data-document-title="COE - QUESTION BANK - MEDIUM">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 COE - QUESTION BANK - MEDIUM</span>
                         <div class="action-btns">
@@ -1238,7 +1290,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="COE_51_CAU" data-storage-key="COE_51_CAU">
+                <li class="quiz-item" data-title="COE_51_CAU" data-storage-key="COE_51_CAU" data-total="51" data-document-title="COE_51_CAU">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 COE_51_CAU</span>
                         <div class="action-btns">
@@ -1249,7 +1301,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="COE_LITERARY" data-storage-key="COE_LITERARY">
+                <li class="quiz-item" data-title="COE_LITERARY" data-storage-key="COE_LITERARY" data-total="31" data-document-title="COE_LITERARY">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 COE_LITERARY</span>
                         <div class="action-btns">
@@ -1260,7 +1312,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Word In Context - Question Bank - Easy" data-storage-key="WIC_QB_EASY">
+                <li class="quiz-item" data-title="Word In Context - Question Bank - Easy" data-storage-key="WIC_QB_EASY" data-total="142" data-document-title="WORD IN CONTEXT - EASY - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Word In Context - Question Bank - Easy</span>
                         <div class="action-btns">
@@ -1271,7 +1323,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Word In Context - Question Bank - Medium" data-storage-key="WIC_QB_MEDIUM">
+                <li class="quiz-item" data-title="Word In Context - Question Bank - Medium" data-storage-key="WIC_QB_MEDIUM" data-total="58" data-document-title="WORD IN CONTEXT - MEDIUM - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Word In Context - Question Bank - Medium</span>
                         <div class="action-btns">
@@ -1282,7 +1334,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Word In Context - Question Bank - HARD" data-storage-key="WIC_QB_HARD">
+                <li class="quiz-item" data-title="Word In Context - Question Bank - HARD" data-storage-key="WIC_QB_HARD" data-total="61" data-document-title="WORD IN CONTEXT - HARD - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Word In Context - Question Bank - HARD</span>
                         <div class="action-btns">
@@ -1293,7 +1345,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="Word In Context - 125C" data-storage-key="WORD IN CONTEXT - 125C">
+                <li class="quiz-item" data-title="Word In Context - 125C" data-storage-key="WORD IN CONTEXT - 125C" data-total="125" data-document-title="WORD IN CONTEXT - 125C">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Word In Context - 125C</span>
                         <div class="action-btns">
@@ -1304,7 +1356,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - Question Bank - EASY" data-storage-key="stunote_easy">
+                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - Question Bank - EASY" data-storage-key="stunote_easy" data-total="36" data-document-title="RHETORICAL SYNTHESIS - EASY - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 RHETORICAL SYNTHESIS - Question Bank - EASY</span>
                         <div class="action-btns">
@@ -1315,7 +1367,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - Question Bank - MEDIUM" data-storage-key="stunote_medium">
+                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - Question Bank - MEDIUM" data-storage-key="stunote_medium" data-total="124" data-document-title="RHETORICAL SYNTHESIS - MEDIUM - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 RHETORICAL SYNTHESIS - Question Bank - MEDIUM</span>
                         <div class="action-btns">
@@ -1326,7 +1378,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - Question Bank - HARD" data-storage-key="stunote_hard">
+                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - Question Bank - HARD" data-storage-key="stunote_hard" data-total="43" data-document-title="RHETORICAL SYNTHESIS - HARD - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 RHETORICAL SYNTHESIS - Question Bank - HARD</span>
                         <div class="action-btns">
@@ -1337,7 +1389,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="TEXT STRUCTURE AND PURPOSE - Question Bank - EASY" data-storage-key="strucpur_easy">
+                <li class="quiz-item" data-title="TEXT STRUCTURE AND PURPOSE - Question Bank - EASY" data-storage-key="strucpur_easy" data-total="51" data-document-title="TEXT STRUCTURE AND PURPOSE - EASY - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 TEXT STRUCTURE AND PURPOSE - Question Bank - EASY</span>
                         <div class="action-btns">
@@ -1348,7 +1400,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - WEEKLY" data-storage-key="stunote_weekly">
+                <li class="quiz-item" data-title="RHETORICAL SYNTHESIS - WEEKLY" data-storage-key="stunote_weekly" data-total="73" data-document-title="RHETORICAL SYNTHESIS WEEKLY NO ANS">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 RHETORICAL SYNTHESIS - WEEKLY</span>
                         <div class="action-btns">
@@ -1359,7 +1411,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="TEXT STRUCTURE AND PURPOSE - Question Bank - MEDIUM" data-storage-key="strucpur_medium">
+                <li class="quiz-item" data-title="TEXT STRUCTURE AND PURPOSE - Question Bank - MEDIUM" data-storage-key="strucpur_medium" data-total="56" data-document-title="TEXT STRUCTURE AND PURPOSE - MEDIUM - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 TEXT STRUCTURE AND PURPOSE - Question Bank - MEDIUM</span>
                         <div class="action-btns">
@@ -1370,7 +1422,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="CROSS-TEXT CONNECTION - Question Bank - EASY" data-storage-key="crosstext_easy">
+                <li class="quiz-item" data-title="CROSS-TEXT CONNECTION - Question Bank - EASY" data-storage-key="crosstext_easy" data-total="9" data-document-title="CROSS-TEXT CONNECTION - EASY - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 CROSS-TEXT CONNECTION - Question Bank - EASY</span>
                         <div class="action-btns">
@@ -1381,7 +1433,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="CROSS-TEXT CONNECTION - Question Bank - MEDIUM" data-storage-key="crosstext_medium">
+                <li class="quiz-item" data-title="CROSS-TEXT CONNECTION - Question Bank - MEDIUM" data-storage-key="crosstext_medium" data-total="24" data-document-title="CROSS-TEXT CONNECTION - MEDIUM - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 CROSS-TEXT CONNECTION - Question Bank - MEDIUM</span>
                         <div class="action-btns">
@@ -1392,7 +1444,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                 <li class="quiz-item" data-title="CROSS-TEXT CONNECTION - Question Bank - HARD" data-storage-key="crosstext_hard">
+                 <li class="quiz-item" data-title="CROSS-TEXT CONNECTION - Question Bank - HARD" data-storage-key="crosstext_hard" data-total="26" data-document-title="CROSS-TEXT CONNECTION - HARD - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 CROSS-TEXT CONNECTION - Question Bank - HARD</span>
                         <div class="action-btns">
@@ -1403,7 +1455,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                 <li class="quiz-item" data-title="CENTRAL IDEAS AND DETAILS - Question Bank - EASY" data-storage-key="centralidea_easy">
+                 <li class="quiz-item" data-title="CENTRAL IDEAS AND DETAILS - Question Bank - EASY" data-storage-key="centralidea_easy" data-total="41" data-document-title="CENTRAL IDEAS AND DETAILS - EASY - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 CENTRAL IDEAS AND DETAILS - Question Bank - EASY</span>
                         <div class="action-btns">
@@ -1414,7 +1466,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="CENTRAL IDEAS AND DETAILS - Question Bank - MEDIUM" data-storage-key="centralidea_medium">
+                <li class="quiz-item" data-title="CENTRAL IDEAS AND DETAILS - Question Bank - MEDIUM" data-storage-key="centralidea_medium" data-total="52" data-document-title="CENTRAL IDEAS AND DETAILS - EASY - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 CENTRAL IDEAS AND DETAILS - Question Bank - MEDIUM</span>
                         <div class="action-btns">
@@ -1425,7 +1477,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="TRANSITIONS - Question Bank - HARD" data-storage-key="transitions_hard">
+                <li class="quiz-item" data-title="TRANSITIONS - Question Bank - HARD" data-storage-key="transitions_hard" data-total="41" data-document-title="TRANSITION - HARD - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 TRANSITIONS - Question Bank - HARD</span>
                         <div class="action-btns">
@@ -1436,7 +1488,7 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="TRANSITIONS - Question Bank - MEDIUM" data-storage-key="transitions_medium">
+                <li class="quiz-item" data-title="TRANSITIONS - Question Bank - MEDIUM" data-storage-key="transitions_medium" data-total="73" data-document-title="TRANSITION - MEDIUM - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 TRANSITIONS - Question Bank - MEDIUM</span>
                         <div class="action-btns">
@@ -1447,87 +1499,12 @@
                     <div class="progress-container"><div class="progress-bar"></div></div>
                     <div class="progress-text">Chưa bắt đầu</div>
                 </li>
-                <li class="quiz-item" data-title="INFERENCE - QUESTION BANK - EASY" data-storage-key="INFER_QB_EASY">
+                <li class="quiz-item" data-title="INFERENCE - QUESTION BANK - EASY" data-storage-key="INFER_QB_EASY" data-total="21" data-document-title="INFERENCE - EASY - QUESTIONBANK">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 INFERENCE - QUESTION BANK - EASY</span>
                         <div class="action-btns">
                             <button class="btn-start" onclick="openTimerModal('INFER_QB_EASY.html', 'INFERENCE - QUESTION BANK - EASY', 'INFER_QB_EASY')">Làm bài</button>
                             <button class="btn-reset" onclick="resetQuizProgress('INFER_QB_EASY')">🔄 Làm lại</button>
-                        </div>
-                    </div>
-                    <div class="progress-container"><div class="progress-bar"></div></div>
-                    <div class="progress-text">Chưa bắt đầu</div>
-                </li>
-            </ul>
-        </div>
-
-        <div id="catBluebook" class="quiz-category hidden">
-            <div class="category-title">
-                <span>📘 REAL TEST</span>
-                <button class="category-toggle" type="button" aria-expanded="true" aria-controls="bluebookQuizList" onclick="toggleQuizCategory('catBluebook', this)" title="Thu gọn REAL TEST">Thu gọn</button>
-            </div>
-            <ul id="bluebookQuizList" class="quiz-list">
-                <li class="quiz-item" data-title="11/2026_US/ORG_1" data-storage-key="11/2026_US/ORG_1" data-total="147">
-                    <div class="quiz-item-header">
-                        <span class="quiz-title">📝 11/2026_US/ORG_1</span>
-                        <div class="action-btns">
-                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_1.html', '11/2026_US/ORG_1', '11/2026_US/ORG_1')">Làm bài</button>
-                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_1')">🔄 Làm lại</button>
-                        </div>
-                    </div>
-                    <div class="progress-container"><div class="progress-bar"></div></div>
-                    <div class="progress-text">Chưa bắt đầu</div>
-                </li>
-                <li class="quiz-item" data-title="11/2026_US/ORG_2" data-storage-key="11/2026_US/ORG_2" data-total="147">
-                    <div class="quiz-item-header">
-                        <span class="quiz-title">📝 11/2026_US/ORG_2</span>
-                        <div class="action-btns">
-                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_2.html', '11/2026_US/ORG_2', '11/2026_US/ORG_2')">Làm bài</button>
-                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_2')">🔄 Làm lại</button>
-                        </div>
-                    </div>
-                    <div class="progress-container"><div class="progress-bar"></div></div>
-                    <div class="progress-text">Chưa bắt đầu</div>
-                </li>
-                <li class="quiz-item" data-title="11/2026_US/ORG_4" data-storage-key="11/2026_US/ORG_4" data-total="26">
-                    <div class="quiz-item-header">
-                        <span class="quiz-title">📝 11/2026_US/ORG_4</span>
-                        <div class="action-btns">
-                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_4.html', '11/2026_US/ORG_4', '11/2026_US/ORG_4')">Làm bài</button>
-                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_4')">🔄 Làm lại</button>
-                        </div>
-                    </div>
-                    <div class="progress-container"><div class="progress-bar"></div></div>
-                    <div class="progress-text">Chưa bắt đầu</div>
-                </li>
-                <li class="quiz-item" data-title="11/2026_US/ORG_5" data-storage-key="11/2026_US/ORG_5" data-total="27">
-                    <div class="quiz-item-header">
-                        <span class="quiz-title">📝 11/2026_US/ORG_5</span>
-                        <div class="action-btns">
-                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_5.html', '11/2026_US/ORG_5', '11/2026_US/ORG_5')">Làm bài</button>
-                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_5')">🔄 Làm lại</button>
-                        </div>
-                    </div>
-                    <div class="progress-container"><div class="progress-bar"></div></div>
-                    <div class="progress-text">Chưa bắt đầu</div>
-                </li>
-                <li class="quiz-item" data-title="11/2026_US/ORG_6" data-storage-key="11/2026_US/ORG_6" data-total="27">
-                    <div class="quiz-item-header">
-                        <span class="quiz-title">📝 11/2026_US/ORG_6</span>
-                        <div class="action-btns">
-                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_6.html', '11/2026_US/ORG_6', '11/2026_US/ORG_6')">Làm bài</button>
-                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_6')">🔄 Làm lại</button>
-                        </div>
-                    </div>
-                    <div class="progress-container"><div class="progress-bar"></div></div>
-                    <div class="progress-text">Chưa bắt đầu</div>
-                </li>
-                <li class="quiz-item" data-title="11/2026_US/ORG_7" data-storage-key="11/2026_US/ORG_7" data-total="26">
-                    <div class="quiz-item-header">
-                        <span class="quiz-title">📝 11/2026_US/ORG_7</span>
-                        <div class="action-btns">
-                            <button class="btn-start" onclick="openTimerModal('11/2026_US/ORG_7.html', '11/2026_US/ORG_7', '11/2026_US/ORG_7')">Làm bài</button>
-                            <button class="btn-reset" onclick="resetQuizProgress('11/2026_US/ORG_7')">🔄 Làm lại</button>
                         </div>
                     </div>
                     <div class="progress-container"><div class="progress-bar"></div></div>
@@ -1612,7 +1589,8 @@
 <!-- Modal Review Trước Khi Nộp Bài -->
 <div id="preSubmitModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 10005;">
     <div style="background: white; padding: 25px 30px; border-radius: 12px; max-width: 480px; width: 90%; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.3);">
-        <h2 style="margin-top: 0; color: #2c3e50;">📋 Kiểm Tra Bài Trước Khi Nộp</h2>
+        <h2 id="preSubmitTitle" style="margin-top: 0; color: #2c3e50;">📋 Kiểm Tra Bài Trước Khi Nộp</h2>
+        <p id="preSubmitNote" style="margin: 0; color: #666; font-size: .95em;"></p>
         <div style="text-align: left; background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 0.95em; line-height: 1.6;">
             <p style="margin: 5px 0;">📊 Tổng số câu hỏi: <strong id="revTotal">0</strong></p>
             <p style="margin: 5px 0; color: #27ae60;">✅ Đã hoàn thành: <strong id="revAnswered">0</strong> câu</p>
@@ -1621,7 +1599,24 @@
         </div>
         <div style="display: flex; gap: 10px; justify-content: center;">
             <button onclick="closePreSubmitModal()" style="background: #7f8c8d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; flex: 1;">Quay lại làm tiếp</button>
-            <button onclick="confirmFinalSubmit()" style="background: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; flex: 1;">Xác nhận nộp bài</button>
+            <button id="preSubmitConfirm" onclick="confirmFinalSubmit()" style="background: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; flex: 1;">Xác nhận nộp bài</button>
+        </div>
+    </div>
+</div>
+
+<!-- Kết quả sau khi nộp hoặc làm xong -->
+<div id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" style="display: none;">
+    <div class="result-card">
+        <h2 id="resultTitle"></h2>
+        <p class="result-score"><strong id="resultScore"></strong> <span>câu đúng</span></p>
+        <p class="result-percent" id="resultPercent"></p>
+        <dl>
+            <dt>Câu sai</dt><dd id="resultWrong"></dd>
+            <dt>Bỏ trống</dt><dd id="resultBlank"></dd>
+        </dl>
+        <div class="result-actions">
+            <button type="button" class="result-review" onclick="closeResultModal()">Xem lại bài</button>
+            <button type="button" class="result-exit" onclick="closeResultModal(); exitQuiz()">Thoát</button>
         </div>
     </div>
 </div>
@@ -1718,16 +1713,6 @@
     };
     window.sendResultToFirebase = sendResultWhenReady;
 
-    const STUDENT_PASSCODES = {
-        "DUCANH":  { name: "Đức Anh", role: "full_student" },
-        "DINHANH":  { name: "Đình Anh", role: "full_student" },
-        "CONGMINH":  { name: "Công Minh", role: "full_student" },
-        "KYDUYEN":  { name: "Kỳ Duyên", role: "full_student" },
-        "PHUONGCHI":  { name: "Phương Chi", role: "full_student" },
-        "TRIAL":    { name: "Ốc",       role: "full_student" },
-        "6868":     { name: "Admin",    role: "admin" }
-    };
-
     let selectedQuizUrl = "";
     let selectedQuizTitle = "";
     let selectedQuizStorageKey = "";
@@ -1738,22 +1723,26 @@
     let questionTimingEnabled = false;
     let pendingSubmitEvent = null;
     let bypassInterceptor = false;
+    let isFinalSubmission = false;
+    let submittedByTimeout = false;
     let trackedQuestionNumber = 0;
     let isRestoringDraft = false;
     let draftSyncErrorShown = false;
     let previousCapturedAnswers = {};
     let previousCapturedDraftKey = '';
 
-    function showToast(msg) {
+    let toastTimer = null;
+    function showToast(msg, duration = 2000) {
         const toast = document.getElementById('toastMessage');
         if (!toast) return;
         toast.innerText = msg || "💾 Tiến độ làm bài đã được lưu!";
         toast.style.display = 'block';
         toast.style.opacity = '1';
-        setTimeout(() => {
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
             toast.style.opacity = '0';
-            setTimeout(() => { toast.style.display = 'none'; }, 300);
-        }, 2000);
+            toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 300);
+        }, duration);
     }
 
     async function autoDetectTotalQuestions() {
@@ -1761,6 +1750,9 @@
         for (let item of items) {
             const btn = item.querySelector('.btn-start');
             if (!btn) continue;
+            // Đề đã ghi sẵn data-total và data-document-title thì không cần tải file về đếm.
+            // Đề mới thêm mà chưa ghi vẫn được đếm tự động như trước.
+            if (item.dataset.total && item.dataset.documentTitle) continue;
             
             const match = btn.getAttribute('onclick')?.match(/openTimerModal\('([^']+)',\s*'([^']+)',\s*'([^']+)'\)/);
             if (match && match[1]) {
@@ -1821,18 +1813,37 @@
         updateAllProgressBars();
     }
 
-    function checkPasscode() {
-        const code = document.getElementById('passcode').value.trim().toUpperCase();
-        const student = STUDENT_PASSCODES[code];
-        if (student) {
-            document.getElementById('errorMsg').style.display = 'none';
-            sessionStorage.setItem('studentName', student.name);
-            sessionStorage.setItem('userRole', student.role);
-            sessionStorage.setItem('studentId', code);
-            applyAccessRights();
-        } else {
-            document.getElementById('errorMsg').style.display = 'block';
+    function showLoginError(message) {
+        const error = document.getElementById('errorMsg');
+        error.innerText = `❌ ${message}`;
+        error.style.display = 'block';
+    }
+
+    function setLoginBusy(isBusy) {
+        const button = document.getElementById('loginButton');
+        button.disabled = isBusy;
+        button.innerText = isBusy ? 'Đang vào…' : 'Vào Bài Tập';
+    }
+
+    // Phần đăng nhập thật nằm ở script module cuối trang (window.saturnifySignIn).
+    async function checkPasscode() {
+        const code = document.getElementById('passcode').value.trim();
+        document.getElementById('errorMsg').style.display = 'none';
+        if (!code) return showLoginError('Em chưa nhập mã.');
+        if (typeof window.saturnifySignIn !== 'function') {
+            return showLoginError('Trang chưa tải xong. Đợi vài giây rồi bấm lại.');
         }
+        setLoginBusy(true);
+        const message = await window.saturnifySignIn(code);
+        setLoginBusy(false);
+        if (message) showLoginError(message);
+    }
+
+    function startSession(profile) {
+        sessionStorage.setItem('studentName', profile.name);
+        sessionStorage.setItem('userRole', profile.role);
+        sessionStorage.setItem('studentId', profile.studentId);
+        applyAccessRights();
     }
 
     function applyAccessRights() {
@@ -1842,29 +1853,31 @@
 
         document.getElementById('loginSection').classList.add('hidden');
         document.getElementById('welcomeSection').classList.remove('hidden');
-        document.getElementById('userInfoText').innerText = `👋 Xin chào học sinh: ${name}`;
+        document.getElementById('mainContent').classList.add('is-signed-in');
+        document.getElementById('userInfoText').innerText = `👋 Xin chào, ${name}`;
         document.getElementById('quizContent').classList.remove('hidden');
 
         if (role === 'admin') {
             document.getElementById('adminLink').classList.remove('hidden');
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.remove('hidden');
-            document.getElementById('catBluebook').classList.remove('hidden');
         } else if (role === 'math_only') {
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.add('hidden');
-            document.getElementById('catBluebook').classList.add('hidden');
+        } else if (role === 'reading_only') {
+            document.getElementById('catMath').classList.add('hidden');
+            document.getElementById('catEng').classList.remove('hidden');
         } else if (role === 'full_student') {
             document.getElementById('catMath').classList.remove('hidden');
             document.getElementById('catEng').classList.remove('hidden');
-            document.getElementById('catBluebook').classList.remove('hidden');
         }
 
         updateAllProgressBars();
         autoDetectTotalQuestions();
     }
 
-    function logout() {
+    async function logout() {
+        await window.saturnifySignOut?.();
         sessionStorage.clear();
         location.reload();
     }
@@ -2068,7 +2081,14 @@
                     bar.style.width = percent + '%';
                     bar.innerText = percent > 0 ? percent + '%' : '';
                     
-                    if (answeredCount > 0 && percent < 100) {
+                    const submitted = readSubmittedScore(studentId, storageKeyName);
+                    if (submitted) {
+                        percent = 100;
+                        bar.style.width = '100%';
+                        bar.innerText = '';
+                        text.innerText = `✅ Đã nộp: đúng ${submitted.score}/${submitted.total} câu`;
+                        if (startBtn) startBtn.innerText = 'Xem lại';
+                    } else if (answeredCount > 0 && percent < 100) {
                         text.innerText = `🔄 Bài đang làm dở: ${answeredCount}/${total} câu (${percent}%)`;
                         if (startBtn) startBtn.innerText = "▶ Làm tiếp";
                     } else if (percent === 100) {
@@ -2092,6 +2112,52 @@
             }
         });
         updateQuizGroupProgress();
+        renderContinueSection(studentId);
+    }
+
+    function readSubmittedScore(studentId, storageKey) {
+        try {
+            const saved = JSON.parse(localStorage.getItem(`quiz_submitted_${studentId}_${storageKey}`) || 'null');
+            return saved && Number.isFinite(saved.score) && Number.isFinite(saved.total) ? saved : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    // Tối đa 3 bài đang làm dở, bài mở gần nhất đứng trước.
+    function renderContinueSection(studentId) {
+        const list = document.getElementById('continueList');
+        const items = [...document.querySelectorAll('.quiz-item')]
+            .map(item => {
+                const key = item.getAttribute('data-storage-key') || item.getAttribute('data-title');
+                return {
+                    item, key,
+                    answered: Number(item.dataset.answered) || 0,
+                    total: Number(item.dataset.total) || 0,
+                    at: Number(localStorage.getItem(`quiz_draft_${studentId}_${key}_at`)) || 0
+                };
+            })
+            .filter(entry => entry.answered > 0 && entry.answered < entry.total &&
+                !entry.item.closest('.quiz-category')?.classList.contains('hidden') &&
+                !readSubmittedScore(studentId, entry.key))
+            .sort((a, b) => b.at - a.at)
+            .slice(0, 3);
+        document.getElementById('continueSection').hidden = !items.length;
+        list.replaceChildren(...items.map(({ item, answered, total }) => {
+            const card = document.createElement('div');
+            card.className = 'continue-card';
+            const title = document.createElement('strong');
+            title.textContent = item.getAttribute('data-title');
+            const progress = document.createElement('small');
+            progress.textContent = `Đã làm ${answered}/${total} câu`;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = 'Làm tiếp';
+            button.setAttribute('aria-label', `Làm tiếp ${title.textContent}`);
+            button.addEventListener('click', () => item.querySelector('.btn-start').click());
+            card.append(title, progress, button);
+            return card;
+        }));
     }
 
     let studentHistoryRefreshInFlight = false;
@@ -2130,6 +2196,8 @@
                 scoreStr = `${scoreNum} câu`;
             }
 
+            if (item.answeredCount > 0 && item.answeredCount < totalNum) scoreStr += `<br><small>làm ${Number(item.answeredCount)}/${totalNum} câu</small>`;
+
             const timeStr = item.displayTime || item.timestamp || "Vừa xong";
             const canReview = isReviewableHistoryItem(item);
             const reviewButton = canReview
@@ -2137,10 +2205,10 @@
                     : '<button class="btn-detail" disabled title="Chưa có câu trả lời để xem lại">🔒 Chưa có dữ liệu</button>';
 
             tr.innerHTML = `
-                <td><strong>${item.quizTitle || item.title || 'Bài làm'}</strong></td>
+                <td><strong>${escapeHtml(item.quizTitle || item.title || 'Bài làm')}</strong></td>
                 <td>Lần ${item.attempt || 1}</td>
                 <td><span style="color: #27ae60; font-weight: bold;">${scoreStr}</span></td>
-                <td>${timeStr}</td>
+                <td>${escapeHtml(timeStr)}</td>
                 <td>${reviewButton}</td>
             `;
             tbody.appendChild(tr);
@@ -2173,6 +2241,7 @@
                 };
                 const existingIndex = history.findIndex(item =>
                     item.firestoreResultId === cloudResult.firestoreResultId ||
+                    (item.attemptId && item.attemptId === cloudResult.firestoreResultId) ||
                     resultHistoryFingerprint(item) === resultHistoryFingerprint(cloudResult)
                 );
 
@@ -2260,7 +2329,12 @@
     function openHistoryDetailModal(index) {
         const currentName = sessionStorage.getItem('studentName');
         const history = JSON.parse(localStorage.getItem('sat_results') || '[]');
-        const studentHistory = history.filter(h => h.studentName === currentName || h.name === currentName);
+        const currentId = sessionStorage.getItem('studentId');
+        // Phải lọc giống renderStudentHistory thì số thứ tự mới khớp.
+        const studentHistory = history.filter(h =>
+            h.studentName === currentName || h.name === currentName ||
+            h.id === currentId || h.studentId === currentId
+        );
         const item = studentHistory[index];
         if (!item) return;
         if (!isReviewableHistoryItem(item)) {
@@ -2388,6 +2462,9 @@
             localStorage.removeItem(draftKey);
             localStorage.removeItem(`${draftKey}_total`);
             localStorage.removeItem(`${draftKey}_times`);
+            localStorage.removeItem(`${draftKey}_at`);
+            localStorage.removeItem(`quiz_attempt_${studentId}_${key}`);
+            localStorage.removeItem(`quiz_submitted_${studentId}_${key}`);
             localStorage.removeItem(`quiz_pager_${studentId}_${key}`);
             sessionStorage.removeItem(`timer_end_${studentId}_${key}`);
             if (clearCloud) {
@@ -2425,6 +2502,7 @@
         trackedQuestionNumber = 0;
         clearInterval(timerInterval);
         clearInterval(autoSaveInterval);
+        isFinalSubmission = false;
         previousCapturedAnswers = {};
         previousCapturedDraftKey = '';
 
@@ -2454,8 +2532,8 @@
                 if (totalSeconds <= 0) {
                     clearInterval(timerInterval);
                     sessionStorage.removeItem(timerStorageKey);
-                    alert("⏰ Hết giờ thi! Hệ thống sẽ tự động nộp bài.");
-                    forceSubmitQuiz();
+                    closePreSubmitModal();
+                    submitWholeQuiz(true);
                 }
                 updateTimerDisplay();
             }, 1000);
@@ -2503,7 +2581,7 @@
             }
         };
 
-        iframe.src = selectedQuizUrl + joinChar + 'studentName=' + encodeURIComponent(curName) + '&studentId=' + encodeURIComponent(curId) + '&saturnifyQuestionTimer=' + questionTimerParam;
+        iframe.src = selectedQuizUrl + joinChar + 'studentName=' + encodeURIComponent(curName) + '&studentId=' + encodeURIComponent(curId) + '&saturnifyQuestionTimer=' + questionTimerParam + '&saturnifyMode=' + currentQuizMode;
         document.getElementById('quizRunner').classList.remove('hidden');
     }
 
@@ -2563,6 +2641,11 @@
             iframeDoc.querySelectorAll('input[type="radio"]').forEach(input => { input.checked = false; });
             iframeDoc.querySelectorAll('input[type="text"], input[type="number"]').forEach(input => { input.value = ''; });
 
+            // Bản nháp cũ có khi dùng khóa "1" thay vì "question1"
+            savedAnswers = Object.fromEntries(Object.entries(savedAnswers).map(([key, value]) => [
+                /^\d+$/.test(key) && iframeDoc.getElementsByName(`question${key}`).length ? `question${key}` : key, value
+            ]));
+
             Object.entries(savedAnswers).forEach(([qName, val]) => {
                 const radio = [...iframeDoc.querySelectorAll('input[type="radio"]')]
                     .find(input => input.name === qName && input.value === String(val));
@@ -2591,7 +2674,7 @@
             try {
                 localStorage.setItem(draftKey, JSON.stringify(savedAnswers));
                 localStorage.setItem(draftKey + '_times', JSON.stringify(questionTimes));
-                const totalQuestions = iframeDoc.querySelectorAll('.question-block, .question').length;
+                const totalQuestions = countScoredQuestions(iframeDoc);
                 if (totalQuestions > 0) localStorage.setItem(draftKey + '_total', String(totalQuestions));
             } catch (error) {
                 console.warn('Không thể cập nhật bản lưu tiến độ trên thiết bị này:', error);
@@ -2606,6 +2689,11 @@
             showToast('⚠️ Không thể khôi phục tiến độ bài làm.');
             return false;
         }
+    }
+
+    // Câu thiếu dữ liệu (.question-void) không tính điểm nên không đếm vào tổng.
+    function countScoredQuestions(iframeDoc) {
+        return iframeDoc.querySelectorAll('.question-block:not(.question-void), .question:not(.question-void)').length;
     }
 
     // TÍNH NĂNG BẢO LƯU TIẾN ĐỘ (SAVE PROGRESS)
@@ -2634,7 +2722,7 @@
                 }
             });
 
-            const totalQ = questionBlocks.length;
+            const totalQ = countScoredQuestions(iframeDoc);
             const currentQuestion = document.getElementById('quizIframe').contentWindow.__saturnifyCurrentQuestion || null;
             const storageKey = selectedQuizStorageKey;
             const draftKey = `quiz_draft_${studentId}_${storageKey}`;
@@ -2646,6 +2734,7 @@
                 localStorage.setItem(draftKey, JSON.stringify(answersMap));
                 localStorage.setItem(draftKey + '_times', JSON.stringify(questionTimes));
                 if (totalQ > 0) localStorage.setItem(draftKey + '_total', totalQ);
+                if (Object.keys(answersMap).length) localStorage.setItem(draftKey + '_at', String(Date.now()));
             } catch (error) {
                 console.warn('Không thể lưu tiến độ trên thiết bị này:', error);
             }
@@ -2881,55 +2970,60 @@
         } catch (e) { console.log("Lỗi chèn thanh điều hướng:", e); }
     }
 
+    // Mọi đề đều có nút #checkBtn. Bắt ở giai đoạn capture để chạy trước phần chấm bài của đề.
     function setupIframeSubmitInterceptor() {
-        try {
-            const iframeDoc = document.getElementById('quizIframe').contentWindow.document;
-            const submitBtn = iframeDoc.querySelector('button[onclick*="submit"], button[onclick*="checkCurrentAnswers"]');
-
-            if (submitBtn) {
-                const originalOnClick = submitBtn.onclick;
-                submitBtn.onclick = null;
-
-                submitBtn.addEventListener('click', function(e) {
-                    if (bypassInterceptor) {
-                        bypassInterceptor = false;
-                        if (typeof originalOnClick === 'function') originalOnClick.call(this, e);
-                        return true;
-                    }
-
-                    e.stopImmediatePropagation();
-                    e.preventDefault();
-
-                    const questionBlocks = iframeDoc.querySelectorAll('.question-block, .question');
-                    let unanswered = [];
-                    let flagged = [];
-
-                    questionBlocks.forEach((block, index) => {
-                        const qNum = index + 1;
-                        const checked = block.querySelector('input[type="radio"]:checked');
-                        const inputFilled = block.querySelector('input[type="text"]');
-                        
-                        const isAnswered = checked || (inputFilled && inputFilled.value.trim() !== '');
-                        if (!isAnswered) unanswered.push(qNum);
-                        if (block.classList.contains('flagged-for-review')) flagged.push(qNum);
-                    });
-
-                    document.getElementById('revTotal').innerText = questionBlocks.length;
-                    document.getElementById('revAnswered').innerText = questionBlocks.length - unanswered.length;
-                    document.getElementById('revUnanswered').innerText = unanswered.length;
-                    document.getElementById('revUnansweredList').innerText = unanswered.length > 0 ? `(Câu: ${unanswered.join(', ')})` : '';
-                    document.getElementById('revFlagged').innerText = flagged.length;
-                    document.getElementById('revFlaggedList').innerText = flagged.length > 0 ? `(Câu: ${flagged.join(', ')})` : '';
-
-                    document.getElementById('preSubmitModal').style.display = 'flex';
-                    pendingSubmitEvent = () => {
-                        bypassInterceptor = true;
-                        submitBtn.click();
-                    };
-                    return false;
-                });
+        const iframeDoc = document.getElementById('quizIframe').contentWindow.document;
+        iframeDoc.addEventListener('click', event => {
+            if (!event.target.closest?.('#checkBtn')) return;
+            if (bypassInterceptor) {
+                bypassInterceptor = false;
+                return;
             }
-        } catch (err) { console.log("Không thể truy cập iframe.", err); }
+            const review = reviewBeforeSubmit(iframeDoc);
+            const isTest = currentQuizMode === 'test';
+            // Luyện tập: kiểm tra từng câu một, hoặc đã làm hết bài, thì chấm ngay cho nhanh.
+            if (!isTest && (review.pending.length <= 1 || review.unanswered.length === 0)) return;
+            event.stopImmediatePropagation();
+            event.preventDefault();
+            openPreSubmitModal(review, isTest);
+        }, true);
+    }
+
+    function reviewBeforeSubmit(iframeDoc) {
+        const review = { total: 0, answered: 0, pending: [], unanswered: [], flagged: [] };
+        iframeDoc.querySelectorAll('.question-block, .question').forEach((block, index) => {
+            if (block.classList.contains('question-void')) return;
+            const number = index + 1;
+            const textInput = [...block.querySelectorAll('input[type="text"], input[type="number"]')].find(input => input.value.trim() !== '');
+            const isAnswered = Boolean(block.querySelector('input[type="radio"]:checked') || textInput);
+            review.total++;
+            if (isAnswered) review.answered++;
+            else review.unanswered.push(number);
+            if (isAnswered && block.dataset.locked !== 'true') review.pending.push(number);
+            if (block.classList.contains('flagged-for-review')) review.flagged.push(number);
+        });
+        return review;
+    }
+
+    function openPreSubmitModal(review, isTest) {
+        const setText = (id, text) => { document.getElementById(id).innerText = text; };
+        const list = numbers => numbers.length ? `(Câu: ${numbers.join(', ')})` : '';
+        setText('preSubmitTitle', isTest ? '📋 Nộp bài thi?' : '📋 Kiểm tra các câu đã chọn?');
+        setText('preSubmitNote', isTest
+            ? 'Nộp xong là khóa bài, em không sửa được nữa.'
+            : 'Các câu đã chọn sẽ được chấm và khóa lại. Em vẫn làm tiếp được các câu còn trống.');
+        setText('preSubmitConfirm', isTest ? 'Nộp bài' : 'Chấm các câu đã chọn');
+        setText('revTotal', review.total);
+        setText('revAnswered', review.answered);
+        setText('revUnanswered', review.unanswered.length);
+        setText('revUnansweredList', list(review.unanswered));
+        setText('revFlagged', review.flagged.length);
+        setText('revFlaggedList', list(review.flagged));
+        document.getElementById('preSubmitModal').style.display = 'flex';
+        pendingSubmitEvent = () => {
+            if (isTest) submitWholeQuiz(false);
+            else clickCheckButton();
+        };
     }
 
     function closePreSubmitModal() {
@@ -2938,19 +3032,94 @@
     }
 
     function confirmFinalSubmit() {
-        document.getElementById('preSubmitModal').style.display = 'none';
-        if (typeof pendingSubmitEvent === 'function') {
-            pendingSubmitEvent();
-        }
+        const submit = pendingSubmitEvent;
+        closePreSubmitModal();
+        submit?.();
     }
 
-    function forceSubmitQuiz() {
+    function clickCheckButton() {
+        const button = document.getElementById('quizIframe').contentWindow.document.getElementById('checkBtn');
+        if (!button) return false;
+        bypassInterceptor = true;
+        button.click();
+        bypassInterceptor = false;
+        return true;
+    }
+
+    // Nộp cả bài: chấm hết, khóa bài và dừng đồng hồ. Dùng khi hết giờ hoặc nộp bài thi thử.
+    function submitWholeQuiz(isTimeUp) {
+        const iframeWindow = document.getElementById('quizIframe').contentWindow;
+        clearInterval(timerInterval);
+        sessionStorage.removeItem(`timer_end_${sessionStorage.getItem('studentId') || 'guest'}_${selectedQuizStorageKey}`);
+        isFinalSubmission = true;
+        submittedByTimeout = isTimeUp;
+        iframeWindow.__saturnifyFinalSubmit = true;
+        if (!clickCheckButton()) {
+            showToast('⚠️ Đề này chưa tự nộp được. Em báo giáo viên giúp nhé.');
+            return;
+        }
+        iframeWindow.document.querySelectorAll('.question-block input, .question input').forEach(input => { input.disabled = true; });
+        document.getElementById('timerLabel').innerText = isTimeUp ? '⏰ Hết giờ, bài đã được nộp' : '✅ Đã nộp bài';
+        document.getElementById('timerText').innerText = '';
+    }
+
+    function openResultModal(result, isFinal) {
+        const wrong = [];
+        const blank = [];
+        Object.entries(result.answers || {}).forEach(([key, answer]) => {
+            const number = Number(key.match(/\d+/)?.[0]);
+            if (!answer?.isAnswered) blank.push(number);
+            else if (!answer.isCorrect) wrong.push(number);
+        });
+        const setText = (id, text) => { document.getElementById(id).innerText = text; };
+        setText('resultTitle', submittedByTimeout && isFinal ? '⏰ Hết giờ! Bài đã được nộp' : '🎉 Kết quả bài làm');
+        setText('resultScore', `${result.score}/${result.total}`);
+        setText('resultPercent', result.percentage);
+        setText('resultWrong', wrong.length ? wrong.join(', ') : 'Không có');
+        setText('resultBlank', blank.length ? blank.join(', ') : 'Không có');
+        document.getElementById('resultModal').style.display = 'flex';
+    }
+
+    function closeResultModal() {
+        document.getElementById('resultModal').style.display = 'none';
+    }
+
+    /* Một lượt làm = từ lúc bắt đầu tới khi làm xong, nộp hoặc bấm Làm lại.
+       Kiểm tra nhiều lần trong một lượt chỉ cập nhật một dòng kết quả, và câu nào
+       đã chấm rồi thì giữ đáp án chọn lần đầu. */
+    function mergeIntoAttempt(studentId, storageKey, result) {
+        const attemptKey = `quiz_attempt_${studentId}_${storageKey}`;
+        let attempt = null;
+        try { attempt = JSON.parse(localStorage.getItem(attemptKey) || 'null'); } catch (error) {}
+        if (!attempt?.id) {
+            attempt = { id: `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`, checked: {}, startTime: result.startTime };
+        }
+        Object.entries(result.answers || {}).forEach(([key, answer]) => {
+            if (!answer || typeof answer !== 'object') return;
+            if (attempt.checked[key]) Object.assign(answer, attempt.checked[key]);
+            else if (answer.isAnswered) {
+                attempt.checked[key] = {
+                    userChoice: answer.userChoice, correctAnswer: answer.correctAnswer, isCorrect: answer.isCorrect, isAnswered: true
+                };
+            }
+        });
+        const answers = Object.values(result.answers || {}).filter(answer => answer && typeof answer === 'object');
+        if (answers.length) {
+            result.score = answers.filter(answer => answer.isCorrect).length;
+            result.answeredCount = answers.filter(answer => answer.isAnswered).length;
+            result.percentage = `${Math.round((result.score / Math.max(1, result.total)) * 100)}%`;
+        }
+        result.attemptId = attempt.id;
+        result.startTime = attempt.startTime || result.startTime;
+        try { localStorage.setItem(attemptKey, JSON.stringify(attempt)); } catch (error) {}
+        return result;
+    }
+
+    function finishAttempt(studentId, storageKey, result) {
+        localStorage.removeItem(`quiz_attempt_${studentId}_${storageKey}`);
         try {
-            bypassInterceptor = true;
-            const iframeDoc = document.getElementById('quizIframe').contentWindow.document;
-            const btn = iframeDoc.querySelector('button[onclick*="submit"], button[onclick*="checkCurrentAnswers"]');
-            if(btn) btn.click();
-        } catch (e) {}
+            localStorage.setItem(`quiz_submitted_${studentId}_${storageKey}`, JSON.stringify({ score: result.score, total: result.total }));
+        } catch (error) {}
     }
 
     function updateTimerDisplay() {
@@ -3100,17 +3269,19 @@
         document.getElementById('questionTimerText').hidden = true;
         captureAndSaveDraftFromIframe(false);
 
-        document.getElementById('quizIframe').src = '';
+        // Bỏ onload trước khi dọn khung, nếu không nó sẽ chạy khôi phục nháp trên trang trống và báo lỗi oan.
+        const iframe = document.getElementById('quizIframe');
+        iframe.onload = null;
+        iframe.src = 'about:blank';
         document.getElementById('quizRunner').classList.add('hidden');
         document.getElementById('mainContent').classList.remove('hidden');
         updateAllProgressBars();
     }
 
     window.onload = function() {
+        // Vào bài sau khi Firebase xác nhận đăng nhập, xem onUser ở script module cuối trang.
         groupQuizCards();
-        if (sessionStorage.getItem('userRole')) {
-            applyAccessRights();
-        }
+        if (sessionStorage.getItem('userRole')) setLoginBusy(true);
     };
 
     function collectCheckedAnswerDetails(iframeDocument) {
@@ -3122,6 +3293,7 @@
         const answers = {};
 
         blocks.forEach((block, index) => {
+            if (block.classList.contains('question-void')) return;
             const selectedRadio = block.querySelector('input[type="radio"]:checked');
             const selectedLabel = selectedRadio?.closest('label');
             const textInput = [...block.querySelectorAll('input[type="text"], input[type="number"]')]
@@ -3157,12 +3329,13 @@
             };
         });
 
-        if (!checkedStateCount) return null;
+        if (!checkedStateCount && !isFinalSubmission) return null;
+        const total = countScoredQuestions(iframeDocument);
         return {
             answers,
             score: correctCount,
-            total: blocks.length,
-            percentage: blocks.length ? `${Math.round((correctCount / blocks.length) * 100)}%` : '0%'
+            total,
+            percentage: total ? `${Math.round((correctCount / total) * 100)}%` : '0%'
         };
     }
 
@@ -3187,7 +3360,8 @@
             }
         }
 
-        if (event.data.type === 'SAT_SUBMIT_RESULT') {
+        if (event.data.type === 'SAT_SUBMIT_RESULT' &&
+            event.source === document.getElementById('quizIframe').contentWindow) {
             captureAndSaveDraftFromIframe(false);
             const resultData = event.data.data || {};
             const localResultId = resultData.id;
@@ -3205,6 +3379,9 @@
             const normalizedScore = normalizeQuizScore(resultData);
             resultData.score = normalizedScore.score;
             resultData.total = normalizedScore.total;
+            mergeIntoAttempt(sessionStorage.getItem('studentId') || 'guest', selectedQuizStorageKey, resultData);
+            const isFinal = isFinalSubmission;
+            const isComplete = isFinal || resultData.answeredCount >= resultData.total;
             resultData.submissionType = 'checked';
             const loggedName = sessionStorage.getItem('studentName');
             const loggedId = sessionStorage.getItem('studentId');
@@ -3226,9 +3403,9 @@
             resultData.displayTime = now.toLocaleTimeString('vi-VN') + ' - ' + now.toLocaleDateString('vi-VN');
 
             let history = readLocalResultHistory();
-            const existingResultIndex = localResultId == null ? -1 : history.findIndex(result =>
-                (result.localResultId != null && String(result.localResultId) === String(localResultId)) ||
-                (result.id != null && String(result.id) === String(localResultId))
+            const existingResultIndex = history.findIndex(result => result.attemptId === resultData.attemptId ||
+                (localResultId != null && result.localResultId != null && String(result.localResultId) === String(localResultId)) ||
+                (localResultId != null && result.id != null && String(result.id) === String(localResultId))
             );
             const previousAttempts = history
                 .filter((result, index) => index !== existingResultIndex &&
@@ -3242,14 +3419,19 @@
             else history.push(resultData);
             saveLocalResultHistory(history);
 
+            if (isComplete) {
+                finishAttempt(sessionStorage.getItem('studentId') || 'guest', selectedQuizStorageKey, resultData);
+                openResultModal(resultData, isFinal);
+            } else {
+                showToast(`Đúng ${resultData.score}/${resultData.answeredCount} câu đã kiểm tra. Còn ${resultData.total - resultData.answeredCount} câu chưa làm.`, 4000);
+            }
+
             updateAllProgressBars();
             renderStudentHistory();
 
             if (typeof window.sendResultToFirebase === 'function') {
                 Promise.resolve(window.sendResultToFirebase(resultData)).then(savedToCloud => {
-                    if (savedToCloud) {
-                        showToast('✅ Đã lưu kết quả và giữ lại bài làm trên Cloud.');
-                    } else {
+                    if (!savedToCloud) {
                         showToast('⚠️ Chưa lưu được kết quả lên Cloud; bài làm vẫn được giữ.');
                     }
                 }).catch(error => {
@@ -3270,21 +3452,59 @@
 </script>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, doc, getDoc, getDocs, deleteDoc, query, where, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+    import { collection, doc, setDoc, getDoc, getDocs, deleteDoc, query, where, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+    import { auth, db, signInWithCode, signOutNow, onUser, loadProfile, checkIsAdmin, explainAuthError } from "./firebase-init.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyBWAaxOqQHJQTFjp2hxkWwDCSvagb6KvSg",
-        authDomain: "saturnifyllm.firebaseapp.com",
-        projectId: "saturnifyllm",
-        storageBucket: "saturnifyllm.firebasestorage.app",
-        messagingSenderId: "679587062435",
-        appId: "1:679587062435:web:f10555b0cbbdb9fb89d516",
-        measurementId: "G-YV0NEJKNNH"
+    // Trả về '' nếu vào được, hoặc câu báo lỗi.
+    async function enterWith(user) {
+        const profile = await loadProfile(user);
+        if (profile?.studentId && profile?.name) {
+            startSession({ name: profile.name, role: ['math_only', 'reading_only'].includes(profile.role) ? profile.role : 'full_student', studentId: profile.studentId });
+        } else if (await checkIsAdmin()) {
+            startSession({ name: 'Admin', role: 'admin', studentId: 'ADMIN' });
+        } else {
+            await signOutNow();
+            return 'Mã này đã bị khóa hoặc chưa được cấp quyền. Em hỏi giáo viên nhé.';
+        }
+        window.refreshStudentHistoryFromCloud?.();
+        return '';
+    }
+
+    let isSigningIn = false;
+    window.saturnifySignIn = async code => {
+        isSigningIn = true;
+        try {
+            const { user } = await signInWithCode(code);
+            return await enterWith(user);
+        } catch (error) {
+            console.error('Đăng nhập lỗi:', error?.code || error);
+            return explainAuthError(error);
+        } finally {
+            isSigningIn = false;
+        }
     };
+    window.saturnifySignOut = () => signOutNow().catch(() => {});
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    // Tải lại trang mà phiên còn hạn thì vào thẳng.
+    let isFirstCheck = true;
+    onUser(async user => {
+        const wasFirstCheck = isFirstCheck;
+        isFirstCheck = false;
+        if (isSigningIn || !wasFirstCheck) return;
+        setLoginBusy(false);
+        if (!user) {
+            ['studentName', 'userRole', 'studentId'].forEach(key => sessionStorage.removeItem(key));
+            return;
+        }
+        try {
+            const message = await enterWith(user);
+            if (message) showLoginError(message);
+        } catch (error) {
+            console.error('Không tải được hồ sơ:', error);
+            showLoginError(explainAuthError(error));
+        }
+    });
+
     const draftWriteQueues = new Map();
 
     // Storage keys such as "11/2026_US/ORG_1" contain "/", which Firestore would read as a nested path.
@@ -3301,6 +3521,7 @@
     };
 
     window.loadDraftFromFirebase = async function(studentId, storageKey) {
+        if (!auth.currentUser) return null;
         const draftRef = doc(db, "drafts", getDraftDocId(studentId, storageKey));
         const draftSnapshot = await getDoc(draftRef);
         return draftSnapshot.exists() ? draftSnapshot.data() : null;
@@ -3320,7 +3541,6 @@
     };
 
     window.resolveSaturnifyDraftApiReady?.();
-    window.refreshStudentHistoryFromCloud?.();
 
     window.syncDraftToFirebase = async function(draftData) {
         const docId = getDraftDocId(draftData.studentId, draftData.storageKey);
@@ -3376,6 +3596,8 @@
                 quizTitle: data.quizTitle || 'Bài tập SAT',
                 score: scoreNum,
                 total: totalNum,
+                answeredCount: Number(data.answeredCount) || 0,
+                attemptId: data.attemptId || '',
                 percentage: data.percentage || (totalNum > 0 ? Math.round((scoreNum / totalNum) * 100) + '%' : '0%'),
                 answers: data.answers || {},
                 questionTimes: data.questionTimes || {},
@@ -3388,7 +3610,9 @@
                 timestamp: serverTimestamp()
             };
 
-            await addDoc(collection(db, "results"), payload);
+            // Cùng một lượt làm thì ghi đè bản cũ, không tạo thêm dòng mới.
+            const resultId = data.attemptId || doc(collection(db, "results")).id;
+            await setDoc(doc(db, "results", resultId), payload);
             console.log("🚀 [Firebase Results] Đã đẩy kết quả bài làm lên Admin:", payload.name, `${scoreNum}/${totalNum}`);
             return true;
         } catch (error) {

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ MẪU</title>
+    <link rel="stylesheet" href="quiz-base.css">
+    <link rel="stylesheet" href="quiz-theme.css">
+    <link rel="stylesheet" href="quiz-pager.css">
+    <script src="quiz-state.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>ĐỀ MẪU</h1>
+    <div id="quiz"></div>
+</div>
+<script>
+const quizData = [
+  {
+    "id": 1,
+    "passage": "When the ferry stopped running, most of the island's shops closed within a year. <u>The bakery did not.</u> Its owner began sending bread to the mainland by fishing boat.",
+    "question": "Which choice best states the function of the underlined sentence in the text as a whole?",
+    "options": {
+      "A": "It summarizes the effect of the closure on the island.",
+      "B": "It questions a claim made in the previous sentence.",
+      "C": "It introduces an exception that the rest of the text explains.",
+      "D": "It describes how the owner learned to bake."
+    },
+    "correctAnswer": "C",
+    "explanation": "Choice C is the best answer. The other shops closed, but the bakery stayed open."
+  },
+  {
+    "id": 2,
+    "passage": "",
+    "question": "If \\(\\frac{3x-5}{4}=x-3\\), what is the value of \\(x\\)?",
+    "options": {
+      "A": "\\(-7\\)",
+      "B": "\\(3\\)",
+      "C": "\\(7\\)",
+      "D": "\\(17\\)"
+    },
+    "correctAnswer": "C",
+    "explanation": "Multiply both sides by 4: \\(3x-5=4x-12\\), so \\(x=7\\)."
+  },
+  {
+    "id": 3,
+    "passage": "",
+    "question": "The function \\(g\\) is defined by \\(g(x)=2x^{2}-12x+23\\). What is the minimum value of \\(g(x)\\)?",
+    "options": {},
+    "correctAnswer": "5",
+    "explanation": "The minimum is at \\(x=3\\), where \\(g(3)=5\\)."
+  }
+];
+</script>
+<script src="quiz-app.js" defer></script>
+<script src="quiz-pager.js" defer></script>
+</body>
+</html>
