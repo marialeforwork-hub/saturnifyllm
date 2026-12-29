@@ -33,7 +33,7 @@ Làm full có đồng hồ riêng 32 phút cho mỗi module Reading & Writing v�
 module Math; làm từng phần không giới hạn giờ. Thời gian còn lại được lưu trên thiết bị
 và tạm dừng khi thoát bài. Đề chỉ có một bộ Module 2 cho mỗi môn.
 
-Real Test 12/2026 Version 2 cũng dùng cách chia và thời gian này. Tên tài liệu gốc
+Real Test 12/2026 Version 1 và Version 2 cũng dùng cách chia và thời gian này. Tên tài liệu gốc
 được giữ lại để tương thích với tiến độ đã lưu khi mở file trực tiếp.
 
 ## Các file dùng chung

@@ -1539,6 +1539,17 @@
                 <button class="category-toggle" type="button" aria-expanded="true" aria-controls="bluebookQuizList" onclick="toggleQuizCategory('catBluebook', this)" title="Thu gọn REAL TEST">Thu gọn</button>
             </div>
             <ul id="bluebookQuizList" class="quiz-list">
+                <li class="quiz-item" data-title="Real Test 12/2026 Version 1" data-storage-key="12_2026_ver1" data-total="98" data-document-title="Real Test - DECEMBER 2026 - VER 1" data-legacy-draft-title="Real Test - DECEMBER 2026 - VER 1">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 Real Test 12/2026 Version 1</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('12_2026_ver1.html', 'Real Test 12/2026 Version 1', '12_2026_ver1')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('12_2026_ver1')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
                 <li class="quiz-item" data-title="Real Test 12/2026 Version 2" data-storage-key="12_2026_ver2" data-total="98" data-document-title="REAL TEST - DECEMBER 2026 - VER 2" data-legacy-draft-title="REAL TEST - DECEMBER 2026 - VER 2">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Real Test 12/2026 Version 2</span>
@@ -2647,7 +2658,7 @@
         selectedQuizTitle = title;
         selectedQuizStorageKey = storageKey || title;
         document.getElementById('enableQuestionTimer').checked = true;
-        if (storageKey === '9_2025_1' || storageKey === '12_2026_ver2') {
+        if (storageKey === '9_2025_1' || storageKey === '12_2026_ver1' || storageKey === '12_2026_ver2') {
             startQuizWithTimer(true);
             return;
         }
