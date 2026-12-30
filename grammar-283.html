@@ -1,0 +1,3363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAMMAR 283</title>
+    <link rel="stylesheet" href="quiz-base.css">
+    <link rel="stylesheet" href="quiz-theme.css">
+    <link rel="stylesheet" href="quiz-pager.css">
+    <script src="quiz-state.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>GRAMMAR 283</h1>
+    <div id="quiz"></div>
+</div>
+<script>
+const quizData = [
+  {
+    "id": 1,
+    "passage": "In 2014, actor Keith David voiced the character Old Buzzard in the film <i>Birds of Paradise</i>. David has acted in everything from commercials to Broadway musicals, but his voice acting work is why ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has he become such a celebrated talent?",
+      "B": "has he become such a celebrated talent.",
+      "C": "he has become such a celebrated talent?",
+      "D": "he has become such a celebrated talent."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 2,
+    "passage": "Technologies such as microphones and inkjet printers are made using piezoelectric materials, which generate an internal electric field when pressure is applied to them. The toxic nature of some of these materials recently led a team from the University of Sheffield to investigate how ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "could their use be better regulated?",
+      "B": "their use could be better regulated.",
+      "C": "their use could be better regulated?",
+      "D": "could their use be better regulated."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 3,
+    "passage": "In forecasting weather events, meteorologists sometimes discuss the role of atmospheric rivers. What are atmospheric rivers, and how ______ Part of the water cycle, atmospheric rivers are narrow channels of moisture moving through the atmosphere. In certain conditions, these \"rivers\" can release some of their moisture as precipitation.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "do they affect our weather.",
+      "B": "they do affect our weather.",
+      "C": "do they affect our weather?",
+      "D": "they do affect our weather?"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 4,
+    "passage": "If you had turned on the radio in the fall of 1964, there was a good chance that ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "you would have heard \"Little Marie\" by Chuck Berry.",
+      "B": "would you have heard \"Little Marie\" by Chuck Berry.",
+      "C": "you would have heard \"Little Marie\" by Chuck Berry?",
+      "D": "would you have heard \"Little Marie\" by Chuck Berry?"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 5,
+    "passage": "Where ______ Interestingly, it was invented by an author. It first appears in the novel <i>Christine</i> by American author Stephen King.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "the word \"pie-hole\" come from.",
+      "B": "the word \"pie-hole\" did come from?",
+      "C": "did the word \"pie-hole\" come from?",
+      "D": "did the word \"pie-hole\" come from."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 6,
+    "passage": "The algaita is double reed wind instrument from West Africa. The reed of a wind instrument is the mouthpiece ______ A double reed contains two pieces of cane that vibrate and produce sound as air passes between them.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "where is sound made?",
+      "B": "where is sound made.",
+      "C": "where sound is made?",
+      "D": "where sound is made."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 7,
+    "passage": "In her large-scale sculpture <i>Casa-Isla</i>, artist Edra Soto included references to her childhood in Puerto Rico. For example, the sculpture's steel panels have a crisscrossing pattern inspired by the iron gates ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Soto would see in her neighborhood?",
+      "B": "would Soto see in her neighborhood?",
+      "C": "would Soto see in her neighborhood.",
+      "D": "Soto would see in her neighborhood."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 8,
+    "passage": "What is the origin of the word \"pessimism\"? Interestingly, ______ It first appears in a letter by English author Samuel Taylor Coleridge.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "it was invented by an author.",
+      "B": "it was invented by an author?",
+      "C": "wasn't it invented by an author.",
+      "D": "was it invented by an author."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 9,
+    "passage": "Scientists have figured out why ______ The hazy middle layer of Uranus's atmosphere is much thicker than Neptune's, making Uranus appear lighter in color.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is Uranus a different shade of blue than Neptune?",
+      "B": "Uranus is a different shade of blue than Neptune?",
+      "C": "Uranus is a different shade of blue than Neptune.",
+      "D": "is Uranus a different shade of blue than Neptune."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 10,
+    "passage": "In 1847, the novel <i>Agnes Grey</i> was published under the pen name Acton Bell. Now, we know that ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "was the author's real name Anne Brontë?",
+      "B": "the author's real name was Anne Brontë.",
+      "C": "was the author's real name Anne Brontë.",
+      "D": "the author's real name was Anne Brontë?"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 11,
+    "passage": "What makes the theremin a unique musical instrument? You play it without touching it. When you place your ______ the pitch will shift as your hands move through the air.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "hand's between the two antenna's,",
+      "B": "hands between the two antennas,",
+      "C": "hands' between the two antennas',",
+      "D": "hands' between the two antennas,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 12,
+    "passage": "To illustrate Albert Einstein's special theory of relativity, picture two jugglers: one juggling on a steadily moving parade float, the other juggling while standing still on a sidewalk. The laws of physics are identical for both ______ motion relative to each other. But what, Einstein wondered, about the speed of light?",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "jugglers, regardless of their",
+      "B": "jugglers, regardless of there",
+      "C": "juggler's, regardless of their",
+      "D": "jugglers', regardless of they're"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 13,
+    "passage": "Both Arteaga, in the state of Coahuila, and Lagos de Moreno, in the state of Jalisco, have been designated by Mexico as <i>pueblos mágicos</i> (magical villages) to celebrate these ______ natural beauty and unique cultural traditions.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "town",
+      "B": "town's",
+      "C": "towns",
+      "D": "towns'"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 14,
+    "passage": "In 1989, Missouri ______ official fossil: the <i>Eperisocrinus missouriensis</i>, which is a Carboniferous period marine animal.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "lawmaker's designated the states",
+      "B": "lawmakers designated the state's",
+      "C": "lawmaker's designated the state's",
+      "D": "lawmakers designated the states"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 15,
+    "passage": "Often anthologized alongside the ______ associated with the Black Arts movement—such as Henry Dumas and Ntozake Shange—Haki Madhubuti's poem \"Quality: Gwendolyn Brooks at 73\" stands out for its memorable first lines: \"breath, / life after seven decades plus three years / is a lot of breathing.\"",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "works of other writer's",
+      "B": "work's of other writer's",
+      "C": "works of other writers",
+      "D": "work's of other writers"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 16,
+    "passage": "The small celestial body known as 2060 Chiron is expected to have a relatively short lifetime in the outer solar system. Within just a few million years, 2060 Chiron is likely to migrate into the inner solar system or be destroyed, according to ______ trajectory.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "astronomers modeling of the object's =PREV",
+      "B": "astronomers' modeling of the object's =PREV",
+      "C": "astronomers modeling of the objects =PREV",
+      "D": "astronomer's modeling of the object's"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 17,
+    "passage": "Used in everything from food to cleaning products, emulsifiers are compounds that serve to stabilize an emulsion—a mixture of two or more liquids that otherwise would not easily blend together. The emulsifiers used by ______ like palmitic acid, allow these scientists to blend oil and water into homogeneous formulations such as lotions and perfumes.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "cosmetic chemists',",
+      "B": "cosmetic chemist's,",
+      "C": "cosmetic chemists,",
+      "D": "cosmetic's chemists,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 18,
+    "passage": "Alabama resident Benjamin S. Turner, sworn in as a member of the US House of Representatives in 1871, was one of the nearly two thousand African ______ during the decade following the Civil War.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Americans' who won elections'",
+      "B": "Americans who won election's",
+      "C": "American's who won elections",
+      "D": "Americans who won elections"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 19,
+    "passage": "New Zealand and Greece have two of the longest constitutions in the world. At 48,438 and 26,989 words, respectively, these ______ according to research by constitutional scholars George Tsebelis and Dominic J. Nardi, correlate with GDPs (gross domestic products) chat are lower than those of countries with shorter constitutions.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "constitutions lengths,",
+      "B": "constitution's length,",
+      "C": "constitutions' lengths,",
+      "D": "constitutions' length,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 20,
+    "passage": "The colors of Navajo (Diné) weaver Melissa Cody's work World Traveler [2014] recall both the Germantown revival, a style developed by Navajo Nation ______ ago, and the color palette of the video games a that Cody played as a child.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "artist's over 100 year's",
+      "B": "artists over 160 years'",
+      "C": "artists' over 160 years",
+      "D": "artists over 160 years"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 21,
+    "passage": "A 2016 study by researchers Andreas Keller and Leslie Vosshall evaluating how participants described the odors of various chemical compounds revealed some similarities between the odor of sample 15 (linoleic acid) and that of sample 18 (propionic acid). The ____ primary descriptors both included \"sour\"; however, the next most common word used for sample 15 was \"decayed,\" while that for sample 18 was \"musky.\"",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "sample's odors",
+      "B": "samples' odor's",
+      "C": "samples odors'",
+      "D": "samples' odors'"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 22,
+    "passage": "Lily Everett and Mary Foote were among the 300 artists who exhibited at the 1913 Armory Show, a groundbreaking New York City art exhibition that introduced modernism to American audiences. Marcel Duchamp's abstract cubist aesthetic received the most skepticism from critics, as ______ represented a radical departure from the more realistic painting style that was popular at the time.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "these",
+      "B": "they",
+      "C": "we",
+      "D": "it"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 23,
+    "passage": "When ______ debuted in April 1983 as part of the exhibit <i>Children's Art: Identity: New Work from Youth Education Program</i>, the artworks brought vibrant visual texture to the bustling terminals of San Francisco International Airport.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "they",
+      "B": "that",
+      "C": "it",
+      "D": "this"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 24,
+    "passage": "Both Heinrich Böll and Camilo Jose Cela have been commended for ______ contributions to literature, perhaps most notably when the Swedish Academy awarded Böll the Nobel Prize in Literature in 1972 and Cela his in 1989.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "it's",
+      "B": "their",
+      "C": "its",
+      "D": "they're"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 25,
+    "passage": "Le Luong Minh became the thirteenth secretary-general of the Association of Southeast Asian Nations (ASEAN) in January 2013, making ______ the first time the organization would appoint a Vietnamese leader.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "these",
+      "B": "those",
+      "C": "this",
+      "D": "some"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 26,
+    "passage": "The present-day city of Nakhchivan, Azerbaijan, was for years the capital of the Nakhchivan Autonomous Soviet Socialist Republic, one of many nominally autonomous republics within the Soviet Union. Like ______ peer autonomous Soviet socialist republics, the Nakhchivan Republic was established along ethnolinguistic lines: most of the republic's residents spoke Azerbaijani.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "their",
+      "B": "they're",
+      "C": "its",
+      "D": "it's"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 27,
+    "passage": "Both Nakuru, Kenya, and Ibarra, Ecuador, are located at less than one degree latitude. In other words, ______ cities basically sit right on the equator!",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "these",
+      "B": "that",
+      "C": "this",
+      "D": "each"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 28,
+    "passage": "Castor oil reaches its smoke point at around 392 degrees Fahrenheit. At this temperature, the substance cannot absorb any more heat energy. As a result, ______ will begin to combust, emitting smoke.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "it",
+      "B": "that",
+      "C": "they",
+      "D": "those"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 29,
+    "passage": "In her work, Bay of Quinte Mohawk artist Hannah Claus uses suspended sculptural installations to explore themes such as time, place, and nature. The Eiteljorg Museum counts pieces by Claus in ______ impressive collection of Native artworks.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "her",
+      "B": "it's",
+      "C": "its",
+      "D": "their"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 30,
+    "passage": "When a given industry—water and electricity are two well-known examples—carries high infrastructural start-up costs and other barriers that discourage competition, ______ of just one or two suppliers per municipality. Such industries are known as natural monopolies.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "they often consist",
+      "B": "this often consists",
+      "C": "these often consist",
+      "D": "it often consists"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 31,
+    "passage": "The fact that many even-toed ungulates, including the Bawean deer (<i>Axis kuhlii</i>) and the south Andean deer (<i>Hippocamelus bisulcus</i>), meet the population criteria for endangered status validates the need for interventions that can prevent ______ from joining the ranks of the extinct.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "the animal",
+      "B": "these animals",
+      "C": "this animal's",
+      "D": "these animals'"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 32,
+    "passage": "The Akhundov National Library in Baku houses many historical newspapers, but it isn't necessary to travel to Baku to access them. Because these rare items are digitized, people around the world can access ______ regardless of where they live.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "it",
+      "B": "them",
+      "C": "this",
+      "D": "that"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 33,
+    "passage": "Trustworthy machine learning is an approach that computer scientists like Meredith Ringel Morris use to engineer artificial intelligence technologies. It involves training computer algorithms to be accurate, safe, and fair. Unsupervised machine learning is another approach. ______ involves training computer algorithms to organize unlabeled data sets.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "They",
+      "B": "Those",
+      "C": "It",
+      "D": "Some"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 34,
+    "passage": "In his work, Sahtu-Métis artist Rick Rivet uses acrylic, oil, and other mediums to explore Indigenous spirituality and its iconography. The Eiteljorg Museum counts pieces by Rivet in ______ impressive collection of Native artworks.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "their",
+      "B": "it's",
+      "C": "his",
+      "D": "its"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 35,
+    "passage": "The constitution of Australia, enacted in 1901, enshrines 11 total rights across 17,318 words of text. According to constitutional scholar George Tsebelis, who examines the implications of constitutional length on civil rights, ______ 102nd in a global ranking of the shortest constitutions.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "they're",
+      "B": "their",
+      "C": "it's",
+      "D": "its"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 36,
+    "question": "Proto-Kru is a protolanguage, or a hypothesized ancestral language, of all the Kru languages (thirty-eight languages that, because ______ descendants of Proto-Kru, can provide information about the protolanguage's structure).<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "its",
+      "B": "they're",
+      "C": "their",
+      "D": "it's"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 37,
+    "question": "Although the epic poem <i>The Aeneid</i> dates back to the 1st century BCE, ______ compelling narrative still captivates readers today.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "their",
+      "B": "they're",
+      "C": "its",
+      "D": "it's"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 38,
+    "question": "After much debate, ______ finally made a decision: the judges for the 1974 Nobel Prize in Literature would award Eyvind Johnson of Sweden with that year's prize \"for a narrative art, far-seeing in lands and ages, in the service of freedom.\"<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "you",
+      "B": "it",
+      "C": "anyone",
+      "D": "they"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 39,
+    "question": "The words \"utopia\" and \"nerd\" both trace ______ origins to books. \"Utopia\" first appears in Utopia by Sir Thomas More, and \"nerd\" first appears in <i>If I Ran the Zoo</i> by Dr. Seuss.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "there",
+      "B": "it's",
+      "C": "their",
+      "D": "they're"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 40,
+    "question": "At the Actors Gymnasium in Chicago, Illinois, students can study the Meisner technique. Developed in the mid-1900s by acting instructor Sanford Meisner, the technique emphasizes spontaneous reaction to an actor's environment, and ______ methodology includes repetitive improvisation exercises to refine an actor's natural responses.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "they're",
+      "B": "its",
+      "C": "it's",
+      "D": "their"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 41,
+    "question": "In May of 1959, the song \"Danny Boy\" was a top-ten hit. Having climbed the charts for ten weeks, ______ ranked No. 1 on the Billboard Hot 100 list of most popular songs.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English =PREV",
+    "options": {
+      "A": "those",
+      "B": "they",
+      "C": "each",
+      "D": "it"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 42,
+    "passage": "<i>Creek Council Tree</i> (1967) and <i>Cimarron Iron Bridge</i> (1972) are two oil landscape paintings by renowned Pawnee Nation artist Brummett Echohawk. In 2023, ______ displayed alongside other works by Echohawk at the student-curated exhibition <i>Brummett Echohawk: An Artist's Journey</i> at the Oklahoma State University Museum of Art.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "they were",
+      "B": "this was",
+      "C": "it was",
+      "D": "some were"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 43,
+    "passage": "Home to roughly 710,000 people, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "the city of Riga contains an impressive 35 percent of Latvia's total population.",
+      "B": "contained within the city of Riga is an impressive 35 percent of Latvia's total population.",
+      "C": "of Latvia's total population, an impressive 35 percent is contained in the city of Riga.",
+      "D": "an impressive 35 percent of Latvia's total population is contained within the city of Riga."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 44,
+    "passage": "A recipient of the King Faisal international Prize and the Othmer Gold Medal, ______ known as femtochemistry when he devised an optical spectroscopy technique that allowed researchers to study ultrafast chemical reactions occurring within molecules.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "the limits of measurability were expanded by chemist Ahmed Zewail who introduced a new scientific discipline",
+      "B": "chemist Ahmed Zewail expanded the limits of measurability and introduced anew scientific discipline",
+      "C": "the introduction of a new scientific discipline by chemist Ahmed Zewail led to the expansion of the limits of measurability",
+      "D": "the result of chemist Ahmed Zewail's expansion of the limits of measurability was the introduction of a new scientific discipline"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 45,
+    "passage": "Woven from recycled yarn and hand tufted using a carpet weaving technique passed down by the artist's Turkish grandmother, ______ so lush and tactilely inviting that you are tempted to reach out and touch them.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? =PREV",
+    "options": {
+      "A": "the topological tapestries of Argentine textile artist Alexandra Kehayoglou are",
+      "B": "the Argentine textile artist Alexandra Kehayoglou creates topological tapestries that are",
+      "C": "when she creates her topological tapestries, Argentine textile artist Alexandra Kehayoglou makes them",
+      "D": "Alexandra Kehayoglou is an Argentine textile artist whose topological tapestries are"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 46,
+    "passage": "Entomologists Yash Sondhi and Samuel Fabian have tried to explain why moths fly erratically around light sources at night. Knowing that flying insects keep their backs pointed toward sunlight during the day, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "the researchers theorize that moths, mistaking nighttime lights for the Sun, continually try to reorient their bodies while flying near such lights.",
+      "B": "the researchers' theory is that moths mistake nighttime lights for the Sun, continually trying to reorient their bodies while flying near such lights.",
+      "C": "moths continually try to reorient their bodies while flying near nighttime lights, the researchers theorize, mistaking such lights for the Sun.",
+      "D": "moths mistake nighttime lights for the Sun and continually try to reorient their bodies while flying near such lights, the researchers theorize."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 47,
+    "passage": "A painting by 19th-century artist Katsushika Hokusai, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "deeper thematic meaning is conveyed to viewers of <i>The Great Wave off Kanagawa</i> through visual allegory.",
+      "B": "<i>The Great Wave off Kanagawa</i>'s deeper thematic meaning is conveyed to viewers through visual allegory.",
+      "C": "visual allegory allows <i>The Great Wave off Kanagawa</i> to convey its deeper thematic meaning to viewers.",
+      "D": "<i>The Great Wave off Kanagawa</i> employs visual allegory to convey its deeper thematic meaning to viewers."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 48,
+    "passage": "Should Italy cut taxes? As of 2017, Italy's top tax rate (55%) was lower than the highest point on the country's Laffer curve, placing Italy below the threshold for a tax cut. A theoretical relationship between tax rates and revenues, ______ in 1974.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Arthur Laffer, an economist, famously made a sketch of the curve on a napkin",
+      "B": "economist Arthur Laffer famously sketched the curve on a napkin",
+      "C": "the curve was famously sketched on a napkin by economist Arthur Laffer",
+      "D": "a napkin was famously used by economist Arthur Laffer to sketch the curve on"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 49,
+    "passage": "The Southern Delta Aquariid meteor shower has a zenithal hourly rate (ZHR) of 25, meaning that at the shower's peak, 25 meteors per hour could potentially be seen by a hypothetical observer. A calculation that assumes ideal viewing conditions, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "an actual viewer's observed number of meteors in an hour and the ZHR may differ considerably.",
+      "B": "the number of meteors an actual viewer observes in an hour may differ considerably from the ZHR.",
+      "C": "there may be a considerable difference between the number of meteors an actual viewer observes in an hour and the ZHR.",
+      "D": "the ZHR may differ considerably from the number of meteors an actual viewer observes in an hour."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 50,
+    "passage": "Topographical prominence is a measure of a mountain's independence from other mountains. Having 11,486 feet of prominence, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "geographers have ranked Mount Hayes, a peak in the United States, as the world's 51st most prominent mountain.",
+      "B": "Mount Hayes, a peak located in the United States, is ranked by geographers as the world's 51st most prominent mountain.",
+      "C": "the list of mountains geographers rank as the world's most prominent includes Mount Hayes, a peak located in the United States, at number 51.",
+      "D": "the ranking given by geographers to Mount Hayes, a peak located in the United States, is 51st most prominent mountain in the world."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 51,
+    "passage": "A government body officially known as the Althing, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "930 CE was the year when Iceland's parliament, one of the oldest parliaments in the world, first met.",
+      "B": "the world's oldest parliaments include one which first met in 930 CE, Iceland's.",
+      "C": "the first meeting of one of the oldest parliaments in the world, Iceland's, was in 930 CE.",
+      "D": "Iceland's parliament is one of the oldest in the world, first meeting in 930 CE."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 52,
+    "passage": "Having devised an optical spectroscopy technique that allowed researchers to study ultrafast chemical reactions occurring within molecules, ______ known as femtochemistry. For this groundbreaking work, he won the Othmer Gold Medal and the Davy Medal from the Royal Society.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "chemist Ahmed Zewail introduced a new scientific discipline",
+      "B": "a new scientific discipline was introduced by Ahmed Zewail, a chemist",
+      "C": "the introduction of a new scientific discipline was initiated by chemist Ahmed Zewail",
+      "D": "chemist Ahmed Zewail's introduction of a new scientific discipline would be"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 53,
+    "passage": "Robert B. Elliott was one of the nearly two thousand African Americans who won a public office during the Reconstruction era, the twelve-year period that followed the Civil War. A politician from South Carolina, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? D. in 1870, his constituents elected Elliott to the US House of Representatives.",
+    "options": {
+      "A": "Elliott was elected to the US House of Representatives in 1870 by his constituents.",
+      "B": "1870 was the year that Elliott was elected to the US House of Representatives by his constituents.",
+      "C": "constituents of Elliott elected him to the US House of Representatives in 1870.",
+      "D": "in 1870, his constituents elected Elliott to the US House of Representatives."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 54,
+    "passage": "Working with equipment designed for a billionths of a meter scale, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "nanoengineers have synthesized silica nanoparticles that are used to administer medicines to specific cells in the body.",
+      "B": "nanoengineers' synthesized silica nanoparticles are used to administer medicines to specific cells in the body.",
+      "C": "silica nanoparticles that have been synthesized by nanoengineers are used to administer medicines to specific cells in the body.",
+      "D": "synthesized silica nanoparticles used to administer medicines to specific cells in the body have been created by nanoengineers."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 55,
+    "passage": "The hypothesized protolanguage from which all Kartvelian languages have descended, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "the linguistic properties of the language's descendants were used by experts to infer the properties of and reconstruct Proto-Kartvelian.",
+      "B": "Proto-Kartvelian has been reconstructed by experts, who inferred the language's linguistic properties from those of its descendants.",
+      "C": "Proto Kartvelian's descendants' linguistic properties were used by experts to infer the language's properties and reconstruct it.",
+      "D": "the experts who reconstructed Proto Kartvelian inferred the language's linguistic properties from those of its descendants."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 56,
+    "passage": "A groundbreaking visual artist of her day, ______ including artists Vasily Kandinsky and Piet Mondrian.",
+    "question": "Which choice completes the text so that it con forms to the conventions of Standard English?",
+    "options": {
+      "A": "Hilma af Klint, well before many of her contemporaries, explored abs tract modes of painting,",
+      "B": "Hilma af Klint explored abstract modes of painting well before many of her contemporaries,",
+      "C": "well before many of her contemporaries, Hilma af Klint explored abstract modes of painting,",
+      "D": "the explorations of Hima af Klint into abstract modes of painting occured well before those of many of her contemporaries,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 57,
+    "passage": "The Grootbos florilegium in South Africa contains a collection of botanical paintings, with each painting depicting a local plant species in exquisite detail. The florilegium includes a vignette painting by contributing artist Sibonelo Chiliza. Unlike most paintings in the florilegium, ______",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Chiliza contextualizes a plant within an ecosystem in his vignette.",
+      "B": "the contextualization of a plant within an ecosystem occurs in Chiliza's vignette.",
+      "C": "a plant's ecosystem is contextualized in Chiliza's vignette.",
+      "D": "Chiliza's vignette contextualizes a plant within an ecosystem."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 58,
+    "passage": "An emulsifier is a type of compound that ______ to stabilize an emulsion—a mixture of two or more liquids that otherwise would not easily blend together. In the cosmetics industry, emulsifiers like cetostearyl alcohol are commonly used to blend oil and water into homogeneous formulations, like lotions and perfumes.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "served",
+      "B": "had served",
+      "C": "serves",
+      "D": "was serving"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 59,
+    "passage": "In this chapter, we will focus on Sonia Sanchez's poem \"This Is Not a Small Voice,\" paying special attention to its first lines: \"This is not a small voice / you hear this is a large / voice coming out of these cities.\" We ______ our attention next to the works of Jay Wright and bell hooks, two other poets associated with the Black Arts movement.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "will turn",
+      "B": "turned",
+      "C": "will have turned",
+      "D": "had turned"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 60,
+    "passage": "In 2019, the Russian Federation produced 27,016 hectograms per hectare (hg/ha) of wheat, and Serbia produced 43,890 hg/ha. This is the type of information on global food production that the United Nations' Food and Agriculture Organization ______ since 1945.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is collecting",
+      "B": "will collect",
+      "C": "has collected",
+      "D": "collects"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 61,
+    "passage": "In 1987, chemist Ahmed Zewail devised a novel technique in optical spectroscopy that allowed him to study ultrafast chemical reactions occurring within molecules. Years later, he ______ for this groundbreaking research with the Robert A. Welch Award and the Priestley Medal from the American Chemical Society and hence would become known as the father of femtochemistry.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "had been honored",
+      "B": "is honored",
+      "C": "will be honored",
+      "D": "would be honored"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 62,
+    "question": "Recognized as a National Heritage Area by the United States Congress in 1996, the Rivers of Steel National Heritage Area ______ a region of Pennsylvania that has long been known for its unique natural, cultural, and historical attributes.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "was",
+      "B": "will have been",
+      "C": "had been",
+      "D": "is"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 63,
+    "question": "Contrasting a high saturation color palette against dark paper and stoneware, Atlanta-based artist Jiha Moon creates fused pieces, wherein Korean folk art, Western contemporary art, and global popular culture mix. New York's Derek Eller Gallery ______ her work in a solo exhibition that ran in early 2022.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "features",
+      "B": "has been featured",
+      "C": "featured",
+      "D": "will feature"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 64,
+    "question": "After he finally watched <i>The Maltese Falcon</i> (1941) at last year's annual film festival, the infamously disagreeable film critic wrote a scathing review. Before that, the film he least enjoyed ______ the more recent classic <i>Slumdog Millionaire</i> (2008).<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has been",
+      "B": "had been",
+      "C": "is",
+      "D": "was being"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 65,
+    "question": "Navajo artist Sally Black's mastery of traditional weaving techniques is apparent in her expertly crafted baskets, which typically are woven from sumac (a textured and flexible material) and ______ bold colors.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "feature",
+      "B": "had featured",
+      "C": "were featuring",
+      "D": "featured"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 66,
+    "question": "An upcoming exhibition will showcase Vincent van Gogh's drawing <i>Snowy Landscape with Stooping Woman</i>, which Van Gogh ______ in the city of Nuenen nearly 150 years ago.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is completing",
+      "B": "will complete",
+      "C": "completed",
+      "D": "has been completing"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 67,
+    "passage": "The rough frog is a species of amphibian native to Australia. Currently, the frog's range ______ parts of northern New South Wales and southeastern Queensland.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "had included",
+      "B": "will have included",
+      "C": "includes",
+      "D": "included"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 68,
+    "passage": "A worker cooperative is a business that is owned and operated by its workers. This model stands in contrast to traditional models in which a smaller group of owners controls a company. Because the profits made by a cooperative are shared by all workers—who are also owners—the workers ______ directly from its success.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "benefit",
+      "B": "had benefited",
+      "C": "benefited",
+      "D": "were benefiting"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 69,
+    "passage": "On August 15, 2013, the <i>Navajo Times</i> ______ a profile of Manuelito Chapter (<i>Kin Hózhónl</i>), which is one of the 110 chapters of the Navajo Nation (Naabeehó Bináhàsdzo). The article was later included in a hook series called <i>Exploring the Navajo Nation Chapter by Chapter.</i>",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "will publish",
+      "B": "published",
+      "C": "publishes",
+      "D": "is publishing"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 70,
+    "passage": "The word \"robot\" ______ first used in the 1920 play R. U. R. by Czech author Karel Capek.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were",
+      "B": "were being",
+      "C": "was",
+      "D": "have been"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 71,
+    "passage": "In the spring of 1964, it was hard to go anywhere without hearing the song \"Cotton Candy\" by the Sylvers. As of April 11, the song had spent thirteen straight weeks on the Billboard Hot 100 chart and ______ No. 1 on the list.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "have been ranking",
+      "B": "was ranked",
+      "C": "were ranked",
+      "D": "are ranking"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 72,
+    "passage": "Ann Greely of Maine ______ a fierce advocate of women's voting rights in the late 1800s. The dedication of Greely and her fellow activists was rewarded in 1920, when the Nineteenth Amendment to the US Constitution guaranteed American women the right to vote.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "was",
+      "B": "have been",
+      "C": "are",
+      "D": "were"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 73,
+    "passage": "The city of Quito in Ecuador ______ one of the rare places in the world located almost directly on the equator.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is",
+      "B": "have been",
+      "C": "are",
+      "D": "are being"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 74,
+    "passage": "On the other hand, Newark Liberty International Airport, which ______ located in Newark, New Jersey, saw an overall increase in departing passengers over the same time period, from 16,704,844 total passengers to 23,171,827.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is",
+      "B": "are",
+      "C": "were",
+      "D": "have been"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 75,
+    "passage": "Fans of the film <i>The Princess and the Frog</i> (2009) likely ______ the commanding bass voice behind the character Dr. Facilier. It belongs to actor Keith David. The veteran actor has performed in everything from commercials to Broadway musicals, but he is most known for his voice acting.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "recognizes",
+      "B": "has recognized",
+      "C": "recognize",
+      "D": "is recognizing"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 76,
+    "passage": "Sawmill Chapter is one of the 110 chapters of the Navajo Nation (<i>Naabeehó Bináhásdzo</i>). The chapter, whose boundaries encompass 77,000 acres, ______ known as <i>Ni'iijiih Hasání</i> in the Navajo language (<i>Diné bizaad</i>).",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were",
+      "B": "are",
+      "C": "is",
+      "D": "have been"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 77,
+    "passage": "National Heritage Areas like the National Aviation Heritage Area in Ohio ______ officially designated by the United States Congress as being \"unique [and] nationally significant\" for their natural, cultural, and historical attributes.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "are",
+      "B": "is",
+      "C": "was",
+      "D": "has been"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 78,
+    "question": "Oyster mushrooms typically get their nutrients from the damp logs on which they grow, but the fungi are also carnivorous, with the ability to kill and consume microscopic worms known as nematodes. As researcher Yen-Ping Hsueh has shown, the mushrooms release a toxin that is deadly to nematodes that ______ in contact with it.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has come",
+      "B": "comes",
+      "C": "is coming",
+      "D": "come"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 79,
+    "question": "In her 1983 book <i>The Managed Heart: Commercialization of Human Feeling</i>, sociologist Arlie Russell Hochshild first explored at length her conception of a \"sociology of emotions\"—the idea that the various cultural and ideological frameworks a person has internalized (class, gender, political affiliation, etc.) ______ each emotional reaction that person has within a situation.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "underlies",
+      "B": "is underlying",
+      "C": "underlie",
+      "D": "has been underlying"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 80,
+    "question": "\"He was just the man for such a place, and it was just the place for such a man.\" This line is from Frederick Douglass's autobiography <i>Narrative of the Life of Frederick Douglass</i> (1845). It's an example of antimetabole, a writing technique that ______ emphasis by repeating a statement in a reversed order.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "create",
+      "B": "are creating",
+      "C": "have created",
+      "D": "creates"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 81,
+    "question": "The Ubangi River, which is 1,405 miles long, ______ into the Congo River.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "flow",
+      "B": "are flowing",
+      "C": "have flowed",
+      "D": "flows"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 82,
+    "question": "Anthropologist Livia Barbosa, of the Universidade Federal Fluminense in Brazil, ______ food and sociability in contemporary Brazil—specifically, how foods such as carne-de-sol (a cured meat dish) and pe-de-moleque (a traditional peanut brittle candy) function as central mechanisms in building social relationships, values, and identities.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "have studied",
+      "B": "studies",
+      "C": "are studying",
+      "D": "study"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 83,
+    "question": "On Guadalupe Peak, which ______ an elevation of 8,751 feet, one can find the highest point in Texas.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "reaches",
+      "B": "reach",
+      "C": "reaching",
+      "D": "to reach"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 84,
+    "question": "A species of <i>Byropsis</i> algae produces toxins to avoid being eaten by predators. However, in some cases, the toxins the organism uses to protect itself from predation actually ______ its attractiveness to predators. The Hawaiian sea slug, for example, not only tolerates <i>Byropsis</i> toxins but actually uses them for protection in the same way the algae does.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is increasing",
+      "B": "increase",
+      "C": "increases",
+      "D": "has increased"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 85,
+    "question": "Margaret Wendell Huntington and Nessa Cohen were among the 300 artists who exhibited at the 1913 Armory Show, a groundbreaking New York City art exhibition that introduced modernism to American audiences. Though now canonical, many works featured in the show—particularly one abstract cubist painting by Marcel Duchamp— ______ considered shocking at the time.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were",
+      "B": "was",
+      "C": "is",
+      "D": "has been"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 86,
+    "question": "<i>The Song of Roland</i> is an epic poem that ______ a beautiful, heroic story. Originally composed in Old french in the 11th century, the poem has since been translated into many languages, allowing it to reach readers in all corners of the world.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were telling",
+      "B": "have told",
+      "C": "tells",
+      "D": "tell"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 87,
+    "question": "What is the correct pronunciation of Kiribati? In the Gilbertese language spoken by residents of the island nation, the letter combination -ti makes the -s sound; as a result, the country's name ______ pronounced \"Kiribas.\"<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is",
+      "B": "are being",
+      "C": "have been",
+      "D": "are"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 88,
+    "question": "Solarpunk is an art movement that imagines renewable energy-powered technology infused complementarily into nature. In Paolo Bacigalupi's solarpunk short story \"Efficiency,\" an artificial intelligence that absorbs sustainable energies, redistributing them through intricate networks of weights and generators, ______ Chicago's energy grid.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "powers",
+      "B": "are powering",
+      "C": "power",
+      "D": "have been powering"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 89,
+    "question": "<i>Light of Truth</i> is a bronze and marble sculpture by artist Richard Hunt. It honors civil rights icon Ida B. Wells. The sculpture ______ in a tree-lined plaza in Chicago, just a few blocks from where Wells lived.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "stands",
+      "B": "were standing",
+      "C": "have been standing",
+      "D": "are standing"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 90,
+    "question": "Named for the number of hoofed toes they possess, even-toed ungulates, such as the Nile lechwe (<i>Kobus megaceros</i>), ______ to a vast and diverse order of animals.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "belong",
+      "B": "is belonging",
+      "C": "belongs",
+      "D": "has belonged"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 91,
+    "question": "Anthony van Dyck, a Flemish mannerist painter whose works are distinctive for their precise yet exaggerated details, ______ frequently included in the seventeenth-century art movement the Antwerp School, whose members were known for depicting rural life in the Low Countries.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "have been",
+      "B": "are",
+      "C": "were",
+      "D": "is"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 92,
+    "question": "In knot theory (the mathematical study of curved, closed loops), knots are characterized by their crossing numbers—that is, the number of times the knotted thread crosses over itself. The trefoil knot and the figure-eight knot, each with a crossing number below five, ______ among the simplest possible knots with the fewest number of crossings.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is",
+      "B": "are",
+      "C": "has been",
+      "D": "was"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 93,
+    "passage": "Nicholas Galanin is known for using video and photography to explore questions of authenticity in the identification and presentation of Native art. The acclaimed Tlingit/Aleut artist was awarded a 2013 fellowship by the Eiteljorg Museum, whose extensive collection of artworks by Indigenous peoples of the Americas and other artists of the American West ______ among the best in the world.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "rank",
+      "B": "ranks",
+      "C": "are ranked",
+      "D": "have been ranked"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 94,
+    "passage": "As comet C/1911 N1 (Kiess) orbits the Sun, it is trailed by a stream of rocky particles. When Earth passes through this meteoroid stream each year, typically between August 28 and September 5, the 66-kilometer-per-second collision between these meteoroids and atmospheric gases ______ streaks of light in the sky—the Aurigid meteor shower.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "produces",
+      "B": "are producing",
+      "C": "produce",
+      "D": "have produced"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 95,
+    "passage": "Released in 1996, the AMD K5 microchip contained a single CPU, or core, to execute commands. The invention of the dual-core chip in the early 2000s led to a seismic shift in processing power. Since then, the average processing power of microchips—whose cores can number in the dozens, hundreds, or even thousands—______ drastically.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has improved",
+      "B": "have improved",
+      "C": "have been improving",
+      "D": "are improving"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 96,
+    "passage": "Florence Esté and Lily Everett were among the 300 artists who exhibited at the 1913 Armory Show, a groundbreaking New York City art exhibition that introduced modernism to American audiences. Though shocking at the time, an abstract cubist painting exhibited by Marcel Duchamp—one of several works that received scorn from critics—______ the Western art canon more than a century later.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were entering",
+      "B": "enter",
+      "C": "has entered",
+      "D": "have entered"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 97,
+    "passage": "Interest in mechanotransduction, the mechanism by which cells sense and convert mechanical stimuli into biochemical signals, is expanding because of innovative work by biomedical scientists—many of whom, like neuroscience and biophysics expert Elba Serrano, ______ this mechanism to better understand how the body's neurological and biomechanical systems interact.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "study",
+      "B": "has studied",
+      "C": "studies",
+      "D": "is studying"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 98,
+    "passage": "Trade with other societies was vital to the Byzantine Empire, which reigned in the Mediterranean from around 330 CE to 1453 CE. Its people profited by selling salt, textiles, and iron, items that ______ greatly in demand.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has been",
+      "B": "were",
+      "C": "was",
+      "D": "is"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 99,
+    "passage": "In her work as a sociocultural anthropologist, Livia Barbosa studies food and sociability in contemporary Brazil—namely, how common Brazilian foods like tareco (a disk-shaped biscuit) and coxinha (a stuffed fried dough) ______ as central mechanisms in building social relationships, values, and identities.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is functioning",
+      "B": "functions",
+      "C": "has functioned",
+      "D": "function"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 100,
+    "passage": "Most US states and territories have had at least one woman serve as governor. In Nebraska, for example, Governor Kay A. Orr took office on January 9, 1987. In fact, the number of states and territories that have had only male governors ______ almost every year.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "shrinks",
+      "B": "shrink",
+      "C": "are shrinking",
+      "D": "have been shrinking"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 101,
+    "passage": "The present-day city of Yoshkar-Ola, Russia, was the capital of the Mari Autonomous Soviet Socialist Republic, one of many nominally autonomous republics within the Soviet Union. Each of these republics ______ established along",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? ethnolinguistic lines: most residents of the Mari Republic spoke Mari, for example.",
+    "options": {
+      "A": "have been",
+      "B": "are",
+      "C": "were",
+      "D": "was"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 102,
+    "passage": "As computer engineer Sanaz Bahargam can explain, deep learning (DL) and trustworthy machine learning (TML) take divergent approaches in the development of AI technologies. DL pertains to the training of computers to process data in the same way a human brain would, and TML ______ to the training of computer algorithms to be accurate, safe, and fair.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "are pertaining",
+      "B": "pertains",
+      "C": "have pertained",
+      "D": "pertain"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 103,
+    "passage": "The writer Maya Angelou, along with others such as Lorenzo Thomas and Gwendolyn Brooks, ______ commonly associated with the Black Arts movement, a loose-knit group of writers and artists active in the 1960s and the 1970s who were interested in exploring the Black American experience through their work.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "have been",
+      "B": "is",
+      "C": "are",
+      "D": "were"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 104,
+    "passage": "Legal scholars James Melton and Tom Ginsburg's analysis of de jure judicial independence and its growth over decades ______ six constitutional features that enhance such independence, including judicial tenure and selection procedure. Romania's constitution contains one of these features.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "have identified",
+      "B": "identifies",
+      "C": "are identifying",
+      "D": "identify"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 105,
+    "passage": "Mathematician Grigori Perelman, sometimes in conjunction with mathematicians Richard S. Hamilton and Shing-Tung Yau, ______ credited with proving the Poincaré conjecture. Having built on Hamilton's previous work to solve the proof, Perelman has insisted that Hamilton receive credit. Yau later found and closed gaps in Perelman's proof, persuading some mathematicians that he deserves credit as well.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is",
+      "B": "have been",
+      "C": "are",
+      "D": "are being"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 106,
+    "passage": "Vilnius, the capital of Lithuania, has a population of 556,723, which accounts for 18.83 percent of the country's total population. Having proportionally large populations ______ common for national capitals.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "are",
+      "B": "is",
+      "C": "were",
+      "D": "have been"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 107,
+    "passage": "Objects orbiting in the outer solar system between Jupiter and Neptune, such as 2010 BL4, a 16-kilometer-wide body first detected in 2010, ______ both asteroidal and comet-like characteristics, being closer in size and appearance to asteroids but traveling in an elliptical orbit more closely resembling that of comets.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "exhibits",
+      "B": "exhibit",
+      "C": "is exhibiting",
+      "D": "has exhibited"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 108,
+    "passage": "\"Analyst,\" like other dactyls that pair exclusively with one other word (e.g. \"fortify\" and \"mortify\"), ______ with \"panelist\" to form a closed rhyming pair.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "couple",
+      "B": "are coupled",
+      "C": "couples",
+      "D": "have coupled"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 109,
+    "passage": "Zydeco music originated in the French Creole community of southwest Louisiana. One instrument that gives zydeco its unique sound is the vest frottoir. The vest frottoir ______ a wearable washboard that is played by rubbing spoons or bottle openers against it.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is",
+      "B": "were",
+      "C": "are",
+      "D": "have been"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 110,
+    "passage": "The allocation of a new country dialing prefix (+688) to route incoming international calls ______ among the infrastructural changes necessitated by Tuvalu's 1978 split from the Gilbert and Ellice Islands.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "are",
+      "B": "have been",
+      "C": "were",
+      "D": "was"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 111,
+    "passage": "Paramaribo, with a population of roughly 250,000 people, ______ home to an impressive 47 percent of Suriname's total population.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is",
+      "B": "are",
+      "C": "are being",
+      "D": "have been"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 112,
+    "passage": "Water boils at around 212°F at sea level, but in Superior, Colorado (elevation: 5,495 feet above sea level), it boils at around 202°F, Food writer J. Kenji López-Alt, who explores the science behind cooking, ______ that lower boiling points at higher elevations \"can wreak all sorts of havoc on recipes.\"",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "explain",
+      "B": "explains",
+      "C": "have explained",
+      "D": "are explaining"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 113,
+    "passage": "Neoclassical economic models assume that people consistently make rational economic decisions, but Francesca Gino of Harvard Business School makes no such assumption; behavioral economists such as Gino, whose research focuses on worker productivity, ______ that economic decision-making can in fact be highly irrational.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "contend",
+      "B": "is contending",
+      "C": "has contended",
+      "D": "contends"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 114,
+    "passage": "The Greek dramatist Euripides's <i>Cyclops</i>, a satyr play, is an extant work: it can still be read. By contrast, lost works like Euripides's play about the hero Alcmaeon, <i>Alcmaeon in Psophis</i>—no copy of which exists—______known to antiquarians only through references in extant works.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "have become",
+      "B": "becomes",
+      "C": "has become",
+      "D": "is becoming"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 115,
+    "passage": "Most conifers (plants that grow cones, such as pines, firs, and spruces) are evergreen, meaning that they keep live foliage year-round. The tamarack tree (<i>Larix laricina</i>), however, is a deciduous conifer, meaning that it regularly ______ all its needles.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "shed",
+      "B": "have shed",
+      "C": "sheds",
+      "D": "shedding"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 116,
+    "passage": "The historian's books about Zachary Taylor ______ what she is best known for, but she is also well regarded for her scholarship on James Monroe.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "are",
+      "B": "was",
+      "C": "has been",
+      "D": "is"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 117,
+    "passage": "Objects orbiting in the outer solar system between Jupiter and Neptune, such as 2010 BK118, a 46-kilometer-wide body first detected in 2010, ______ both asteroidal and comet-like characteristics, being closer in size and appearance to asteroids but traveling in an elliptical orbit more closely resembling that of comets.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is displaying",
+      "B": "display",
+      "C": "displays",
+      "D": "has displayed"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 118,
+    "passage": "In a US national election, one might expect major-party campaigns to focus on the most populous states. However, if polls and past voting data suggest that the outcome in a given state is a foregone conclusion, a campaign will not invest its resources there. Ultimately, a state's voting record and polling data, not its population size, ______ its importance to campaigns.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "has determined",
+      "B": "determines",
+      "C": "determining",
+      "D": "determine"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 119,
+    "passage": "In the list \"Things That Arouse a Fond Memory of the Past\" from Sei Shōnagon's <i>Pillow Book</i>, the author delights in pressed silk, a moonlit night, and dried hollyhock. So shrewd an observer is Shōnagon, a lady-in-waiting to Empress Teishi, that her book's musings on tenth-century Japanese courtly life ______ readers a thousand years later.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has fascinated",
+      "B": "fascinates",
+      "C": "fascinate",
+      "D": "is fascinating"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 120,
+    "passage": "In a list titled “Elegant Things\" from Sei Shōnagon's <i>Pillow Book</i>, the author delights in a violet waistcoat, wisteria blossoms, and a child eating strawberries. Such lists, observed sharply yet simply by Shōnagon, who served as a lady-in-waiting to Empress Teishi in the tenth century, ______ the daily minutiae of Japanese courtly life.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "reveals",
+      "B": "was revealing",
+      "C": "to reveal",
+      "D": "reveal"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 121,
+    "passage": "While some computer scientists, such as Michael Running Wolf, are optimistic about the use of large language models (LLMs) to preserve endangered Indigenous languages, researchers like Aliya Bhatia of the Center for Democracy and Technology ______ that from an archival standpoint, English-based LLMs may do more harm than good, given their propensity for error.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "fears",
+      "B": "has feared",
+      "C": "fear",
+      "D": "is fearful"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 122,
+    "passage": "In Hafez's <i>Divan</i>, the writer muses on love, faith, and protest. So impactful is this particular work by Hafez, a Persian lyric poet whose authorial perspective was at once mystical end critical, that its ruminations on fourteenth-century Persian life ______ Iranian society hundreds of years later.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "influence",
+      "B": "influences",
+      "C": "is influencing",
+      "D": "has influenced"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 123,
+    "passage": "To study the ultrafast movements of atoms, chemist Ahmed Zewail had to devise a novel spectroscopy technique capable of measuring chemical reactions ______ within molecules at a quadrillionth of a second. Ultimately, Zewail succeeded and was eventually honored with the Robert A. Welch Award and the Albert Einstein World Award of Science for this groundbreaking achievement.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "occurred",
+      "B": "occurring",
+      "C": "occur",
+      "D": "will occur"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 124,
+    "passage": "Scholars Tammy Kernodle and Paul Austerlitz have lent their expertise on Black history and music to an important new project: the Timeline of African American Music, a digital ______ through a rich combination of text, images, and music clips, traces the development of specific musical genres (such as funk and swing).",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "resource, that",
+      "B": "resource, that,",
+      "C": "resource that,",
+      "D": "resource that"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 125,
+    "question": "The artist Edvard Munch's painting <i>The Scream</i>, symbolically ______ to portray the existential anxiety that can occur when facing the unknown, is a highly regarded example of allegory.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "functioning",
+      "B": "was functioning",
+      "C": "functions",
+      "D": "has functioned"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 126,
+    "question": "Albania, Hungary, and the other member nations of the North Atlantic Treaty Organization, or NATO, share a commitment to the principle of collective defense, each NATO member ______ to defend the others if necessary.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has pledged",
+      "B": "pledges",
+      "C": "is pledging",
+      "D": "pledging"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 127,
+    "question": "Star actress Kiki Omeili, who has appeared in 47 Nollywood films, is one of numerous luminaries to be pictured in Nigerian portraitist Iké Udé's exhibition <i>Noltywood Portraits.</i> ______ referred to Nollywood—Nigeria's $3 billion film industry—as \"Africa's vivid mirror par excellence,\" honors its legacy with his vivid classical portraits of Omeili and her peers.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Udé",
+      "B": "Udé, having",
+      "C": "Udé, has",
+      "D": "Udé has"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 128,
+    "question": "On September 18, 2006, American astronomers detected a supernova (the explosion of a massive star) in the constellation Perseus, 240 million light-years from Earth. The powerful blast ______ from the collapse of the star's core under the force of its own gravity ejected particles at speeds of thousands of miles per second.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "results",
+      "B": "resulting",
+      "C": "had resulted",
+      "D": "resulted"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 129,
+    "question": "The length of bird eggs varies widely across species, and an ecological ______ compared the lengths of eggs produced by different bird species found <i>Haliastur indus</i> eggs to be longer, on average, than <i>Calidris alpina</i> eggs.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "study, that",
+      "B": "study",
+      "C": "study that",
+      "D": "study, which"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 130,
+    "passage": "same natural way children learn language, emphasizes playing instruments from a very young age. In Suzuki cello instruction, students begin their musical education with simple classical pieces like Robert Schumann's \"The Two Grenadiers.\"",
+    "question": "The Suzuki method is an approach to music instruction ______ to teach music in the<br><br>Which choice completes the text so that it conforms to the conventions of Standard English? ?",
+    "options": {
+      "A": "that, is aiming",
+      "B": "that has aimed",
+      "C": "that, aiming",
+      "D": "that aims"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 131,
+    "passage": "An emulsifier is a type of compound that serves to stabilize an emulsion—a mixture of two or more liquids that otherwise would not easily blend together. In the cosmetics industry, emulsifiers such as stearyl alcohol ______ to blend oil and water into homogeneous formulations, like lotions and perfumes.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "employed",
+      "B": "being employed",
+      "C": "are employed",
+      "D": "that they employ"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 132,
+    "passage": "Trisyllabic words ______ as dactyls in English metrical verse, such as \"devious\" and \"particle,\" consist of one stressed syllable followed by two unstressed syllables.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "classified",
+      "B": "can be classified",
+      "C": "are classified",
+      "D": "have been classified"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 133,
+    "passage": "The parks of San Jose, California, seem to be making people happier. In a 2022 study, researchers ______ for a relationship between the physical location in which a social media post was created and the content of that post analyzed geotagged social media posts from San Jose. The team found that posts from the city's parks contained more words associated with happiness than other posts did.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were looking",
+      "B": "looked",
+      "C": "looking",
+      "D": "had looked"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 134,
+    "passage": "In the 1960s, Greece, Malta, and dozens of other countries were allocated unique country dialing codes to route international calls. Most of the original two-or three-digit codes ______ by the International Telegraph and Telephone Consultative Committee later changed in response to geopolitical circumstances or telecommunications needs.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were assigned",
+      "B": "had been assigned",
+      "C": "assigned",
+      "D": "would be assigned"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 135,
+    "passage": "Many works of the Greek dramatist Euripides (5th century BCE), including his play about the hero Alcmaeon, <i>Alcmaeon in Psophis</i>, have been lost to time. Antiquarians ______ to read one of Euripides's extant works—not one known only through references to it by other authors, that is—might instead procure a copy of his <i>Cyclops</i>, a satyr play.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "hoped",
+      "B": "hope",
+      "C": "hoping",
+      "D": "have hoped"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 136,
+    "passage": "Helical ______ widely understood to confer stability and efficiency in the locomotion of a variety of microscopic organisms—including bacteria, eukaryotic algae, and ciliates—bestows similar advantages, albeit via different propulsive modes, to larger oceanic macroplanktons, such as salps.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "swimming is",
+      "B": "swimming, is",
+      "C": "swimming has been",
+      "D": "swimming,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 137,
+    "passage": "The Roman historian Suetonius's <i>De vita caesarum</i>, a biography of the Roman Empire's first leaders, is an extant work: it can still be read. By contrast, Suetonius's book on miscellaneous topics, <i>Pratum</i>, no copies of which ______ is a lost work: it can be accessed only indirectly, through references to it in extant works.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "having survived,",
+      "B": "to survive,",
+      "C": "survive,",
+      "D": "surviving,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 138,
+    "passage": "The parks of Austin, Texas, seem to be making people happier. In 2022, a team of researchers ______ to find connections between the physical location in which a social media post was created and the content of that post analyzed geotagged social media posts from various sites in Austin. The team found that posts from the city's parks contained more words associated with happiness than did the other posts.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were hoping",
+      "B": "hoped",
+      "C": "was hoping",
+      "D": "hoping"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 139,
+    "passage": "In their attempt to create a quantum random number generator, k, Muhammed Shafi et al. used a continuous-wave diode laser to fire photons at a periodically-poled potassium titany phosphate (PPKTP) nonlinear crystal. A plano-convex lens ______ the laser on the center of the 10-millimeter-long crystal ensured a spot size (a measure of the beam's diameter) of 85 micrometers.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "focused",
+      "B": "focuses",
+      "C": "focusing",
+      "D": "focus"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 140,
+    "passage": "<i>Portrait of Marquess Massimiliano Stampa</i> is one of dozens of remaining works by the Italian Renaissance artist Sofonisba Anguissola. ______ in 1557, her painting can now be found at the Walters Art Museum in Baltimore.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Will complete",
+      "B": "Completed",
+      "C": "Completes",
+      "D": "Was completed"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 141,
+    "passage": "Synthesized calcium phosphate nanoparticles (CaPNPs) can be used to improve the healing and regeneration of broken bones; this function, well suited for multiple medical applications, ______ from the biocompatible properties of these particles.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "stemming",
+      "B": "having stemmed",
+      "C": "stems",
+      "D": "to stem"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 142,
+    "passage": "That the repeated thermonuclear outbursts of U Scorpii, a recurrent nova system consisting of a white dwarf star and a companion star, have occurred on timescales as brief as eight years—shorter intervals between outbursts than have been observed in some other novae of its class—______ to the white dwarf's extremely large mass and rapid accretion of hydrogen from its companion star.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is due",
+      "B": "due",
+      "C": "being due",
+      "D": "having been due"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 143,
+    "passage": "In his 2011 book, historian Sebouh David Aslanian quantifies the reading patterns of early modern Armenian merchants from New Julfa. Aslanian's macroanalysis ______ nearly 1,000 book titles published between 1512 and 1800 shows not only the steady popularity of religious texts but also a broadening Interest in secular books, especially those on history and geography.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "had examined",
+      "B": "examining",
+      "C": "examines",
+      "D": "examined"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 144,
+    "passage": "Mitochondrial genomes reproduce asexually, which should over time result in an accumulation of harmful mutations and a decline in mitochondrial functionality. However, nuclear genes are hypothesized to coevolve with the rate of mitochondrial decline, eliminating mutational erosion. Such a compensatory measure ______ the organelle's decline, unlike enzyme-stabilizing accessory proteins, offers an evolutionary explanation of mitochondrial reproduction.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "counteracting",
+      "B": "counteracted",
+      "C": "had counteracted",
+      "D": "counteracts"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 145,
+    "passage": "Categorized as a dactyl, the word \"gradient\" consists of one stressed syllable followed by two unstressed syllables. The word \"harpist,\" by comparison, consists of one stressed syllable followed by one unstressed syllable, a metrical foot ______ to in English metrical verse as a trochee.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "referred",
+      "B": "is referred",
+      "C": "referring",
+      "D": "refers"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 146,
+    "passage": "Proto-Nilotic is a hypothesized ancestor of the Nilotic family of languages, and, as such, its theoretical linguistic properties ______ those traits common among its fifty-five Nilotic descendants, traits identified and compiled by way of comparative analyses.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "having reflected",
+      "B": "reflect",
+      "C": "reflecting",
+      "D": "that reflect"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 147,
+    "passage": "In recent years, the English writer Ann Yearsley (1753-1806), whose poetry was widely read during her lifetime, has been rediscovered by contemporary audiences—a resurgence of interest that is largely due to literary scholars such as Stacey McDowell, whose work ______ the richness of Yearsley's poems and the poet's historical importance to the Romantic literary movement encourages a broader rethinking of British Romanticism itself.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "highlights",
+      "B": "highlighting",
+      "C": "has highlighted",
+      "D": "is highlighting"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 148,
+    "passage": "Museo Francisco Pancho Coímbre, a sports museum in Ponce, Puerto Rico, is one of more than eighty museums in the US territory. Puerto Rico's museums ______ visitors about everything from the territory's sports to its architecture to its coffee.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "inform",
+      "B": "having informed",
+      "C": "to inform",
+      "D": "informing"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 149,
+    "passage": "If an animal can recognize itself in a reflective surface (\"the mirror test\"), it is considered to have self-awareness. In a recent study, scientists ______ for evidence of self-awareness in snakes, species that rely primarily on olfactory rather than visual processing, adapted the test to foreground smell, modifying the scent trails of North American eastern garter snakes and African ball pythons.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "searched",
+      "B": "were searching",
+      "C": "have searched",
+      "D": "searching"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 150,
+    "passage": "Instead of sleeping on soft pillows, ancient Egyptians slept on hard, elevated headrests, their design ______ airflow, protection from insects, and hairstyle maintenance over comfort.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "was prioritizing",
+      "B": "had prioritized",
+      "C": "prioritizing",
+      "D": "prioritized"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 151,
+    "passage": "On February 1, 2018, Florida-based researchers Martha A. Scholl, Maoya Bassiouni, and Angel J. Torres-Sánchez compiled climate data from several sites in Puerto Rico's Luquillo Mountains. At CC1, the site with the highest elevation, the air temperature fluctuated slightly throughout the day, ______ 11:00 a.m. to 16.2°C at 7:00 p.m.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "from, 18.4°C at",
+      "B": "from, 18.4°C at,",
+      "C": "from 18.4°C at",
+      "D": "from: 18.4°C at,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 152,
+    "passage": "Summer is typically thought of as a sweltering season. However, the city of Moscow has rather cool summers. There, the average summer temperature ______ just 61 degrees Fahrenheit.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "is;",
+      "B": "is:",
+      "C": "is,",
+      "D": "is"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 153,
+    "question": "A harpsichord may look just like a piano, but the difference between the two instruments is easy to hear. When a harpsichord's keys are pressed, the strings inside the ______ are plucked, not struck.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "instrument:",
+      "B": "instrument",
+      "C": "instrument—",
+      "D": "instrument,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 154,
+    "question": "Over the years, dozens of architectural and archaeological sites important to Hawaiian history and culture, such as the Wailua Complex of Heiaus and Menehune Fishpond, have been added to the Hawai'i Register of Historic Places, and each year, a review board of experts that includes sociologist Alton Okinaka and architect Katie Stephens gathers to ____ which sites to add next to the growing registry.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "select,",
+      "B": "select:",
+      "C": "select;",
+      "D": "select"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 155,
+    "question": "After ten days and twenty-two hours, space shuttle flight STS-66 landed ______ Edwards Air Force Base.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "at",
+      "B": "at:",
+      "C": "at,",
+      "D": "at—"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 156,
+    "question": "Today's US currency features mainly former presidents. However, it was once common for images of nonpresidents such as Robert Fulton, the inventor of the steamboat, to appear ______ US currency.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "on;",
+      "B": "on,",
+      "C": "on:",
+      "D": "on"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 157,
+    "question": "Works by Rafael Soriano and Rupert Garcia were featured in the Smithsonian American Art Museum's exhibition <i>Our America: The Latino Presence in American Art.</i> This 2013 exhibition celebrated the diverse achievements ______ artists of Latin American descent.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "of;",
+      "B": "of:",
+      "C": "of,",
+      "D": "of"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 158,
+    "passage": "Within Earth's biomes, there are four main types of desert: arid, semiarid, coastal, and cold. The Kyzylkum Desert in central Asia is a semiarid desert, for ______ a total area of about 300,000 km², it is also one of the largest deserts of any type.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "example with",
+      "B": "example and with",
+      "C": "example, with",
+      "D": "example. With"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 159,
+    "passage": "On February 1, 2018, Florida-based researchers Martha A.Scholl, Maoya Bassiouni, and Angel J. Torres-Sánchez ______ climate data from several sites in Puerto Rico's Luquillo Mountains. At 8:30 a.m, the air temperature was 16°C at site CC1, the site with the highest elevation, and it had shifted to 16.8°C by 11:00 p.m.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "compiled:",
+      "B": "compiled",
+      "C": "compiled,",
+      "D": "compiled;"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 160,
+    "passage": "Within Earth's biomes, there are four main types of desert: arid, semiarid, coastal, and cold. The roughly ______ is classified as an arid desert.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "2,330,000 km² Arabian Desert,",
+      "B": "2,330,000 km², Arabian Desert,",
+      "C": "2,330,000 km², Arabian Desert",
+      "D": "2,330,000 km² Arabian Desert"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 161,
+    "passage": "Within Earth's biomes, there are four main types of desert: arid, semiarid, coastal, and cold. The Great Salt Desert in western Asia is an arid ______ it is one of the largest deserts in the world, with a total area of about 77,000 km².",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "desert, for example;",
+      "B": "desert, for example,",
+      "C": "desert; for example,",
+      "D": "desert, for example"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 162,
+    "passage": "The part of a compound that determines the compound's color is ______ the chromophore. One example of a chromophore is hemoglobin, which gives human blood its red color.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "called—",
+      "B": "called;",
+      "C": "called,",
+      "D": "called"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 163,
+    "passage": "Included in <i>Serial Intent</i>, a 2017 group exhibition at the Akron Art Museum in Ohio, was the work of artist Lorna Simpson, who is best known for her multimedia artworks that ______ images of African American women with text fragments. Her work is credited with expanding the horizons of conceptual photographic art, and it challenges conventional notions of race, gender, history, and memory.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "juxtapose—",
+      "B": "juxtapose,",
+      "C": "juxtapose:",
+      "D": "juxtapose"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 164,
+    "passage": "On February 1, 2018, a Florida-based research team—Martha A. Scholl, Maoya Bassiouni, and Angel J. Torres-Sánchez—compiled climate data from several sites in Puerto Rico's Luquillo Mountains. At 3:00 p.m., the air temperature was 17.9°C at site CC1, the site with the highest ______ it had shifted to 16.2°C by 8:30 p.m.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "elevation",
+      "B": "elevation, and",
+      "C": "elevation and",
+      "D": "elevation,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 165,
+    "passage": "Nigerian American artist Toyin Ojih Odutola uses black ink pens to create highly detailed drawings of human figures. Her portrait of novelist Zadie ______ is displayed in the National Portrait Gallery in London.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Smith—",
+      "B": "Smith:",
+      "C": "Smith,",
+      "D": "Smith"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 166,
+    "passage": "Today, the Michelin Guide is widely known as the arbiter of fine dining, with its coveted 3-star rating being awarded to top restaurants like Xin Rong Ji in Beijing. However, few know the guide started as a marketing gimmick in 1900, when brothers Andre and Edouard Michelin sought to increase profits for their tire company by encouraging their customers to ______ their cars across France, visiting the guide's recommended hotels and restaurants along the way.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "drive,",
+      "B": "drive",
+      "C": "drive:",
+      "D": "drive;"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 167,
+    "passage": "As a leader of the National Woman Suffrage Association in the late 1800s, Olympia Brown of ______ an important role in the campaign to secure voting rights for US women.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Connecticut played",
+      "B": "Connecticut; played",
+      "C": "Connecticut: played",
+      "D": "Connecticut. Played"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 168,
+    "passage": "The first modern public zoo opened at the height of the French Revolution in 1793. Located in downtown Paris, the zoo was called the Menagerie du Jardin des Plantes. It was filled with living animals that had been confiscated ______ the private collections of French aristocrats.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "from;",
+      "B": "from",
+      "C": "from:",
+      "D": "from,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 169,
+    "passage": "Museo del Autonomismo Puertorriqueño is a history museum in Ponce, Puerto Rico. It's one of more than eighty museums in the US territory. Puerto Rico's ______ showcase everything from the territory's history to its architecture to its coffee.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "museums",
+      "B": "museums:",
+      "C": "museums,",
+      "D": "museums—"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 170,
+    "passage": "The liquid compounds tetradecane (C<sub>14</sub>H<sub>30</sub>) and dodecane (C<sub>12</sub>H<sub>26</sub>) have molar masses of 198.39 and 170.33 ______ mass helps convert between the mass of the reactants and the mass of the product).",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "g/mol (respectively, in stoichiometry, molar",
+      "B": "g/mol, respectively, (in stoichiometry, molar",
+      "C": "g/mol. Respectively, in stoichiometry (molar",
+      "D": "g/mol, respectively (in stoichiometry, molar"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 171,
+    "passage": "At 3,020 years old, Patriarca da Floresta, a jequitiba-rosa (<i>Cariniana legalis</i>) located in Brazil, is one of the oldest known trees in the world. With over three millennia of climate data in its tree rings, a single tree like this, claims ______ Valerie Trouet, can tell the history of the world.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "dendrochronologist,",
+      "B": "dendrochronologist—",
+      "C": "dendrochronologist:",
+      "D": "dendrochronologist"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 172,
+    "passage": "Writer Silvia Moreno-Garcia's love of short fiction began when she read a collection of Edgar Allan Poe stories as a child, and she would develop into a prolific short story writer herself, publishing pieces like \"Return\" (2008) and \"Water\" (2007). Yet she's become, with the breakout success of her 2020 novel <i>Mexican</i> ______ best known as a novelist.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "<i>Gothic—</i>",
+      "B": "<i>Gothic</i>",
+      "C": "<i>Gothic,</i>",
+      "D": "<i>Gothic:</i>"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 173,
+    "passage": "To appreciate what scholars believe to be the allegorical intent of Munch's 19th-century painting ______ to embody the existential anxiety that can occur when facing the unknown—a viewer must become familiar with the painting's symbolic elements.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "<i>The Scream</i>, namely",
+      "B": "<i>The Scream</i>, namely—",
+      "C": "<i>The Scream</i>—namely,",
+      "D": "<i>The Scream</i>, namely,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 174,
+    "passage": "While the greater adjutant can be found in places like the Inner Gulf of Thailand and Manchar Lake in Pakistan, more than 80 percent of this endangered stork species is found in Assam, India. There, wildlife biologist Dr. Purnima Devi Barman is on the front lines of conservation efforts ______ through community involvement and scientific study, aim to bring adjutants back from near extinction.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "that:",
+      "B": "that;",
+      "C": "that,",
+      "D": "that—"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 175,
+    "passage": "At 1,666 years old, RCR 1, a foxtail pine (<i>Pinus balfouriana</i>) located in the United States, is one of the oldest known trees in the world. With almost two millennia of climate data in its tree rings, a single tree like ______ claims dendrochronologist Valerie Trouet, can tell the history of the world.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "this:",
+      "B": "this;",
+      "C": "this",
+      "D": "this,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 176,
+    "passage": "With one in Canada and another in Antarctica, the observatory sites that form the Super Dual Auroral Radar ______ or SuperDARN, as space physicists like Pavlo Ponomarenko call it—number nearly five dozen. Located across the globe, the radars track gravity waves and other geospace phenomena.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Network,",
+      "B": "Network—",
+      "C": "Network:",
+      "D": "Network"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 177,
+    "passage": "While the greater adjutant can be found in places like the Inner Gulf of Thailand and the Chhep Wildlife Sanctuary in Cambodia, more than 80 percent of this endangered stork species is found in Assam, India. There, wildlife biologist Dr. Purnima Devi Barman is on the front lines of conservation efforts that—through community involvement and scientific ______ aim to bring adjutants back from near extinction.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "study,",
+      "B": "study—",
+      "C": "study:",
+      "D": "study"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 178,
+    "passage": "Writer Silvia Moreno-Garcia's love of short fiction began when she read a collection of Edgar Allan Poe's stories as a child, and she would develop into a prolific short story writer herself, publishing pieces like \"Ahuizotl\" (2015) and \"Water\" (2007). Yet she's best known as novelist, in part due to her ______ <i>Gothic</i> (2020) earning a spot on the <i>New York Times</i> Best Sellers list.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "novel (<i>Mexican</i>",
+      "B": "novel <i>Mexican</i>",
+      "C": "novel: <i>Mexican</i>",
+      "D": "novel, <i>Mexican</i>"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 179,
+    "passage": "In Los Angeles County, California, bicycle paths like the Rio Hondo bicycle path—which is about 15.6 miles long—have become an increasingly popular means of travel for commuter and recreational trips alike. Moreover, Ernesto ______ has identified bike travel as one possible way to alleviate vehicle congestion, citing the bike friendliness of the area's temperate climate and mostly flat roads.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Hernandez-Lopez a lawyer and cycling advocate",
+      "B": "Hernandez-Lopez, a lawyer and cycling advocate,",
+      "C": "Hernandez-Lopez a lawyer and cycling advocate,",
+      "D": "Hernandez-Lopez, a lawyer and cycling advocate"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 180,
+    "passage": "Between June 22 and July 2 each year, particles shed by comet 7P/Pons-Winnecke enter Earth's atmosphere at a velocity of 18 kilometers per second. Relatively few of these particles are likely to reach Earth's ______ since the meteoroids' compression of the air surrounding them causes the vast majority to burn up in the mesosphere, producing the June Boötid meteor shower.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "surface, however;",
+      "B": "surface, however,",
+      "C": "surface; however,",
+      "D": "surface. However,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 181,
+    "passage": "While the greater adjutant can be found in places like the Central Tanintharyi Coast in Myanmar and the Prek Toal Bird Sanctuary in Cambodia, more than 80 percent of this endangered stork species is found in Assam, India. There, wildlife biologist Dr Purnima Devi Barman is on the front lines of conservation efforts that, through community involvement and scientific ______ aim to bring adjutants back from near extinction.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "study—",
+      "B": "study,",
+      "C": "study:",
+      "D": "study"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 182,
+    "passage": "Writer Silvia Moreno-Garcia's love of short fiction began when she read a collection of Edgar Allan Poe stories as a child, and she later would become a prolific short story writer herself, publishing pieces like \"In the Details\" (2015) and \"To See Pedro Infante\" (2014). Yet she's best ______ especially since her 2020 novel <i>Mexican Gothic</i> reached the <i>New York Times</i> Best Sellers list—as a novelist.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "known",
+      "B": "known:",
+      "C": "known—",
+      "D": "known;"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 183,
+    "passage": "Citing the example of Zeus, a mythological god whose tomb was reportedly located on the island of Crete, the writer Euhemerus (fourth century BCE) theorized that all the deities in the Greek pantheon—including the god of knowledge and the arts, Apollo; the god of wine and the theater, Dionysus; and the god of constellations, ______ may have been historical figures who, through the power of myth, underwent apotheosis.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "Crius;",
+      "B": "Crius—",
+      "C": "Crius.",
+      "D": "Crius"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 184,
+    "passage": "Writer Silvia Moreno-Garcia's love of short fiction began when she read a collection of Edgar Allan Poe stories as a child, and she later would become a prolific short story writer herself, publishing pieces like \"Ahuizotl\" (2015) and \"Water\" (2007). Yet she's best known, due in part to her 2020 novel <i>Mexican Gothic</i> reaching the <i>New York Times</i> Best Sellers ______ as a novelist.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "list;",
+      "B": "list",
+      "C": "list,",
+      "D": "list:"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 185,
+    "passage": "With an installed capacity of 35 megawatts, the Platanares geothermal power plant in Honduras offers a dependable source of renewable energy. Power plants like Platanares supply only a small fraction of Honduras's ______ the scarcity of sites with the necessary combination of high-temperature geothermal reservoirs and fractured rock limiting the widespread development of such systems.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "electricity; though,",
+      "B": "electricity, though;",
+      "C": "electricity, though",
+      "D": "electricity, though,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 186,
+    "passage": "According to the original text of the US Constitution, written in 1787, the presidential candidate receiving the second-most Electoral College votes becomes vice president. The 12th amendment, ratified in ______ separated the elections for the two offices.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "1804,",
+      "B": "1804—",
+      "C": "1804",
+      "D": "1804:"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 187,
+    "passage": "In rural Minnesota, ecologist Leroy Walston conducted a study to determine whether seeding solar panel fields with wildflowers could bolster pollinator populations in nearby food crops. Walston's findings indicate that—assuming solar panel installers' ______ practice has the potential to increase the number of native bees in crops near solar fields throughout the Midwest by up to 20 percent.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "cooperation this",
+      "B": "cooperation: this",
+      "C": "cooperation—this",
+      "D": "cooperation, this"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 188,
+    "passage": "While other even-toed ungulate species, such as the water buffalo (<i>Bubalus bubalis</i>), are among the most populous animal species on earth, the Przewalski's gazelle (<i>Procapra przewalskii</i>) has a total population between 700 and 800 ______ one of the criteria required for a species to be considered endangered.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "individuals; fulfilling",
+      "B": "individuals: fulfilling",
+      "C": "individuals. Fulfilling",
+      "D": "individuals, fulfilling"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 189,
+    "passage": "Though it was designated as mission ______ mission was actually the ninety-fourth flight under NASA's Space Shuttle Program.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "STS-96, and the",
+      "B": "STS-96. The",
+      "C": "STS-96 the",
+      "D": "STS-96, the"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 190,
+    "passage": "With a blend of traditional design elements, such as arched Gothic ceilings, and modern ones, such as floor-to-ceiling ______ design splits the difference between old and new, a mixture that is increasingly seen in home interiors in the US.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "windows; transitional",
+      "B": "windows. Transitional",
+      "C": "windows—transitional",
+      "D": "windows, transitional"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 191,
+    "passage": "During the decades-long movement to codify the rights of Latinos in the US, certain events were pivotal: the founding of Labor rights group El Teatro Campesino in ______ <i>Serna v. Portales Schools</i> court decision in 1947, which affirmed the rights of Latino students, is another such event.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "1948, for one, the",
+      "B": "1948, for one. The",
+      "C": "1948 for one, the",
+      "D": "1948. For one, the"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 192,
+    "passage": "The 1970 founding of the Partido Nacional de La Raza Unida and the 1946 <i>Mendez v. Westminster</i> court decision are important events in US civil rights ______ former establishing a Latino rights advocacy group and the latter legally affirming the rights of Latino students.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "history the",
+      "B": "history. The",
+      "C": "history, the",
+      "D": "history, and the"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 193,
+    "passage": "When a picture of Robert Fulton was printed on $2 banknotes in ______ inventor of the steamboat became just one of many nonpresidents to appear on US currency.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "1896. The",
+      "B": "1896 the",
+      "C": "1896, the",
+      "D": "1896; the"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 194,
+    "passage": "The 1960 founding of the Mexican American Political Association and the 1946 <i>Mendez v. Westminster</i> court decision are regarded as important events in US civil rights ______ former establishing a Latino rights advocacy group and the latter legally affirming the rights of Latino students.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "history the",
+      "B": "history, the",
+      "C": "history, as the",
+      "D": "history. The"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 195,
+    "passage": "The giant sequoia (<i>Sequoiadendron giganteum</i>) known as D-23, located in the United States, was one of the oldest known trees in the world, at 3,075 years old. With over three millennia of climate data in its tree ______ single tree like this, claims dendrochronologist Valerie Trouet, can tell the history of the world.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "rings. A",
+      "B": "rings; a",
+      "C": "rings and a",
+      "D": "rings, a"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 196,
+    "passage": "Mr. T, Rasta, and Makhulu were special animals to big cat enthusiasts. Between 2006 and ______ lions prowled the Greater Kruger National Park game reserve in South Africa, forming part of a dominant coalition—the term for a group of male lions—known as the Mapogo.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "2012 when these",
+      "B": "2012. These",
+      "C": "2012, because these",
+      "D": "2012, these"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 197,
+    "passage": "The 2020 documentary <i>Without a Whisper—Konnon: Kwe</i> was directed by Katsitsionni Fox. It explores how Indigenous Haudenosaunee culture shaped the woman suffrage movement in the early nineteenth ______ how the personal and political authority Haudenosaunee women had in their communities influenced the first suffragists in the US.",
+    "question": "Which choice completes the text so that it conforms to the conventions or standard English?",
+    "options": {
+      "A": "century. Revealing",
+      "B": "century; revealing",
+      "C": "century, revealing",
+      "D": "century revealing"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 198,
+    "passage": "While the greater adjutant (<i>Leptoptilos dubius</i>) can be found in places like the Inner Gulf of Thailand and Manchar Lake in ______ than 80 percent of this endangered stork species is found in Assam, India. There, wildlife biologist Dr Purnima Devi Barman is on the front lines of conservation efforts to bring adjutants back from near extinction.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Pakistan, more",
+      "B": "Pakistan; more",
+      "C": "Pakistan. More",
+      "D": "Pakistan more"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 199,
+    "passage": "In ancient Mesoamerica, cotton was used as a commodity currency. By using specific goods like cotton as common units of exchange, commodity currency economies streamline trade, which is why they often replaced barter economies. Barter economies eschew ______ that requires what economist W.S. Jevons deems a \"double coincidence of wants\"—in other words, each trading party must want precisely what the other has.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "currency in favor of a direct trade system",
+      "B": "currency, in favor of a direct trade system,",
+      "C": "currency, in favor of a direct trade system",
+      "D": "currency—in favor of a direct trade system"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 200,
+    "passage": "In Los Angeles County, California, bicycle paths such as the San Gabriel River bicycle path—which is 28 miles long—have become an increasingly popular means of travel. Moreover, lawyer and cycling ______ has identified several features of the Los Angeles landscape, like its temperate climate and mostly flat roads, that make the city naturally bike-friendly.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "advocate Ernesto Hernandez-Lopez,",
+      "B": "advocate, Ernesto Hernandez-Lopez,",
+      "C": "advocate Ernesto Hernandez-Lopez",
+      "D": "advocate, Ernesto Hernandez-Lopez"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 201,
+    "passage": "Many experts, like lawyer and cycling advocate Ernesto Hernandez-Lopez, have proposed bike travel as one possible way to alleviate congestion on the busy roadways of Los Angeles County, California. Indeed, local bicycle paths like the Harbor Park bicycle ______ have become an increasingly popular means of travel for commuter and recreational trips alike.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "path, which is about 0.38 miles long",
+      "B": "path which is about 0.38 miles long",
+      "C": "path: which is about 0.38 miles long,",
+      "D": "path, which is about 0.38 miles long,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 202,
+    "passage": "Many of the cities and ______ are known by nicknames that correspond to one of their notable features, like landscape, climate, famous residents, or chief exports. For example, the Puerto Rican municipality of Hatillo has also been called \"the Blue Coast of Puerto Rico,\" a nickname that alludes to what the area is well known for: the pristine blue ocean that surrounds it.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "towns, that dot the island of Puerto Rico,",
+      "B": "towns that dot the island of Puerto Rico",
+      "C": "towns that dot the island of Puerto Rico,",
+      "D": "towns, that dot the island of Puerto Rico"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 203,
+    "passage": "Bear River High School and Bryce Valley High School are two of several Utah ______ enormous geoglyph of the letters <i>BR</i> overlooks Bear River High, while a geoglyph of the letters <i>BV</i> overlooks Bryce Valley High.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "schools, that have their own hillside geoglyphs, and an",
+      "B": "schools that have their own hillside geoglyphs. An",
+      "C": "schools, that have their own hillside geoglyphs and an",
+      "D": "schools that have their own hillside geoglyphs, an"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 204,
+    "passage": "Cy Twombly, a US painter and sculptor, created many large-scale abstract works, such as his 10-painting series <i>Fifty Days at Iliam</i>. In these works, Twombly's artistic style is exemplified by his use of graffiti",
+    "question": "Which choice completes the test so that it conforms to the conventions or Standard English? like ______ often incorporate words or phrases from poetry and mythology.",
+    "options": {
+      "A": "scribbles; that",
+      "B": "scribbles that",
+      "C": "scribbles: that",
+      "D": "scribbles. That"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 205,
+    "passage": "With an average summer temperature of 61 degrees Fahrenheit, Moscow is one European ______ many travelers recommend, especially from June to September.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "city, that",
+      "B": "city, which",
+      "C": "city in which,",
+      "D": "city that"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 206,
+    "passage": "In Puerto Rico, it's not unusual for a city or town to be known ______ a nickname that corresponds to one of its notable features, like landscape, climate, famous residents, or chief exports. For example, the Puerto Rican municipality of Hatillo has also been called \"the Land of Green Fields,\" a nickname that alludes to what the area is well known for: the lush greenery that surrounds it.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "by",
+      "B": "by—",
+      "C": "by,",
+      "D": "by:"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 207,
+    "passage": "In their 2019 study of butterfly diversity at Rupa Lake in Nepal, researcher Bandana Subedi and her colleagues counted 1,535 butterflies from 138 different species, including one specimen of the ____ <i>Doleschallia bisaltide</i>, a very rare butterfly known among lepidopterists as the autumn leaf.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "species",
+      "B": "species;",
+      "C": "species:",
+      "D": "species,"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 208,
+    "passage": "In Puerto Rico, it's not unusual for a city or town to be known by a nickname that corresponds to one of its notable features, like landscape, climate, famous residents, or chief exports. For example, the Puerto Rican municipality of Adjuntas has also been called \"the Switzerland of Puerto Rico,\" a nickname that alludes to what the area is well ______ its chillier temperatures.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "known for:",
+      "B": "known for;",
+      "C": "known for",
+      "D": "known: for"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 209,
+    "passage": "The Organisation for Economic Co-operation and Development (OECD) tracks comparative price list data for its thirty-eight member countries. For instance, in July 2021, a hypothetical basket of goods priced at 100 US dollars (USD) in the United States would have cost 54 USD and 110 USD in fellow OECD ______ and Luxembourg, respectively.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "nations; Hungary",
+      "B": "nations: Hungary",
+      "C": "nations Hungary",
+      "D": "nations, Hungary"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 210,
+    "passage": "The Austronesian language family comprises some 1,200 languages, including Minangkabau and Ilokano, which are spoken primarily in Indonesia and the Philippines, ______ accounting for one-fifth of the world's languages, the Austronesian family is of keen interest to linguists like Sandra Chung.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "respectively and",
+      "B": "respectively,",
+      "C": "respectively;",
+      "D": "respectively"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 211,
+    "passage": "Nicolay de Caveri, the Genoese geographer responsible for creating a sixteenth-century world map, and Flemish ______ known for showing the world in a cordiform projection, are both remembered for their contributions to the history of mapmaking during the early modern period.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "cartographer Abraham Ortelius,",
+      "B": "cartographer, Abraham Ortelius",
+      "C": "cartographer Abraham Ortelius",
+      "D": "cartographer, Abraham Ortelius,"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 212,
+    "passage": "Along the hallowed walls of New York City's Museum of Modern Art hangs 24.5-by-34.5 inch oil ______ which was created in 1964 by American artist Vija Celmins.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "painting Gun with Hand #1",
+      "B": "painting, Gun with Hand # 1,",
+      "C": "painting Gun with Hand # 1,",
+      "D": "painting, Gun with Hand # 1"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 213,
+    "passage": "On March 6, 2002, Canadian astronomers detected a striking and unusual phenomenon occurring in the constellation Lepus, 160 million light-years from ______ explosion of a massive star, also known as a supernova, an extremely bright yet transient event that typically results from the collapse of a star's core.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Earth. The",
+      "B": "Earth, it was the",
+      "C": "Earth: the",
+      "D": "Earth; the"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 214,
+    "question": "The Organisation for Economic Co-operation and Development (OECD) tracks comparative price list data for its thirty-eight member countries. According to this data, in July 2021, a \"basket\" of goods and services priced at 100 US dollars (USD) in the United States would have cost 66 USD in fellow OECD member ______<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "nation Latvia.",
+      "B": "nation: Latvia.",
+      "C": "nation, Latvia.",
+      "D": "nation—Latvia."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 215,
+    "question": "Enacted in 2006, Nepal's constitution, according to legal ______ contains all of the six constitutional features that enhance judicial independence. Explicit provisions for judicial independence, Melton and Ginsburg's research explains, are more likely to be found in constitutions enacted after 1985.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "researchers James Melton and Tom Ginsburg",
+      "B": "researchers James Melton and Tom Ginsburg,",
+      "C": "researchers, James Melton and Tom Ginsburg",
+      "D": "researchers, James Melton and Tom Ginsburg,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 216,
+    "question": "When attempting to determine a fault's seismic history, geophysicists like Dr. Estella Atekwana at the University of Delaware rely in part on data about the faults physical dimensions and geological features. For the lone Valley fault in Lander County, Nevada, the US Geological survey compiles such data in several ______ exchanging information with state geological surveys, by linking maps of the fault with sources that offer detailed descriptions of it, and by maintaining a database of quantitative data such as the fault's length (76 km).<br><br>Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "ways. By",
+      "B": "ways: by",
+      "C": "ways; by",
+      "D": "ways by:"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 217,
+    "question": "A pet rabbit is held by its owner on a beach in <i>Boo and His Rabbit</i>, a photograph by British ______ Chris Killip.<br><br>Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "artist:",
+      "B": "artist—",
+      "C": "artist",
+      "D": "artist,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 218,
+    "question": "Despite being one of the North Atlantic Treaty Organization's (NATO's) newer members, Latvia, which joined the alliance in 2004, is just as protected—and just as bound—by NATO's principle of collective defense as is founding ____<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "member—Norway.",
+      "B": "member: Norway",
+      "C": "member, Norway.",
+      "D": "member Norway."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 219,
+    "passage": "The editors of <i>Home Ground: A Guide to the American Landscape</i> turned to Arturo Longoria, a nonfiction writer, to craft the entry for \"arroyo,\" a term referring to the bed of an intermittently dry stream or creek. For \"lek,\" however, the editors chose the ______ author of <i>The Very Rich Hours</i>.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "poet, Emily Hiestand,",
+      "B": "poet, Emily Hiestand",
+      "C": "poet Emily Hiestand",
+      "D": "poet Emily Hiestand,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 220,
+    "passage": "If you had turned on the radio in the winter of 1970, chances are you would have heard the hit ______ \"Oh What a Day\" by the Dells. The song spent ten straight weeks on the Billboard Hot 100 chart that year.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "song:",
+      "B": "song,",
+      "C": "song;",
+      "D": "song"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 221,
+    "passage": "Olga Tokarczuk of Poland won it; George Bernard Shaw of Ireland won it, too. These are just two examples of the wide range of writers to be granted what is arguably the most prestigious ______ the Nobel Prize in Literature.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "award; for a person of letters,",
+      "B": "award for a person of letters;",
+      "C": "award: for a person of letters",
+      "D": "award for a person of letters:"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 222,
+    "passage": "For scientists to produce new iron nanoparticles of a specific size or strength, they must first be able to monitor reactions between oxygen and existing iron nanoparticles at a near-atomic level of detail. Fortunately, chemistry ______ and his colleagues at Temple University recently developed a new approach that does just that.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "professor Yugang Sun",
+      "B": "professor Yugang Sun,",
+      "C": "professor, Yugang Sun",
+      "D": "professor, Yugang Sun,"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 223,
+    "passage": "George Saunders concludes his essay \"What Writers Really Do When They Write\" by comparing the work of fiction writing to the act of juggling. The author-as-juggler performs a ______ gathering of central themes and tensions, the tossing of these elements into a dynamic narrative, and the catching of the resolutions that emerge.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "routine; the",
+      "B": "routine, the",
+      "C": "routine. The",
+      "D": "routine: the"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 224,
+    "passage": "The editors of <i>Home Ground: A Guide to the American Landscape</i> turned to Luis Alberto Urrea, a poet, to craft the entry for \"atarque,\" a term referring to a watering hole formed by a natural or artificial dam. For \"muskeg,\" however, the editors chose the ______ author of <i>Of Landscape and Longing</i>.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "essayist Carolyn Servid",
+      "B": "essayist, Carolyn Servid",
+      "C": "essayist Carolyn Servid,",
+      "D": "essayist, Carolyn Servid,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 225,
+    "passage": "Since the nineteenth century, Egyptologists have commonly divided ancient Egyptian history into three primary ______ Old Kingdom (2700-2200 BCE), the Middle Kingdom (2050-1800 BCE), and the New Kingdom (1550-1100 BCE). Some historians, however, criticize the names of these periods for revealing more about the culture of the mainly European Egyptologists than that of ancient Egypt itself.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "periods. The",
+      "B": "periods; the",
+      "C": "periods: the",
+      "D": "periods, the"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 226,
+    "passage": "In 2019, researcher Alyssa B. Stewart and her colleagues conducted a study of butterfly diversity at Rupa ______ a wetland in central Nepal, counting 1,535 butterflies from 138 different species, including seven specimens of Neptis cartica, a rare butterfly known among lepidopterists as the plain sailor.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Lake:",
+      "B": "Lake;",
+      "C": "Lake",
+      "D": "Lake,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 227,
+    "passage": "In the thought-provoking 2010 exhibition Relative Pelican at the Stux Gallery in New York, Sokari Douglas Camp presented sculptures that had been ______ welded from recycled metal materials, such as oil drums. In doing so, the London-based Nigerian sculptor challenged viewers to imagine new uses and futures for the material wastes of the past.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "cut, bent, and,",
+      "B": "cut, bent, and",
+      "C": "cut, bent; and",
+      "D": "cut bent, and"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 228,
+    "passage": "In Moscow, Russia, the average temperature is 62.6 degrees Fahrenheit in June, ______ to 66.6 degrees in July, and then dips slightly to 62.6 degrees in August.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "has risen",
+      "B": "rises",
+      "C": "rising",
+      "D": "rose"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 229,
+    "passage": "Cut, bent, and welded from discarded metal materials, the sculptures of London-based Nigerian artist Sokari Douglas Camp are meant to challenge viewers to consider their own relationships to material ______ her thought-provoking works in the 1999 exhibition Sokari Douglas Camp at the Smithsonian Institution's National Museum of African Art in Washington, DC, were no different.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "wastes;",
+      "B": "wastes and to",
+      "C": "wastes,",
+      "D": "wastes"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 230,
+    "passage": "Azulejos, mosaics made of glazed ceramic tiles, can be found throughout Portugal. These mosaics beautify places such as ______ stations, and public squares.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "libraries train",
+      "B": "libraries, train",
+      "C": "libraries—train",
+      "D": "libraries: train"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 231,
+    "passage": "Jordan's constitution, enacted in 1952, contains just one of the six constitutional features that enhance judicial independence, as identified by legal scholars James Melton and Tom Ginsburg. After 1985, such de jure judicial independence became more prevalent, as exemplified in Croatia's constitution, enacted in 1991 and ______ four of these features.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "contained",
+      "B": "containing",
+      "C": "had contained",
+      "D": "contains"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 232,
+    "passage": "In 2013, veteran actor Keith David voiced the character Frog King in the film <i>The Frog Kingdom</i>. Throughout his career, David has acted in ______ and more. However, he gets the most recognition for his voice acting.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "movies; commercials; Broadway musicals;",
+      "B": "movies commercials Broadway musicals",
+      "C": "movies, commercials Broadway musicals,",
+      "D": "movies, commercials, Broadway musicals,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 233,
+    "passage": "Among the world's largest deserts are the Syrian Desert, ranked ______ and the Atacama Desert, ranked twenty-sixth.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "ninth in size; the Karakum Desert; ranked twelfth;",
+      "B": "ninth in size the Karakum Desert, ranked twelfth",
+      "C": "ninth in size, the Karakum Desert; ranked twelfth,",
+      "D": "ninth in size; the Karakum Desert, ranked twelfth;"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 234,
+    "passage": "Published in 1945, Gwendolyn Brooks's poem \"Queen of the Blues\" demonstrates Brooks's penchant for crafting short, compressed lines infused with bursts of vivid imagery and ______ the syncopated rhythms of the blues into her work.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "incorporated",
+      "B": "incorporating",
+      "C": "to incorporate",
+      "D": "incorporate"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 235,
+    "passage": "Writing in hieroglyphs, ancient Egyptians recorded measurements using units such as the <i>sa</i>, a unit of ______ and the <i>khar</i>, a unit of volume. The <i>sa</i>, for instance, is written as a hieroglyph that looks like a duck or goose.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "area; the <i>shesep</i>; a unit of length;",
+      "B": "area the <i>shesep</i>, a unit of length",
+      "C": "area; the <i>shesep</i>, a unit of length;",
+      "D": "area, the <i>shesep</i>; a unit of length,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 236,
+    "passage": "The towns of ______ Ayem, and Jamame are all located almost directly on the equator. However, they are each in different countries: Kenya, Gabon, and Somalia, respectively.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Maseno",
+      "B": "Maseno:",
+      "C": "Maseno;",
+      "D": "Maseno,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 237,
+    "passage": "In 1965, a group of student activists traveled by bus across the state of New South Wales to protest racial discrimination against Aboriginal Australians. The activists drove to Wellington, where they interviewed locals; to Walgett, where they picketed a segregated ______ where they staged a protest at a segregated public pool.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "cinema; and to Moree,",
+      "B": "cinema: and to Moree,",
+      "C": "cinema, and to Moree",
+      "D": "cinema and to Moree;"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 238,
+    "passage": "As disparate as their works may seem, commonalities exist between Antonello da Messina, Italian Renaissance painter of the Venetian ______ Flemish mannerist painter of the Antwerp School;",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? and Jose Guerrero, American abstract painter of the New York School.",
+    "options": {
+      "A": "School, Adriaen Brouwer,",
+      "B": "School; Adriaen Brouwer,",
+      "C": "School, Adriaen Brouwer;",
+      "D": "School Adriaen Brouwer,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 239,
+    "passage": "The Byzantine Empire, which reigned in the Mediterranean from around 330 CE to 1453 CE, benefited from trade with other societies: its merchants exported salt, textiles, and iron and ______ other valuable commodities, such as silk, grain, and spices, which were then traded locally.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "to import",
+      "B": "imported",
+      "C": "importing",
+      "D": "having imported"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 240,
+    "passage": "While the ancient Celts—Iron Age peoples who inhabited parts of western and central Europe—weren't a single unified group, their art often featured common elements. These included intricate patterns of interlocking spiral lines, which often held symbolic ______ of birds, horses, and other animals; and inlaid enamel accents.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "significance; depictions",
+      "B": "significance, depictions",
+      "C": "significance. Depictions",
+      "D": "significance: depictions"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 241,
+    "passage": "The programming languages COBOL, developed by Grace Hopper in ______ developed by Rich Hickey in 2007, are all routinely translated into executable code by tools known as compilers.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "1959, Java developed by James Gosling in 1995; and Clojure",
+      "B": "1959, Java; developed by James Gosling in 1995; and Clojure,",
+      "C": "1959; Java, developed by James Gosling in 1995, and Clojure,",
+      "D": "1959; Java, developed by James Gosling in 1995; and Clojure,"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 242,
+    "passage": "The story of Chile's electrification is perhaps most readily understood by studying developments in several key years: 1916, when engineer Arturo Salazar attended the Pan-American Scientific Conference; 1936, when the study entitled \"Politica eléctrica chilena\" was ______ 1943, when the national electrical plan was finalized.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "released; and",
+      "B": "released and",
+      "C": "released. And",
+      "D": "released, and"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 243,
+    "question": "The parks of Dallas, Texas, seem to be making people happier. In a 2022 study, researchers studying connections between the physical location in which a social media post was ______ analyzed geotagged social media posts from various locations in Dallas. They found that posts from the city's parks contained more words associated with happiness than other posts did.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "created, and the post's content",
+      "B": "created and the post's content",
+      "C": "created, and the post's content,",
+      "D": "created and the post's content,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 244,
+    "question": "The Lyrid meteor shower's brightness typically surpasses that of the Puppid-Velid meteor shower due to the interplay of three main factors—namely, the size and composition of the ______ velocity upon entering Earth's mesosphere, with higher-velocity meteoroids releasing more energy; and atmospheric fluctuations, such as changes in humidity.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "meteoroids—their",
+      "B": "meteoroids, their",
+      "C": "meteoroids; their",
+      "D": "meteoroids. Their"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 245,
+    "question": "In the 1980s, Latino filmmakers Luis Valdez, Gregory Nava, and Ramón Menéndez helped expand on-screen representation of Latino Americans with the films <i>Zoot Suit</i> ______ and <i>Stand and Deliver</i> (1988), respectively.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "(1981) <i>El Norte</i> (1983),",
+      "B": "(1981) <i>El Norte</i> (1983)",
+      "C": "(1981)—<i>El Norte</i> (1983)—",
+      "D": "(1981), <i>El Norte</i> (1983),"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 246,
+    "question": "Though he's performed on many respected albums, including <i>From The Street</i> by Tom Coster, drummer Dennis Chambers may be best known for his time as house drummer for the hip-hop label Sugar Hill Records. He did not play drums on the label's classic song \"Rapper's ______ he joined the label after the song's release.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Delight.\" However,",
+      "B": "Delight\" however",
+      "C": "Delight,\" however;",
+      "D": "Delight,\" however,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 247,
+    "passage": "life, <i>Pillow Book</i>, she bemoans boats run aground, toppled trees, and defeated wrestlers.",
+    "question": "Sei Shōnagon composed many ____ \"Things That Have Lost Their Power,\" which appears in her tenth-century account of Japanese courtly<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "lists;",
+      "B": "lists in",
+      "C": "lists. In",
+      "D": "lists:"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 248,
+    "passage": "Deposits of iron oxide and other organic matter lend the sand at Cavendish Beach in Canada an unusual red tint that dazzles ______ they take a bit of sand home, though, it disturbs the beach's ecosystem by contributing to erosion.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "visitors. When",
+      "B": "visitors when",
+      "C": "visitors and when",
+      "D": "visitors, when"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 249,
+    "passage": "In 2003, a study led by the researcher Alison G. Boyer investigated the relationship between grassland arthropod populations and agricultural ______ macronutrients like nitrogen, phosphorus, and potassium, such fertilizers boost the productivity of crops, potentially offering more nutrients for arthropods.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "fertilizers, which contain",
+      "B": "fertilizers, containing",
+      "C": "fertilizers containing",
+      "D": "fertilizers. Containing"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 250,
+    "passage": "Proto-Atlantic-Congo—a protolanguage, or ancestral language of a family of descendant (daughter) languages—is said to be the common ancestor of all Atlantic-Congo languages. This designation is ______ Proto-Atlantic-Congo is only postulated, its characteristics being inferred from the linguistic properties of its 1,453 daughters.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "hypothetical, however:",
+      "B": "hypothetical: however,",
+      "C": "hypothetical, however,",
+      "D": "hypothetical. However,"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 251,
+    "passage": "The Limón technique, developed by Mexican-born dancer and choreographer Jose Limón, is known for its emphasis on breath control and its interplay of weight and ______ dancers may explore, for example, the moment of mid-air suspension at the top of a jump.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "weightlessness,",
+      "B": "weightlessness;",
+      "C": "weightlessness",
+      "D": "weightlessness which"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 252,
+    "passage": "Not all plants benefit equally or from the same kind of ______ cucumber and marigold, for example, benefit from endomycorrhizal associations; many tree species, such as pine and oak, benefit from ectomycorrhizal associations; and plants in the Brassica family, such as rutabaga, don't benefit from mycorrhizae at all.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "mycorrhizae; ?",
+      "B": "mycorrhizae,",
+      "C": "mycorrhizae",
+      "D": "mycorrhizae:"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 253,
+    "passage": "A lady-in-waiting's account of Japanese courtly life in the tenth century, Sei Shōnagon's <i>Pillow Book</i> is filled with daily observations and musings. Some of these appear as ______ “Things That Arouse a Fond Memory of the Past,” Shōnagon catalogs her appreciation for pressed silk, a moonlit night, and dried hollyhock.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "lists: in",
+      "B": "lists in",
+      "C": "lists in:",
+      "D": "lists, in"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 254,
+    "passage": "The Gorno-Altai Autonomous Soviet Socialist Republic, whose residents mainly spoke Altai, was one of many nominally autonomous Soviet ______ by giving these restive republics the right to assert their prerogatives, President Mikhail Gorbachev likely hastened the Soviet Union's breakup.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "republics; established along ethnolinguistic lines",
+      "B": "republics established along ethnolinguistic lines,",
+      "C": "republics. Established, along ethnolinguistic lines,",
+      "D": "republics established along ethnolinguistic lines;"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 255,
+    "passage": "On August 21, 1986, American astronomers detected an extremely bright light, which they identified as a supernova (the explosion of a massive star) occurring 30 million light-years from Earth. It began to dim over the next few ______ although they are extremely powerful, supernovas are short-lived phenomena.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "weeks, however,",
+      "B": "weeks, however;",
+      "C": "weeks. However,",
+      "D": "weeks; however,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 256,
+    "passage": "<i>Butterfly</i> is a 1988 painting by the Japanese artist Ay-O. Like many of Ay-O's paintings, <i>Butterfly</i>, which portrays a swimmer performing the butterfly stroke, attempts to make use of the entire visual light ______ sporting rainbow-striped goggles, the rainbow-hued swimmer splashes through a wavy rainbow of water.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "spectrum while",
+      "B": "spectrum, while",
+      "C": "spectrum:",
+      "D": "spectrum"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 257,
+    "passage": "The 20th century saw the founding of many Latino advocacy ______ to protect and advance the rights of Latino Americans, both the Orden Hijos de América (1921) and the Partido Nacional de La Raza Unida (1970) contributed to the history of US civil rights.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "groups and established",
+      "B": "groups established",
+      "C": "groups, established",
+      "D": "groups. Established"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 258,
+    "passage": "The mycorrhizal association between alder trees and <i>Paxillus panuoides</i>, a fungus commonly referred to as oyster roll-rim, is well ______ sharing nutrients via fungal hyphae and the host tree's roots, the organisms form a kind of social system more commonly associated with animals than plants: a community.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "documented",
+      "B": "documented:",
+      "C": "documented;",
+      "D": "documented,"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 259,
+    "passage": "Proto-Indo-European—a protolanguage, or ancestral language of a family of descendant (daughter) languages—is said to be the common ancestor of all Indo-European languages. This is a hypothetical ______ Proto-Indo-European is only postulated, its characteristics being inferred from the linguistic properties of its 448 daughters.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "designation however",
+      "B": "designation. However,",
+      "C": "designation; however,",
+      "D": "designation, however;"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 260,
+    "passage": "In the Silurian hypothesis, astrophysicist Adam Frank and climatologist Cavin Schmidt suggest the geological record may contain evidence of prehuman advanced civilizations. This sensational hypothesis obscures the scientists' practical ______ Frank and Schmidt don't believe such a civilization existed, and their \"hypothesis\" is a thought experiment exploring the traces our own civilization will leave on the geological record.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "aim, however,",
+      "B": "aim, however;",
+      "C": "aim. However,",
+      "D": "aim: however,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 261,
+    "passage": "Though he's performed on many respected albums, including <i>While the Gate Is <i>Open</i> by Gary Thomas, drummer Dennis Chambers may be best known for his time as house drummer for the hip-hop label Sugar Hill Records. He did not play drums on the label's classic song \"Rapper's Delight,\" ______ joined the label after the song's release.</i>",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "however. He",
+      "B": "however and he",
+      "C": "however, he",
+      "D": "however he"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 262,
+    "passage": "Featuring works by the photographers Liselotte Grschebina and Else \"Yva\" Neuländer-Simon, the 2021 exhibition <i>The New Woman Behind the Camera</i> set out to provide a wide-ranging overview of photography by women in the 1920s through the ______ given the collection's breadth of more than 120 photos, its efforts were largely successful.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "1950s,",
+      "B": "1950s",
+      "C": "1950s and",
+      "D": "1950s, and"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 263,
+    "passage": "For Spain, a member of the North Atlantic Treaty Organization (NATO) since 1982, NATO'S principle of collective defense confers both benefits and ______ organization's many members, nations as disparate as the US and Slovenia, are all bound to defend Spain, the reverse is also true.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "obligations; the",
+      "B": "obligations. The",
+      "C": "obligations, while the",
+      "D": "obligations: while the"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 264,
+    "passage": "As of 2017, Italy's top tax rate of 55% was lower than the country's Laffer curve peak (70%). To some economists, whether a tax cut will ultimately increase Italy's tax revenue is dependent on the country's position on the Laffer ______ a theoretical relationship between tax rates and revenues, the curve was famously sketched on a napkin by economist Arthur Laffer in 1974.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "curve",
+      "B": "curve;",
+      "C": "curve, which is",
+      "D": "curve,"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 265,
+    "passage": "On most of the world's beaches, sand is a predictable cream or beige color. The sand at Vermelha Beach in Brazil is a strikingly different ______ sand gets its shade from deposits of gray- and tan-hued quartz and feldspar, deposits of iron oxide and other organic matter lend the sand at Vermelha Beach a colorful red tint.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "shade, though most",
+      "B": "shade, though, most",
+      "C": "shade: though most",
+      "D": "shade, though. Most"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 266,
+    "passage": "In their 2019 study of butterfly diversity at Rupa Lake in Nepal, researcher Bijaya Neupane and his colleagues counted one bluetail jester ______ to the Nymphalidae family, the bluetail jester (<i>Symbrenthia niphanda</i>) is known to be very rare.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "butterfly. Belonging",
+      "B": "butterfly belonging",
+      "C": "butterfly, belonging",
+      "D": "butterfly and belonging"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 267,
+    "passage": "With one in Finland and another in Australia, the observatory sites that form the Super Dual Auroral Radar Network—or SuperDARN, as space physicists like Mark Lester call it—number nearly five ______ across the globe, the radars track ionospheric irregularities and other geospace phenomena.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "dozen. Located",
+      "B": "dozen, located",
+      "C": "dozen, which are located",
+      "D": "dozen located"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 268,
+    "passage": "The term \"retroflex\" derives from Latin and means \"bent back,\" an apt descriptor for the branch of consonants—retroflex consonants—pronounced with the tongue curling up and back in the mouth. In many languages, including English, these consonants are ______ in some dialects of Mandarin, however, four such consonants (\"ch,\" \"sh,\" \"zh,\" and \"r\") are relatively common.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "rare,",
+      "B": "rare",
+      "C": "rare;",
+      "D": "rare and"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 269,
+    "passage": "On most of the world's beaches, sand is a predictable cream or beige color. The sand at Talofofo Beach in Guam is an ______ sand gets its shade from deposits of gray-and tan-hued quartz and feldspar, deposits of crushed olivine crystal and other organic matter lend the sand at Talofofo Beach a colorful green tint.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "exception, though most",
+      "B": "exception: though most",
+      "C": "exception, though, most",
+      "D": "exception, though. Most"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 270,
+    "passage": "Obsidian hydration dating (OHD), an artifact-dating technique that measures the thickness of the rind that forms on the surface of obsidian (a volcanic glass), can be used to estimate when prehistoric humans used the sharp glass to shape stone tools. The use of OHD requires careful calibration based on a sample's climatic context and ______ temperature fluctuations, variations in water vapor pressure, and differences in glass chemistry are known to affect the rate of rind growth.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "composition, though:",
+      "B": "composition though",
+      "C": "composition; though",
+      "D": "composition, though,"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 271,
+    "passage": "Russian-born visual artist Helga Stentzel turns household items into strange and surprising works of art. In her prints, tan sweatpants take on the form of a camel as they dangle from a ______ the red handles of a pair of pliers become the thongs of flip flops—flip flops made of nails. This \"household surrealism,\" Stentzel says, \"is about finding magic in the mundane.\"",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "clothesline,",
+      "B": "clothesline;",
+      "C": "clothesline—",
+      "D": "clothesline:"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 272,
+    "passage": "Included in <i>Reclamation! Pan-African Works from the Beth Rudin DeWoody Collection</i>, a 2018 group exhibition at the Taubman Museum of Art in Roanoke, Virginia, was the work of artist Lorna Simpson, who is best known for her multimedia artworks that juxtapose images of African American women with text fragments. Her work challenges conventional notions of race, gender, history, and ______ she is credited with expanding the horizons of conceptual photographic art.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "memory,",
+      "B": "memory, and",
+      "C": "memory and",
+      "D": "memory"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 273,
+    "passage": "Although 60558 Echeclus and 2014 YX49 are both classified as centaur objects—outer solar system bodies in unstable orbits—they exhibit striking differences in ______ object 60558 Echeclus is considered an active centaur, showing sporadic comet-like activity (such as clouds of dust and gas on its surface), 2014 YX49, showing no such activity, is considered dormant.",
+    "question": "Which choice completes the text so that it conforms to the conventions of standard English?",
+    "options": {
+      "A": "behavior. The",
+      "B": "behavior: while the",
+      "C": "behavior, while the",
+      "D": "behavior; the"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 274,
+    "passage": "In addition to being celebrated writer, musician, and educator, Zikala-Sa (Yankton Dakota) was the cofounder of the National Council of American ______ advocated for Native American civil rights throughout due 1920s and 1930s.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English? Nháp:",
+    "options": {
+      "A": "Indians. Which",
+      "B": "Indians,",
+      "C": "Indians",
+      "D": "Indians, which"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 275,
+    "passage": "Epic poetry is a literary genre characterized by lengthy narratives that emphasize the heroic or divine. <i>The Argonautica</i>, an epic poem of Greek origin, dates back to the ______ the poem's heroic narrative still captivates modern readers.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "3rd century BCE,",
+      "B": "3rd century BCE yet,",
+      "C": "3rd century BCE, yet",
+      "D": "3rd century BCE"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 276,
+    "passage": "At the TIGER-Unwin observatory site in New Zealand, radars point their antennae to the sky to track geomagnetic storms and other geospace phenomena. These radars are not the only ones scanning the ______ more than thirty other radar sites around the globe monitor these same phenomena as part of the Super Dual Auroral Radar Network.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "sky; though,",
+      "B": "sky, though;",
+      "C": "sky, though,",
+      "D": "sky though"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 277,
+    "passage": "Author Jeffrey Auerbach disputes claims that London's Great Exhibition of 1851 was a show of Victorian-era England's economic ______ citing previously unpublished records of the exhibition's planning commission, Auerbach makes the compelling argument that the event was foremost an attempt to boost a stagnating economy, not celebrate its supremacy.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "might and",
+      "B": "might,",
+      "C": "might by",
+      "D": "might;"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 278,
+    "passage": "Kizomba, a genre of dance that originated in Angola, has become an international ______ 2022, the Indian dance duo known as Elvis and Namrata defeated performers from around the world to win the annual Olympiads of Kizomba competition held in Paris, France, becoming the first ever Asian winners.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "phenomenon in",
+      "B": "phenomenon and in",
+      "C": "phenomenon. In",
+      "D": "phenomenon, in"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 279,
+    "passage": "Many Farms Chapter, which covers 168,000 acres, is one of the 110 chapters of the Navajo ______ <i>Diné bizaad</i> (the Navajo language), the chapter is called <i>Da'ak'eh Haláni</i>.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Nation, in",
+      "B": "Nation. In",
+      "C": "Nation and in",
+      "D": "Nation in"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 280,
+    "passage": "In her work, Ponca artist Julie Buffalohead uses mythical animal imagery to create fairytale-esque drawings and paintings. Since 1989, Indianapolis's Eiteljorg Museum has celebrated the work of groundbreaking contemporary Native ______ in 2013, it awarded Buffalohead one of its prestigious artist fellowships.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "artists, thus",
+      "B": "artists,",
+      "C": "artists and",
+      "D": "artists;"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 281,
+    "passage": "Many works of the Roman scholar Varro (1st century BCE), including his history of Rome, <i>De gente populi Romani</i>, have been lost to time. Scholars wishing to read a work written by the Roman scholar needn't ______ they can still procure a copy of Varro's <i>Rerum rusticarum libra tres</i>, a treatise on agriculture.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "despair, though",
+      "B": "despair; though,",
+      "C": "despair, though;",
+      "D": "despair—though"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 282,
+    "passage": "Greater Kruger National Park in South Africa was home to two of the world's most famous lions: Golden Mane and Rasta. These lions weren't just there to be admired by visitors, ______ they lived free lives, prowling the game reserve in coalitions (bands of male lions) and vying for territory.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "though and rather,",
+      "B": "though rather,",
+      "C": "though, rather,",
+      "D": "though. Rather,"
+    },
+    "correctAnswer": "D"
+  }
+];
+</script>
+<script src="quiz-app.js" defer></script>
+<script src="quiz-pager.js" defer></script>
+</body>
+</html>

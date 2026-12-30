@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORD IN CONTEXT 96</title>
+    <link rel="stylesheet" href="quiz-base.css">
+    <link rel="stylesheet" href="quiz-theme.css">
+    <link rel="stylesheet" href="quiz-pager.css">
+    <script src="quiz-state.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>WORD IN CONTEXT 96</h1>
+    <div id="quiz"></div>
+</div>
+<script>
+const quizData = [
+  {
+    "id": 1,
+    "passage": "A number of recording artists ______ distinctions between Indigenous music and other musical styles. For example, Inuit singer-songwriter Tanya Tagaq incorporated Inuit throat singing into electronic music on her album <i>Tongues</i>, and Swinomish/Iñupiaq musician Black Belt Eagle Scout combined powwow-style melodies with rock on her album <i>At the Party with My Brown Friends</i>.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "disguise",
+      "B": "reject",
+      "C": "replace",
+      "D": "observe"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 2,
+    "passage": "Ancient Greek and Roman sculpture is sometimes characterized as idealizing human subjects, but in fact there are many Greco-Roman sculptures that depict people in decidedly ______ ways.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "imprecise",
+      "B": "unflattering",
+      "C": "superficial",
+      "D": "implausible"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 3,
+    "passage": "______ though it seemed to many mathematicians, the Marden tameness conjecture, posed in 1974, eventually yielded to the efforts of Ian Agol, who presented a proof of it in 2004.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "Insuperable",
+      "B": "Unequivocal",
+      "C": "Irreproachable",
+      "D": "Ineluctable"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 4,
+    "passage": "The sloping tile roofs and picturesque facade of Mission San Luis Rey de Francia in Oceanside, California, exemplify the Spanish contribution to Californian architecture, an influence that is ______ throughout the state—architectural tourists visiting Los Angeles Union Station in Los Angeles, for example, can easily recognize how its style draws inspiration from the Spanish missions.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "palpable",
+      "B": "understated",
+      "C": "disputed",
+      "D": "corroborated"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 5,
+    "passage": "Writer Lydia Davis observed that while traditional literary forms, such as the novel, are recognizable as such even as they evolve, there are rarer \"intergeneric\" forms that might, for example, use elements of both fiction and essays to create something ______. The late-period pieces of James Tate arguably fit this description, since they straddle the line between prose and poetry.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase? Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "orthodox",
+      "B": "unequivocal",
+      "C": "recurrent",
+      "D": "unclassifiable"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 6,
+    "passage": "Postcranial skeletal pneumaticity (PSP) refers to the presence of extensions of an animal's lungs and air sacs inside its bones. Though such structures do not typically fossilize, they are believed to have been present in <i>Tyrannosaurus</i>, <i>Sauroposeidon</i>, and other Cretaceous theropods and sauropods. To ______ PSP from fossils, researchers look for indicators such as large foramina (holes in bones).",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "infer",
+      "B": "acquire",
+      "C": "isolate",
+      "D": "preserve"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 7,
+    "passage": "Though not closely related, the hedgehog tenrecs of Madagascar share basic ______ true hedgehogs, including protective spines, pointed snouts, and small body size—traits the two groups of mammals independently developed in response to equivalent roles in their respective habitats.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "examples of",
+      "B": "concerns about",
+      "C": "indications of",
+      "D": "similarities with"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 8,
+    "passage": "In the late 2010s, the price of vintage cards from the game Magic: The Gathering rose dramatically, which had the counterintuitive effect of ______ demand: buyers who hadn't previously wanted to purchase Magic: The Gathering cards thronged the market, believing prices would continue to rise and the cards could be resold later at a profit.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "capitalizing",
+      "B": "exploiting",
+      "C": "eliciting",
+      "D": "satisfying"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 9,
+    "passage": "When considering which plays and musicals to produce, theaters in Miami often favor keeping audiences happy over taking risks. So while they might be eager to produce an established classic like <i>Crazy for you</i>, for example, most would be ______ to stage a work from a relatively unknown playwright.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "surprised",
+      "B": "determined",
+      "C": "fortunate",
+      "D": "hesitant"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 10,
+    "question": "The Apollo Moon landings (1969-1972) brought charged particle detectors and equipment too heavy for liftoff to the Moon and produced large amounts of data, much of which was stored on outdated technologies. A data- transfer project is making the data available again, thereby ______ the Apollo data's usefulness, as the data are used to study the long-term effects of being on the Moon.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "renewing",
+      "B": "persisting",
+      "C": "exceeding",
+      "D": "installing"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 11,
+    "question": "It is tempting to treat the clustering of information technology firms in Northern California as representative of industrial agglomeration generally, but Guilia Faggio et al. caution against ______ this one example: the potential for knowledge spillovers, a dominant driver of collocation in this industry, was largely absent from the paint manufacturing industry.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "corroborating",
+      "B": "convening with",
+      "C": "scrutinizing",
+      "D": "extrapolating from"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 12,
+    "question": "The minor planet 1061 Paeonia was named after the plant genus that includes peonies. But most minor planets are given only an identification number, largely due to there being over 500,000 such bodies known at present. So while the task of finding a unique name for each minor planet was ______ when few had been discovered, so many minor planets have since been discovered that the task has become nearly impossible.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "substantial",
+      "B": "insurmountable",
+      "C": "feasible",
+      "D": "ambiguous"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 13,
+    "question": "Radiocarbon dating can help scientists determine whether the extinction of the giant short-faced bear around 8000 BCE ______ the arrival of humans in the same region of the Americas. If instead the giant short-faced bear died out before humans could have altered its habitat, that suggests that its extinction was the result of some other factor, such as change in sea levels as a result of glaciers retreating.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "compensated for",
+      "B": "coincided with",
+      "C": "developed into",
+      "D": "clashed with"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 14,
+    "passage": "The term \"agglomeration economies\" refers to the economic benefits enjoyed by firms in the same industry that ______ in a region. For example, in the computer manufacturing industry in the United Kingdom, firms that locate near one another can more readily take advantage of increased potential for information sharing among firms that fosters greater technological innovation.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "recur",
+      "B": "dissipate",
+      "C": "concentrate",
+      "D": "terminate"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 15,
+    "passage": "A number of recording artists combine Indigenous music with other musical styles. Choctaw singer songwriter Samantha Crain masterfully incorporated elements of Choctaw hymns into folk-pop on her single \"When We Remain.\" Similarly, Wayuu singer-songwriter Lido Pimienta ______ Afro-Indigenous music from Colombia with Latin pop on her album <i>Miss Colombia</i>.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "confused",
+      "B": "compared",
+      "C": "blended",
+      "D": "replaced"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 16,
+    "passage": "The Apalachicola River delta in Florida is where the river flows into the Gulf of Mexico. As the river reaches the gulf, it forms smaller channels where sediments carried by the river are deposited and form many deltaic lobes, or wetland formations. The shape and size of the delta are ______ by the gulf's tides, which shift sediments along the coast and reshape the deltaic lobes over time.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "surpassed",
+      "B": "enhanced",
+      "C": "influenced",
+      "D": "protected"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 17,
+    "passage": "Political scientists have found that although voters claim to prefer candidates who have nuanced perspectives on issues and who show a willingness to compromise, when asked to compare speeches expressing such views with speeches expressing ______ views, voters tend to regard the unyielding rhetoric of the latter more favorably.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "dogmatic",
+      "B": "vacillating",
+      "C": "banal",
+      "D": "disingenuous"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 18,
+    "question": "Archaeologists have identified a plethora of beads fashioned from <i>Tritia gibbosula</i> shells in many Midale Stone Age (MSA) sites across western North Africa, including El Mnasra Cave, Morocco. In a 2021 paper, El Mehdi Sehasseh et al. attribute these artifacts' ______ to the evolution and propagation of symbolic behavior (e.g., use of personal ornaments) in humans and the availability of <i>T.gibbosula</i> during the MSA.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "expediency",
+      "B": "fecundity",
+      "C": "ubiquity",
+      "D": "heterogeneity"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 19,
+    "question": "Cuttlefish appear to be surprisingly ______ at exercising self-control: in a 2021 study conducted by behavioral ecologist Alexandra Schnell, these cephalopods routinely demonstrated restraint by delaying gratification, waiting for a favorite treat instead of instantly devouring a readily available meal.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "awkward",
+      "B": "imaginative",
+      "C": "manageable",
+      "D": "competent"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 20,
+    "question": "Although the clustering of information technology firms in Northern California is often cited as typical of industrial agglomeration, Giulia Faggio et al. use UK data to show that the mix of factors driving the phenomenon is ______ across industries: while the potential for knowledge spillovers can prompt agglomeration, collocation among tube manufacturers occurs for different reasons.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "credible",
+      "B": "heterogeneous",
+      "C": "imperative",
+      "D": "decisive"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 21,
+    "question": "The way in which individual elements are balanced within a photographic image tends to affect how viewers perceive it: symmetry tends to give the elements equal importance, asymmetry emphasizes differences, and radial balance (organizing the elements around a central point) emphasizes the center over the periphery. What a photograph conveys is therefore largely ______ how it is balanced.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "reserved for",
+      "B": "inhibited by",
+      "C": "contingent on",
+      "D": "obligated to"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 22,
+    "question": "Although the literary works of David Malo and Lee Cataluna have universal appeal, they are also ______ the Hawaiian literary tradition in which both authors work and that stretches back to the traditional stories of the <i>Kanaka Maoli</i>, the Native Hawaiian people.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "inextricable from",
+      "B": "subverted by",
+      "C": "presaged by",
+      "D": "incongruous with"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 23,
+    "question": "Today, the mobile application Instagram is thought of exclusively as a photo- and video-sharing program, but image sharing was originally ______ the app's main purpose, which was to allow users to indicate their locations to other users in real time. Only once it became clear how popular the secondary feature of image sharing was did the company shift to making that the app's centerpiece.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "subordinate to",
+      "B": "intrinsic to",
+      "C": "extracted by",
+      "D": "duplicated in"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 24,
+    "question": "The Somali Stock Exchange in Mogadishu, Somalia, connects companies operating in Somalia with potential investors. This is a valuable service since the time and expense necessary to find individual investors might otherwise be ______ for these companies: many of the companies could not operate if they had to do everything necessary to find investors for themselves.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "misconstrued",
+      "B": "beneficial",
+      "C": "distinctive",
+      "D": "prohibitive"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 25,
+    "question": "A casual description of Scherezade Garcia's 2019 mural <i>Blame It on the Bean: The Power of Coffee</i> can make the work seem ______—a painting that is housed in a coffee shop and that depicts three women drinking coffee may not sound particularly ambitious—but in fact the work is a complex, dynamic meditation on gender and the legacy of colonialism that demands serious attention.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "shrewd",
+      "B": "pretentious",
+      "C": "unassuming",
+      "D": "incongruous"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 26,
+    "passage": "interventions sometimes fail to ______ conclusions that practitioners reach based on their real-world observations of patients. While there are several possible reasons for this, one is that practitioners may overlook confounding variables that account for the results they attribute to the interventions in question.",
+    "question": "The results of randomized clinical trials testing the efficacy of common medical<br><br>Which choice completes the text with the most logical and precise word or phrase? Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "implement",
+      "B": "disseminate",
+      "C": "circumvent",
+      "D": "corroborate"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 27,
+    "passage": "In the 2010s, the price of vintage My Little Pony figures rose dramatically, which had the counterintuitive effect of ______ demand: buyers who hadn't previously wanted to purchase old toys suddenly thronged the market, believing prices would continue to rise and the toys could be resold later at a profit.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "exploiting",
+      "B": "stabilizing",
+      "C": "monetizing",
+      "D": "precipitating"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 28,
+    "passage": "As discussed by scholar Anna Mladentseva, many artworks produced in the mid-1990s to the early 2000s exclusively for exhibition on the internet, such as Sinae Kim's <i>Genesis</i> (2001), have become inaccessible because viewing them requires the use of ______ software (most notably Adobe Flash, discontinued in 2021).",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "extraneous",
+      "B": "arcane",
+      "C": "defunct",
+      "D": "ubiquitous"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 29,
+    "passage": "The tendency to group authors together into distinct literary movements often encourages literary scholars to ______ subtleties in an author's style. Those studying the works of William Ellery Channing, for instance, may inadvertently overlook nuances in his work by focusing only on the most obvious ways in which his style corresponds to transcendentalism.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "discount",
+      "B": "scrutinize",
+      "C": "magnify",
+      "D": "denounce"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 30,
+    "passage": "The work of Tobias Gerstenberg et al. on tracking eye movements supports a theory that people engage in ______ thinking when making causal judgments: when subjects were asked to look at two colliding billiard balls and judge whether one caused or prevented the other's movement through a gate, their eyes looked at where the target ball would have gone if the ball that altered its path did not exist.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "ambivalent",
+      "B": "counterfactual",
+      "C": "analogical",
+      "D": "associative"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 31,
+    "passage": "Authors like Laura Esquivel contributed to the outpouring of Mexican literature in the years following the Mexican Revolution, which lasted from 1910-1920. Works from this period make up an ______ proportion of what is considered the canon of Mexican literature, but nineteenth-century writers like Justo Sierra O'Reilly should be considered just as integral to the Mexican literary canon.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "overlooked",
+      "B": "outsized",
+      "C": "unspecified",
+      "D": "erratic"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 32,
+    "passage": "Kelp forests grow underwater along the eastern Pacific Coast. These underwater forests are important to fish and other marine animals. Ocean currents can be powerful and rough, making it difficult for animals to find safe places to hide from predators. The underwater forests slow down the currents. This creates a more ______ environment with calmer waters where animals can take shelter.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "surprising",
+      "B": "tranquil",
+      "C": "imaginative",
+      "D": "dangerous"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 33,
+    "passage": "The recently observed gamma ray burst GRB 230307A lasted for 200 seconds, ______ for a burst generated by the merger of neutron stars. Bursts caused by neutron mergers typically last fewer than 2 seconds.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "a coincidence",
+      "B": "a reprieve",
+      "C": "an incident",
+      "D": "an oddity"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 34,
+    "passage": "Any effort to raise the toll that drivers must pay to use the Ogdensburg-Prescott Bridge, which spans the Saint Lawrence River to connect New York State and Ontario, Canada, should explain why a higher toll is necessary; no amount of justification, however, is likely to persuade some drivers who believe the current toll is ______.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "contentious",
+      "B": "equivocal",
+      "C": "exorbitant",
+      "D": "warranted"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 35,
+    "question": "Diadromous fish migrate between freshwater and marine biomes during their life cycle. The migration's obligate nature is why diadromous fish can be ______ those that are merely euryhaline (able to tolerate high salinity): the euryhaline blackchin tilapia can survive high salinity, but its life cycle does not involve relocation to a different biome, as does that of the diadromous wild salmon.<br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "demarcated from",
+      "B": "reconstituted as",
+      "C": "derived from",
+      "D": "conflated with"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 36,
+    "question": "A survey found that in April 2022, 7.6 percent of subscribers to fashion and apparel services canceled their subscriptions. Reducing this kind of subscriber turnover is especially challenging for subscription sellers: customers' initial enthusiasm for a subscription is often quick to ______, and sellers must thus devise other incentives to bolster retention.<br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "subside",
+      "B": "rejuvenate",
+      "C": "converge",
+      "D": "resolve"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 37,
+    "question": "Some social scientists say that while a desire for cooperation rather than conflict is key to democracy, public understanding of economics is also central to public comprehension of state politics, and if a citizenry is to function, economic issues cannot remain the domain only of experts. In short, knowledge of economics is not ______ and must not be left to economists alone.<br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "unattainable",
+      "B": "equitable",
+      "C": "commonplace",
+      "D": "superfluous"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 38,
+    "question": "In the 2010s, the price of vintage Teenage Mutant Ninja Turtles action figures rose dramatically, which had the counterintuitive effect of ______ demand: buyers who hadn't previously wanted to purchase old action figures thronged the market, believing prices would continue to rise and the toys could be resold later at a profit.<br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "monetizing",
+      "B": "appraising",
+      "C": "engendering",
+      "D": "exploiting"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 39,
+    "question": "Studying wrappers from discontinued candies, menus from nineteenth-century restaurants, and flyers promoting long-forgotten sporting events may seem like a frivolous pursuit, but ephemeral objects like these are useful as markers of cultural change: they can ______ shifts in norms, values, and concerns that traditional objects of historical inquiry may not.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "register",
+      "B": "vindicate",
+      "C": "preclude",
+      "D": "induce"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 40,
+    "question": "Writer Lydia Davis observed that while traditional literary forms, such as the poem, are recognizable as such even as they evolve, there are more ______ forms that might, for example, borrow elements from both fables and realist narratives to make something unconventional. Davis's own very short literary pieces arguably fit in this category, since they straddle the line between prose and poetry.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "dispersed",
+      "B": "customary",
+      "C": "amorphous",
+      "D": "neutral"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 41,
+    "question": "Posed in 1970, McMullen's g-conjecture ______ many mathematicians before yielding to the efforts of Karim Adiprasito, who presented a proof of it in 2018.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "appeased",
+      "B": "disregarded",
+      "C": "confounded",
+      "D": "indoctrinated"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 42,
+    "question": "Although Hawaiian literature is highly heterogeneous in many ways, it is also characterized by considerable thematic ______: scholars have drawn connections linking works by writers such as David Malo and Lisa Linn Kanae to the traditional stories of the <i>Kanaka Maoli</i>, the Native Hawaiian people.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "innovation",
+      "B": "continuity",
+      "C": "subtlety",
+      "D": "sophistication"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 43,
+    "passage": "______: although the government regularly defaulted on debt, it ran an even larger overall surplus than did the government of eighteenth-century Britain, which historians consider a model of fiscal virtue.",
+    "question": "Mauricio Drelichman and Hans-Joachim Voth's analysis of the overall debt and revenue of the government of Philip II (who ruled an empire including Spain and Sicily from 1556 to 1598) found an intriguing<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "harbinger",
+      "B": "exemplar",
+      "C": "sanction",
+      "D": "incongruity"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 44,
+    "passage": "Some ethicists challenge the concept of personal character, claiming that if it were meaningful, situational factors could not, as they clearly can, induce behavior contrary to that character. As Rachana Kamtekar observes, this argument is difficult to reconcile with our lay conception of character: we expect a person of helpful character to be frequently helpful, not ______ helpful.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "unfailingly",
+      "B": "self-servingly",
+      "C": "grudgingly",
+      "D": "sporadically"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 45,
+    "passage": "Literary production in the period after the Mexican Revolution (which lasted from 1910-1920) was ______, with writers like Octavio Paz contributing to the outpouring of poetry, fiction, essays, and more. Unfortunately, this flood of interesting writing can divert scholarly attention from the fascinating work of nineteenth-century figures like Guillermo Prieto.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "occasional",
+      "B": "inconsistent",
+      "C": "disfavored",
+      "D": "prolific"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 46,
+    "passage": "Drivers who strongly believe that the toll they must pay to use the San Luis Pass-Vacek Toll Bridge, which spans the San Luis Pass in Texas, is currently too high are likely to be ______ arguments for increasing the toll. Advocates for a higher toll are likely to have more success if they instead direct their arguments toward a more persuadable segment of the population.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "cited in",
+      "B": "apprised of",
+      "C": "unsympathetic to",
+      "D": "placated by"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 47,
+    "passage": "Though few critics consider Vasily Grossman's novel <i>Stalingrad</i>—which focuses on the experience of the Soviet Union in the early years of World War II—to be as well written as his later book <i>Everything Flows</i>, some compliment it despite the damage ______ Soviet censors: Gary Saul Morson in <i>The New York Review of Books</i> called the novel \"remarkably bold.\"",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "bestowed on",
+      "B": "wrought by",
+      "C": "allocated to",
+      "D": "concealed from"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 48,
+    "passage": "The fossil remains of the individual known as Misliya-1, discovered in Israel in 2002, can help paleoanthropologists not only ______ steps in the evolution of hominids but also illuminate the Pleistocene epoch generally, revealing important details about the time in which Misliya-1 lived.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "exploit",
+      "B": "yield",
+      "C": "prioritize",
+      "D": "discern"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 49,
+    "passage": "Some social scientists argue that while a belief in the importance of reason and progress is key to democracy, the public's understanding of history is also central to its subsequent comprehension of a state's politics, and if an electorate is to function, historical issues cannot remain the dominion only of academics. History is too ______ to leave to historians alone.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "respectable",
+      "B": "complex",
+      "C": "accessible",
+      "D": "critical"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 50,
+    "passage": "The Apollo Moon Landings (1969-1972) brought radiation detectors and equipment too heavy for liftoff to the Moon and produced large amounts of data. Researcher Philip Metzger, who is investigating the long-term effects of being on the Moon, continues to use Apollo's data, demonstrating that the missions' value to science is ______.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "ongoing",
+      "B": "original",
+      "C": "displaced",
+      "D": "controversial"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 51,
+    "passage": "The Historical Dictionary of Science Fiction is a crowdsourced project started in 2001 by lexicographer Jesse Sheidlower to record terms that originated in science fiction. Volunteers share digitized excerpts from personal collections of sci-hi magazines not typically preserved in libraries—______ that allow the earliest uses of phrases such as \"warp speed\" (1952) to be identified and added to the dictionary.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "contributions",
+      "B": "resolutions",
+      "C": "negotiations",
+      "D": "justifications"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 52,
+    "passage": "Today's theater stages are frequently filled with props and scenery to immerse the audience in a play's world. Because theatergoers have grown used to carefully designed sets, plays with few visual elements can surprise audiences. But simple, unadorned stages were likely ______ audiences in the very distant past: highly decorated and detailed sets were not common until the 1600s.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "expected by",
+      "B": "confusing to",
+      "C": "exciting to",
+      "D": "disliked by"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 53,
+    "passage": "Noting the correspondence of Leonardo da Vinci's <i>Mona Lisa</i> to his self-portrait in red chalk, artist Lillian Schwartz argued that the former is a self-portrait, too—that by mapping his own features onto those of its ostensible subject, Lisa del Giocondo, Leonardo depicted himself as a woman. Indeed, by subjecting both works to digital analysis, Schwartz ______ the two faces' structural resemblance.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "corroborated",
+      "B": "amalgamated",
+      "C": "promulgated",
+      "D": "consolidated"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 54,
+    "passage": "While modern composers may often get inspiration from past greats like Ludwig van Beethoven, the extent of their influences is broad. The music of Ernesto Lecuona, for example, can be said to ______ elements of both the classical European tradition and the social, political, and cultural landscape of his native Cuba.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "defy",
+      "B": "neglect",
+      "C": "foretell",
+      "D": "exhibit"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 55,
+    "passage": "During the 2007-2010 financial crisis, the United States furnished billions of dollars to selected countries central banks via mechanisms called swap lines. Aditi Sahasrabuddhe found that countries' policy environments seem to have been ______ swap-line decisions: the probability that banks would be granted swap lines was 0.20 in countries open to foreign-capital inflows and 0.03 in countries with policies restricting such inflows.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "predicated on",
+      "B": "mediated by",
+      "C": "decoupled from",
+      "D": "material to"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 56,
+    "question": "During his career, Cuban composer and pianist Ernesto Lecuona produced hundreds of compositions. Especially impressive is how ______ his body of work is: Lecuona showcased a diverse range of musical talents in different areas, from orchestral pieces and operas to popular film scores.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "outdated",
+      "B": "lonely",
+      "C": "forgotten",
+      "D": "varied"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 57,
+    "question": "During film's early years, those who worked in the industry had a vested interest in convincing the public to embrace the new medium. As Sumiko Higashi argues, some filmmakers relied on film critics to influence the public's ______ the world of cinema. Critics who drew similarities between film and traditional art forms, like drama, could help legitimize film as an art form.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "contribution to",
+      "B": "perception of",
+      "C": "reproduction of",
+      "D": "application to"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 58,
+    "question": "The dinosaur displays at museums such as the Field Museum of Natural History in Chicago (which has a mounted Apatosaurus skeleton among its holdings) are notable for the ______ of the research behind them—the museum staff consulted numerous sources to ensure the accuracy of the displays.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "rigor",
+      "B": "obscurity",
+      "C": "shallowness",
+      "D": "novelty"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 59,
+    "question": "Literary scholars often encourage those studying authors and their literary movements to understand how certain qualities of an author's writings were perceived by his or her immediate audience. While most would not consider the works of Miguel de Unamuno to be especially controversial today, one should consider whether there are aspects of his work that may have been seen as ______ to some readers of his time.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "provocative",
+      "B": "irrefutable",
+      "C": "pretentious",
+      "D": "irrelevant"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 60,
+    "question": "Many of late nineteenth-century artist James McNeill Whistler's oil paintings and lithographs depict the streets of European cities. While his contemporaries' approaches to these subjects were often sentimental, Whistler's eye seemed ______. In this way he anticipated the early twentieth-century photographs of Walker Evans, which create the illusion or being objective documentations of life.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "tranquil",
+      "B": "peculiar",
+      "C": "nostalgic",
+      "D": "dispassionate"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 61,
+    "question": "The social structure of medieval Bremen was heavily influenced by hierarchical institutions (e.g., kinship groups) within the settlement, a condition that some researchers suggest potentially ______ not just social but also economic fluidity—and by extension, urban growth—by constraining the range of contacts available to individuals in the settlement.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "protracted",
+      "B": "disseminated",
+      "C": "inhibited",
+      "D": "catalyzed"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 62,
+    "question": "Because cyanobacteria and other microphytobenthos (MPB)—microscopic organisms inhabiting tidal flats—are consumed by mussels as well as by certain shorebirds and fish, MPB are ______ estuary ecosystems. Decreased MPB abundance, which may be caused by environmental stressors, thus has a direct, negative impact on coastal food webs.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "imperative for",
+      "B": "emblematic of",
+      "C": "subordinate to",
+      "D": "interchangeable with"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 63,
+    "question": "Some pieces of music might have many meanings—the compositions of Charlotte Moorman can ______ as many different interpretations as there are people to listen to them—and so as long as a listener's interpretation isn't willfully absurd or the result of inattention, it is difficult to justify the claim that the listener has misunderstood the piece.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "refute",
+      "B": "omit",
+      "C": "support",
+      "D": "evade"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 64,
+    "question": "The inventories of consonant sounds among the Polynesian languages of the Pacific tend toward the ______: Sikaiana in the South Pacific has a total of nine consonants, and ʻOlelo Hawaiʻi, the language of the Native Hawaiian people, has one fewer, while the global median per language is over twenty-two.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "minimal",
+      "B": "static",
+      "C": "replicable",
+      "D": "melodic"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 65,
+    "question": "One way to evaluate the importance of a scholar's research is to ____ other scholars' references to that research. For example, a count of other scholars' citations shows that Yale University economist Xiaohong Chen, who studies statistical methods in economics, is referenced frequently, indicating that her work has been significant in the field.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "enumerate",
+      "B": "transpose",
+      "C": "abridge",
+      "D": "circumvent"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 66,
+    "question": "Though the thermoregulation mechanisms of fungi, such as <i>Amanita brunnescens</i>, have received little formal study, anecdotal evidence has suggested that fungal surface temperatures tend to be cooler than ambient temperatures. Experimental findings by Radamés Cordero et al, now ______ this idea: colonies of various fungi maintained temperatures below those at which they were incubated in a lab.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "obscure",
+      "B": "corroborate",
+      "C": "encapsulate",
+      "D": "curtail"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 67,
+    "question": "Andrei Tarkovsky's <i>Solaris</i> has the measured pace typical of slow-cinema films. Thai slow-cinema director Apichatpong Weerasethakul (<i>Uncle Boonmee Who Can Recall His Past Lives</i>) even states that his own work induces sleep in audiences. This might suggest his films are boring, but boredom does not always cause sleep: boredom creates an anxious tension in the absence of a place to fix attention, and thus induces not somnolence but ______.<br><br>Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "fortitude",
+      "B": "perturbation",
+      "C": "nonchalance",
+      "D": "indolence"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 68,
+    "passage": "Difficulties of documenting nocturnal pollinator visits and a general focus on diurnal invertebrate pollinators, such as <i>Volrcella bombylans</i>, have resulted in ______ of information on nocturnal moth pollination of plants such as <i>Rubus futicosus</i> L. aggregate, but Max Anderson et al. have addressed this by utilizing infrared technology.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "an abatement",
+      "B": "an aggregation",
+      "C": "a dearth",
+      "D": "a dissonance"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 69,
+    "passage": "One way to ______ the importance of a scholar's research is to track how often other scholars refer to that research. For example, Yale University economist Xiaohong Chen, who studies statistical methods in economics, is among the world's most frequently cited researchers in her field, indicating that her work has been quite significant.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "increase",
+      "B": "measure",
+      "C": "diminish",
+      "D": "vary"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 70,
+    "passage": "Though most hoaxes perpetrated as jokes by mischievous users of Wikipedia, an online encyclopedia that almost anyone can freely edit, have quickly been detected and removed, a few fictitious entries, such as those for the American punk rock band The Deadweights and the 17th-century legislator Nicholas Burkhart, persisted on the site for many years before they were finally recognized as ______ and deleted.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "enhancements",
+      "B": "pranks",
+      "C": "revelations",
+      "D": "analyses"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 71,
+    "passage": "Text corpora such as the Brown Corpus are enormous collections of electronically stored texts that can be used for empirical testing of hypotheses regarding the frequency of typical word usage. For example, a linguist who assumes that the word \"know\" appears quite often in written English could ______ that assumption with data from a corpus: \"know\" is the eighth most commonly used verb.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "substantiate",
+      "B": "entail",
+      "C": "transpose",
+      "D": "refute"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 72,
+    "passage": "Gertrude Ederle, who was the first woman to swim across the English Channel, and Wanda Rutkiewicz, who was the first woman to summit K2 (the second tallest mountain in the world), are ensured lasting places in our historical memory. No matter what others may do in the future, nobody can ever ______ these women as the first to accomplish these feats.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "stipulate",
+      "B": "induce",
+      "C": "supplant",
+      "D": "engender"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 73,
+    "passage": "Analyzing data on <i>Hemitriccus diops</i> and 378 other bird species from the Tyranni suborder, W. Alice Boyle and Courtney J. Conway found that group foragers are much less likely to seasonally migrate in search of food than solitary foragers are, suggesting that seasonal resource scarcity can be ______ the greater foraging efficiency that group foraging confers.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "predicated on",
+      "B": "conflated with",
+      "C": "overcome by",
+      "D": "compelled by"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 74,
+    "passage": "Run by researchers in multiple counties, the study on Global ageing and Adult Health (SAGE) is an examination of aging that has attempted to track approximately 66.000 people for several years. Long-running studies like this need a lot of participants not merely for statistical robustness but also because of ______: over such a length of time, a substantial number of participants will withdraw or fall out of contact with the researchers.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "impartiality",
+      "B": "replicability",
+      "C": "attrition",
+      "D": "circumspection"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 75,
+    "passage": "In some of his sculptures, Allan Houser uses abstract geometric shapes to depict his subjects rather than portraying them in realistic detail. For instance, his 1989 work <i>Embrace</i> is highly abstract and therefore differs strikingly from some of his other pieces in which the viewer can easily ______ familiar objects.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "reveal",
+      "B": "remember",
+      "C": "ignore",
+      "D": "identify"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 76,
+    "passage": "Cognitive science research has found that people tend to be biased against art when they think it was generated by artificial intelligence (AI) software. One hypothesis for the preference for human created art is that people ______ the effort behind a piece of art: the more work they believe went into apieces creation, the more likely they are to appreciate it.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "value",
+      "B": "perform",
+      "C": "prevent",
+      "D": "neglect"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 77,
+    "passage": "The presence of Belarus's Mir Castle Complex on the United Nations Educational, Scientific, and Cultural Organization's World Heritage List indicates that the organization has ______ the site's \"outstanding universal value,\" and that UNESCO is therefore championing its preservation and protection.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "exploited",
+      "B": "recognized",
+      "C": "impeded",
+      "D": "neglected"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 78,
+    "passage": "Lucian of Samosata (modern-day Turkey) was a second-century satirist who mostly published critiques of philosophers of the time. His work <i>True History</i>, however, is ______: featuring tropes that are hallmarks of present-day science fiction (e.g., space travel, interplanetary conflict), it is regarded by some scholars as the earliest known work in the genre.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "authorized",
+      "B": "applicable",
+      "C": "sarcastic",
+      "D": "visionary"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 79,
+    "passage": "The familial structure of the black swan (<i>Cygnus atratus</i>) shows tremendous ______: breeding pairs with demonstrated success in rearing cygnets (young swans) have been observed to foster those of less successful pairs, and while rearing by female-male pairs is most common, male-male pairs sometimes rear cygnets too, achieving a significantly higher rate of survival to adulthood than female-male pairs.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "elasticity",
+      "B": "reciprocity",
+      "C": "cohesion",
+      "D": "affection"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 80,
+    "passage": "Urban green spaces can improve air quality, as vegetation absorbs pollutants and also dilutes pollutant concentrations through ventilation. However, data from air-quality monitoring stations in locations throughout Romania suggest that this often-cited benefit of vegetation is not always ______: researchers found that when there are many trees along a busy street, ventilation has minimal effect on the air quality.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase? Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "immoderate",
+      "B": "realized",
+      "C": "unappreciated",
+      "D": "compressed"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 81,
+    "passage": "The National Heritage Fellowship was created to ______ exceptional folk and traditional artists in the United States. One artist who received the fellowship, the Mexican American rodeo tailor Manuel Cuevas, was chosen for his lifetime contributions to the arts.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "begin",
+      "B": "overshadow",
+      "C": "distract",
+      "D": "honor"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 82,
+    "passage": "Often, the Nobel Prize in Chemistry is given to a single person, such as George de Hevesy in 1943. But recognition isn't restricted to ______ individuals. Instead, success in fields like chemistry is usually achieved through collaboration with other experts, as was the case for Max Ferdinand Perutz, who was among those awarded for \"their studies of the structures of globular proteins.\"",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "solitary",
+      "B": "coordinated",
+      "C": "considerate",
+      "D": "coincidental"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 83,
+    "passage": "In 2017, Belgium, which has strong democratic institutions, experienced an inflation rate of 2.12%, much higher than the 0.74% rate seen in Equatorial Guinea, which has relatively weak democratic institutions. Such a result is ______, however: Raj Desai et al. have shown that democratic institution strength tends to restrain inflationary pressures.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "inexplicable",
+      "B": "unfounded",
+      "C": "facetious",
+      "D": "anomalous"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 84,
+    "passage": "Some robots such as Saika (developed in 1996) and Poppy (developed in 2013) are designed to resemble humans so that people will find it easier to interact with them. To that end, certain features such as bipedal locomotion can help to ______ the effect of the more unnatural aspects of a robot's appearance, but a robot that looks too human can fall into the \"uncanny valley,\" meaning that its appearance unintentionally unsettles those who encounter it.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "ameliorate",
+      "B": "coalesce",
+      "C": "augment",
+      "D": "substantiate"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 85,
+    "passage": "Demosthenes, a prominent fourth-century BCE Athenian orator, is said to have been ______ of <i>parrhesia</i>, or speaking freely and openly to ensure productive civic deliberation. He is noted for characterizing <i>parrhesia</i> in several public addresses as the foundation of democracy in classical Athens rather than, more simply, as a facilitator of the political system.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "a proponent",
+      "B": "a steward",
+      "C": "an apprentice",
+      "D": "a harbinger"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 86,
+    "passage": "In the decades after Mexico won its independence from Spain, literature became a medium through which the new nation ______ its autonomous identity, with authors like Manuel Payno and Justo Sierra Méndez helping to shape what would become a distinctly Mexican literary tradition.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "overcame",
+      "B": "realized",
+      "C": "decried",
+      "D": "evaded"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 87,
+    "passage": "Lisa Linn Kanae is a celebrated contemporary Hawaiian author whose work is ______ by a rich literary history. From the traditional stories of the <i>Kanaka Maoli</i>, or Native Hawaiian people, to the works of writers such as David Malo, the literary heritage of Hawai'i is distinctive and vibrant.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "preceded",
+      "B": "summarized",
+      "C": "supplanted",
+      "D": "overlooked"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 88,
+    "passage": "The following text is adapted from William Wordsworth's 1798 poem \"Lines Written a Few Miles above Tintern Abbey.\"<br><br>Once again<br>Do I behold these steep and lofty cliffs,<br>Which on a wild secluded scene impress Thoughts of more <u>deep</u> seclusion; and connect<br>The landscape with the quiet of the sky.",
+    "question": "As used in the text, what does the word \"deep\" most nearly mean?",
+    "options": {
+      "A": "Tough",
+      "B": "Hideous",
+      "C": "Complicated",
+      "D": "Intense"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 89,
+    "passage": "The following text is from E. Pauline Johnson's 2002 poem \"Shadow River.\"<br><br>The little fern-leaf, bending<br>Upon the brink, its green reflection greets,<br>And kisses soft the shadow that it meets<br>With touch so fine,<br>The border line<br>The keenest vision can't <u>define</u>;<br>So perfect is the blending.",
+    "question": "As used in the text, what does the word \"define\" most nearly mean?",
+    "options": {
+      "A": "Explain",
+      "B": "State",
+      "C": "Detect",
+      "D": "Reduce"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 90,
+    "passage": "The following text is from Kenneth Grahame's 1908 novel <i>The Wind in the Willows</i>. The Rat is looking for the Mole, his friend, in the woods.<br><br>[The Rat] had patiently hunted through the wood for an hour or more, when at last to his joy he heard a little answering cry. <u>Guiding</u> himself by the sound, he made his way through the gathering darkness to the foot of an old beech tree.",
+    "question": "As used in the text, what does the word \"guiding\" most nearly mean?",
+    "options": {
+      "A": "Withdrawing",
+      "B": "Presenting",
+      "C": "Instructing",
+      "D": "Steering"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 91,
+    "passage": "The following text is from Virginia Woolf's 1919 novel <i>Night and Day</i>. The text describes a gathering of aspiring young artists and intellectuals.<br><br>One person after another rose, and, as with an ill-balanced axe, attempted to <u>hew out</u> his conception of art a little more clearly, and sat down with the feeling that, for some reason which he could not grasp, his strokes had gone awry. As they sat down they turned almost invariably to the person sitting next them, and rectified and continued what they had just said in public.",
+    "question": "As used in the text, what does the figurative phrase \"hew out\" most nearly mean?",
+    "options": {
+      "A": "Vacate",
+      "B": "Emulate",
+      "C": "Visualize",
+      "D": "Define"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 92,
+    "passage": "The following text is adapted from the 1895 poem “Ojistoh” by Emily Pauline Johnson, a Kanienkahagen (Mohawk) writer also known as Tekahionwake.<br><br>I am Ojistoh, I am she, the wife<br>Of him whose name <u>breathes</u> bravery and life<br>And courage to the tribe who calls him chief.<br>I am Ojistoh, his white star, and he<br>Is land, and lake, and sky—and soul to me.",
+    "question": "As used in the text, what does the word “breathes” most nearly mean?",
+    "options": {
+      "A": "Imparts",
+      "B": "Renounces",
+      "C": "Assents",
+      "D": "Absorbs"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 93,
+    "passage": "The following text is from a 1955 translation of Samuel Beckett's 1951 novel <i>Molloy</i> (translated by the author and Patrick Bowles). In the text, <i>Molloy</i> has arrived at the town ramparts, an elevated walkway atop the city walls.<br><br>And having cleared the ramparts I had to confess the sky was clearing, prior to its winding in the other shroud, night. Yes, the great cloud was ravelling, discovering here and there a pale and dying sky, and the sun, already down, was <u>manifest</u> in the livid tongues of fire darting towards the zenith, falling and darting again, ever more pale and languid, and doomed no sooner lit to be extinguished.<br>©1955 by Grove Press, Inc.",
+    "question": "As used in the text, what does the word \"manifest\" most nearly mean?",
+    "options": {
+      "A": "Situated",
+      "B": "Perceptible",
+      "C": "Realized",
+      "D": "Dwindling"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 94,
+    "passage": "The following text is from Amy Tan's 1989 novel <i>The Joy Luck Club</i>. The narrator describes practicing the piano when she was a child.<br><br>For the talent show, I was to play a piece called \"Pleading child\" from Schumann's <i>Scenes from Childhood</i>. It was a simple, moody piece that sounded more difficult than it was. I was supposed to memorize the whole thing, playing the repeat parts twice to make the piece sound longer. But I dawdled over it, playing a few bars and then <u>cheating,</u> looking up to see what notes followed. I never really listened to what I was playing. I daydreamed about being somewhere else, about being someone else.<br>©1989 by Amy Tan",
+    "question": "Based on the text, when the narrator describes herself as \"cheating,\" what does she most likely mean?",
+    "options": {
+      "A": "She was violating an expectation about how to perform the piece.",
+      "B": "She was gaining an unfair advantage over other contestants in the talent show.",
+      "C": "She was deceiving her piano teacher.",
+      "D": "She was lying to herself about her musical ability."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 95,
+    "passage": "The following text is from Lilliam Rivera's 2020 novel <i>Never Look Back</i>. The text describes the narrator arriving at his father's apartment.<br><br>\"Pops, I'm here!\" I drop my bag and set my guitar case against a wall. I <u>place</u> my keys on the bowl right next to the ceramic elephant Pops got me on one of his trips to Santo Domingo when I was a little kid.<br><br>©2020 by Lilliam Rivera",
+    "question": "As used in the text, what does the word \"place\" most nearly mean?",
+    "options": {
+      "A": "Put",
+      "B": "Remove",
+      "C": "Rank",
+      "D": "Unfold"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 96,
+    "passage": "The following text is from Charles Chesnutt's 1905 novel <i>The Colonel's Dream</i>. Mr. French and Mr. Kirby work together.<br><br>Mr. French, the senior partner, who sat opposite Kirby, was an older man—a safe guess would have placed him somewhere in the debatable ground between forty and fifty: of a <u>good</u> height, as could be seen even from the seated figure, the upper part of which was held erect with the unconscious ease which one associates with military training.",
+    "question": "As used in the text, what does the word \"good\" most nearly mean?",
+    "options": {
+      "A": "Well-behaved",
+      "B": "Considerable",
+      "C": "Capable",
+      "D": "Reliable"
+    },
+    "correctAnswer": "B"
+  }
+];
+</script>
+<script src="quiz-app.js" defer></script>
+<script src="quiz-pager.js" defer></script>
+</body>
+</html>

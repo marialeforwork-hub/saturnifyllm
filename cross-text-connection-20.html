@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross Text Connection - 20</title>
+    <link rel="stylesheet" href="quiz-base.css">
+    <link rel="stylesheet" href="quiz-theme.css">
+    <link rel="stylesheet" href="quiz-pager.css">
+    <script src="quiz-state.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Cross Text Connection - 20</h1>
+    <div id="quiz"></div>
+</div>
+<script>
+const quizData = [
+  {
+    "id": 1,
+    "passage": "Text 1<br>The University of Illinois and the startup accelerator Y Combinator are two of the many institutions offering training programs in entrepreneurship. But what results do such programs produce? In a study of small business managers in South Africa, researcher Chris Friedrich and colleagues addressed this question and reported that participants who received entrepreneurial training showed high performance at their jobs.<br><br>Text 2<br>While studies of entrepreneurial training typically report positive results, a close look reveals widespread methodological shortcomings that could explain those findings. These studies are plagued by insufficient sample sizes, a lack of control groups, and failures to establish pretraining baselines for the measured attributes of participants.",
+    "question": "Based on the texts, the author of Text 2 would most likely want to know if Friedrich and colleagues took steps to preclude which potential objection to the finding described in Text 1?",
+    "options": {
+      "A": "The participants would have been less likely to show high performance at their jobs if the study sample size had been smaller.",
+      "B": "The participants would have responded to the training differently if they had not known that they were participating in a study.",
+      "C": "The participants would have shown high performance at their jobs regardless of whether they received the training.",
+      "D": "The participants would have shown greater responsiveness to the training if the training sessions had lasted longer."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 2,
+    "passage": "Text 1<br>Scholarship today overrepresents formal experimentation, such as William Carlos Williams's use of minimalistic, image-based structures, well beyond the degree to which it actually influenced US poetry during the modernist period (roughly 1900-1945). Meanwhile, the work of Countee Cullen, who relied on conventional poetic forms associated with previous literary periods, attracts woefully little attention from scholars of modernism.<br><br>Text 2<br>Distant reading, or computer-assisted quantitative analysis of massive collections of digitized texts, can reveal stylistic elements that have heretofore escaped notice, despite being shared by numerous texts from the modernist period. For too long, scholars have focused on experimental versus conventional poetic forms, inhibiting inquiry into other points of stylistic correspondence among poems that would enrich our understanding of the modernist canon.",
+    "question": "Based on the texts, how would the author of Text 2 most likely regard the emphasis that Text 1 places on poetic form during the modernist period?",
+    "options": {
+      "A": "As having the effect of forestalling consideration of the full stylistic dimensions of poetry written in the period",
+      "B": "As overestimating the impact that poetic form, whether experimental or conventional, has on the reading experience",
+      "C": "As being founded on a misconception about modernist poetry that has been called into question by distant reading",
+      "D": "As complementing the study of other stylistic features that distinguish the modernist period"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 3,
+    "passage": "Text 1<br>Toni Morrison's 1973 novel <i>Sula</i>, a tale of two women's lives set in small-town Ohio from the 1910s to the 1960s, has been described as historical fiction. While it's inarguable that Morrison's book takes place in the past rather than in her own time, <i>Sula</i> is much richer and more complicated than the mere re-creation of the past suggested by the term \"historical fiction.\"<br><br>Text 2<br>Some literary critics dismiss historical fiction as a shallow genre in which writers show off their knowledge of period details rather than tell meaningful stories. But historical fiction can be used to explore profound themes and complex characters—in fact, many writers find that writing about the past gives them a creative freedom they'd lack if they wrote about the present.",
+    "question": "Based on the texts, how would the author of Text 2 most likely respond to the claim about <i>Sula</i> advanced by the author of Text 1?",
+    "options": {
+      "A": "By claiming that the author of Text 1 has underestimated the richness and complexity of <i>Sula</i>",
+      "B": "By conceding that the genre of historical fiction contains many works that are less sophisticated than <i>Sula</i> is",
+      "C": "By arguing that Morrison displays a thorough knowledge of historical details in <i>Sula</i>",
+      "D": "By asserting that dissatisfaction with describing <i>Sula</i> as historical fiction reflects a misunderstanding of the genre"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 4,
+    "passage": "Text 1<br>In separate studies, Marine Fernandez and colleagues and Sanáa Wahbi and colleagues examined whether plants transfer nutrients to one another using a common mycorrhizal network (CMN)—a lattice of fungal strands in the soil. Fernandez and colleagues excluded all pathways other than the CMN by using barriers to keep the plants' root systems separate while allowing mycorrhizal strands through—a crucial step Wahbi and colleagues' study did not take.<br><br>Text 2<br>Fernandez and colleagues took the necessary precaution of separating the plants' root systems (thereby excluding root-to-root transmission). However, any barrier used must allow the thread-like hyphae of a CMN to pass through, and this permeability would also allow liquids through. Thus, the researchers' experimental design cannot ensure that any nutrient transfer observed can be attributed to a CMN and not to some other pathway.",
+    "question": "Based on the texts, the author of Text 1 and the author of Text 2 would most likely give the same answer to which question?",
+    "options": {
+      "A": "Did Wahbi and colleagues' study effectively exclude any nutrient pathway other than a CMN?",
+      "B": "Do plants that transfer nutrients through a root-to-root pathway also transmit nutrients via a CMN?",
+      "C": "Are the barriers used in Fernandez and colleagues' study sufficient to ensure that nutrient transfer could only occur via a CMN?",
+      "D": "Is there an available barrier material that can block roots and liquids while allowing fungal strands through?"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 5,
+    "passage": "Text 1<br>Scholarship today overrepresents experimentally fragmented narrative structures, such as that of Jean Toomer's <i>Cane</i>, beyond the degree to which they actually influenced fiction in the United States during the modernist period (roughly 1900-1945). Meanwhile, Ellen Glasgow's <i>Barren Ground,</i> whose coherent, linear narrative structure recalls the fiction of previous centuries, attracts woefully little attention from scholars of modernism.<br><br>Text 2<br>Distant reading, or computer-assisted quantitative analysis of massive collections of digitized texts, can reveal stylistic elements that have heretofore escaped notice, despite being shared by numerous texts from the modernist period. For too long, scholars have focused on narrative fragmentation versus coherence, inhibiting inquiry into other points of stylistic correspondence among works that would enrich our understanding of the modernist canon.",
+    "question": "Based on the texts, both the author of Text 1 and the author of Text 2 would most likely agree with which statement about scholarship on the modernist period in the United States?",
+    "options": {
+      "A": "At present, it only partially captures the stylistic dimensions of the fiction written in the period.",
+      "B": "Its primary methods for analyzing fiction written in the period are growing obsolete as computer technology advances.",
+      "C": "Instead of engaging in unproductive debates, it should work to rehabilitate the reputations of neglected modernist works.",
+      "D": "It must widen its focus to include aspects of modernist fiction beyond style, a productive but overrepresented site of inquiry."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 6,
+    "passage": "Text 1<br>In separate studies, Stephen Meding and Robert J. Zasoski and Xinhua He and colleagues examined whether plants transfer nutrients to one another using a common mycorrhizal network (CMN) —a lattice of fungal strands in the soil. Meding and Zasoski excluded all pathways other than the CMN by using barriers to keep the plants' root systems separate while allowing mycorrhizal strands through—a crucial step He and colleagues' study did not take.<br><br>Text 2<br>Meding and Zasoski took the necessary precaution of separating the plants' root systems (thereby excluding root-to-root transmission). However, any barrier used must allow the thread-like hyphae of a CMN to pass through, and this permeability would also allow liquids through. Thus, the researchers' experimental design cannot ensure that any nutrient transfer observed can be attributed to a CMN and not to some other pathway.",
+    "question": "Based on the texts, which choice best describes a point on which the author of Text 1 and the author of Text 2 would most likely agree?",
+    "options": {
+      "A": "Meding and Zasoski's study effectively excluded any explanation for nutrient transfer other than via a CMN.",
+      "B": "Excluding root-to-root transfer of nutrients between plants is sufficient to ensure that any observed nutrient transfer must involve a CMN.",
+      "C": "He and colleagues' study was not designed in a way that would allow it to produce compelling evidence that nutrient transfer occurred via a CMN.",
+      "D": "A barrier that is impervious to both roots and fungal strands is necessary to evaluate nutrient transfer via a CMN."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 7,
+    "passage": "Text 1<br>When the 50-second-long film <i>Arrival of the Train</i>—which depicts what its title says, a train pulling into a station—was first shown publicly in 1896, spectators, naïve to the new medium of film and seeing a train appearing to come directly at them, leaped from their seats and fled the room. This moment marks a major cultural shift: a new way of representing and seeing the world had arrived with that train, and nothing would ever be the same.<br><br>Text 2<br>The fact that there is no contemporary evidence that the first audience of <i>Arrival of the Train</i> was alarmed has not stopped the story from becoming canonical, even among film historians. But that phenomenon itself is highly revealing. Our belief that the coming of film was transformative is so strong that we invented and keep retelling a founding myth that divides cultural history into a (naïve) \"before\" and (sophisticated) \"after.\"",
+    "question": "Based on the texts, the author of Text 2 would most likely agree with which statement about the description of the first showing of <i>Arrival of the Train</i> in Text 1?",
+    "options": {
+      "A": "It is not based on evidence and reflects film historians' belief that they are more sophisticated than today's audiences.",
+      "B": "It expresses a view about the transformative nature of film that film historians tend to regard as naïve.",
+      "C": "It is more motivated by a perception of the significance of the invention of film than by facts.",
+      "D": "It reflects a misconception that is widely believed because it captures early film audiences' sense that the new medium was alarming."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 8,
+    "passage": "Text 1<br>In parts of New Zealand, the stoat is a major predator of the house mouse. Researcher G.L. Blackwell and colleagues found that when this predation pressure on house mice was temporarily reduced, their numbers significantly increased. This finding illustrates a foundational ecological <u>principle:</u> predators control prey population numbers.<br><br>Text 2<br>William D. Gulsby and colleagues found that excluding coyotes from a site in the state of Georgia where they typically prey on white-tailed deer had no significant effect on white-tailed deer abundance. Many other predation relief studies show an increase in prey abundance, but those studies often focus on small, rapidly reproducing prey, like birds, mice, and frogs, rather than large, slowly reproducing prey, like white-tailed deer, which could account for the difference between those results and Gulsby and colleagues' results.",
+    "question": "Based on the texts, the author of Text 2 would most likely agree with which statement about the \"principle\" mentioned in Text 1?",
+    "options": {
+      "A": "It is plausible, but many of the studies that support it have methodological flaws.",
+      "B": "It has been challenged by some studies, but the findings of those studies have not been widely accepted.",
+      "C": "It may be true for some predators but only because those predators share certain physical characteristics.",
+      "D": "It has some evidential support, but it should not be regarded as universally applicable."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 9,
+    "passage": "Text 1<br>In parts of New Zealand, the stoat is a major predator of the house mouse. Researcher G.L. Blackwell and colleagues found that when this predation pressure on house mice was temporarily reduced, their numbers significantly increased. This finding illustrates a foundational ecological principle: predators control prey population numbers.<br><br>Text 2<br>Francois Potvin and colleagues found that excluding wolves from a site in Quebec, Canada, where they typically prey on white-tailed deer had no significant effect on white-tailed deer abundance. Many other predation relief studies show an increase in prey abundance, but those studies often focus on small, rapidly reproducing prey, like birds, mice, and frogs, rather than large, slowly reproducing prey, like white-tailed deer, which could account for the difference between those results and Potvin and colleagues' results.",
+    "question": "Based on the texts, the author of Text 2 would most likely agree with which statement about Blackwell and colleagues' findings (Text 1)?",
+    "options": {
+      "A": "They may have been different if the ratio of the body size of stoats to that of house mice was greater than it is.",
+      "B": "They may reflect a response that does not tend to be observed in prey species other than house mice.",
+      "C": "They may be partially explained by the fact that stoats are smaller and reproduce more rapidly than wolves.",
+      "D": "They may be partially attributable to physical characteristics of house mice that are not shared by white-tailed deer."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 10,
+    "passage": "Text 1<br>Scholarship today overrepresents experimentally fragmented narrative structures, such as that of Flann O'Brien's <i>At Swim-Two-Birds</i>, beyond the degree to which they actually influenced fiction in Britain and Ireland during the modernist period (roughly 1900-1945). Meanwhile, Elizabeth Bowen's <i>The Last September</i>, whose coherent, linear narrative structure recalls the fiction of previous centuries, attracts woefully little attention from scholars of modernism.<br><br>Text 2<br>Distant reading, or computer-assisted quantitative analysis of massive collections of digitized texts, can reveal stylistic elements that have heretofore escaped notice, despite being shared by numerous texts from the modernist period. For too long, scholars have focused on narrative fragmentation versus coherence, inhibiting inquiry into other points of stylistic correspondence among works that would enrich our understanding of the modernist canon.",
+    "question": "Based on the texts, both the author of Text 1 and the author of Text 2 would most likely agree with which statement about scholarship on works from the modernist period in Britain and Ireland?",
+    "options": {
+      "A": "It must widen its focus to include aspects of modernist fiction beyond style, a productive but overrepresented site of inquiry.",
+      "B": "Without a major shift in focus, the vision that it presents of fiction written in the period will continue to be unnecessarily limited.",
+      "C": "Instead of engaging in unproductive debates, it should work to rehabilitate the reputations of neglected modernist works.",
+      "D": "Its primary methods for analyzing fiction written in the period are growing obsolete as computer technology advances."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 11,
+    "passage": "Text 1<br>In separate studies, Stephen Meding and Robert J. Zasoski and Xinhua He and colleagues examined whether plants transfer nutrients to one another using a common mycorrhizal network (CMN)—a lattice of fungal strands in the soil. Meding and Zasoski excluded all pathways other than the CMN by using barriers to keep the plants' root systems separate while allowing mycorrhizal strands through—a crucial step He and colleagues' study did not take.<br><br>Text 2<br>Meding and Zasoski took the necessary precaution of separating the plants' root systems (thereby excluding root-to-root transmission). However, any barrier used must allow the thread-like hyphae of a CMN to pass through, and this permeability would also allow liquids through. Thus, the researchers' experimental design cannot ensure that any nutrient transfer observed can be attributed to a CMN and not to some other pathway.",
+    "question": "Based on the texts, the author of Text 1 and the author of Text 2 would most likely agree with which statement?",
+    "options": {
+      "A": "The barriers used in Meding and Zasoski's study effectively excluded root-to-root transmission of nutrients.",
+      "B": "A barrier that is impervious to both roots and fungal strands is necessary to evaluate nutrient transfer via a CMN.",
+      "C": "Excluding root-to root transfer of nutrients between plants is sufficient to ensure that any observed nutrient transfer must involve a CMN.",
+      "D": "He and colleagues' study did not find convincing evidence of nutrient transfer between individual plants."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 12,
+    "passage": "Text 1<br>The island of Grande Terre split from the former supercontinent Gondwana around 80 million years ago, carrying <u>Gondwanan species</u> from a variety of clades with it. The island was periodically submerged until 37 million years ago, but some researchers suggest that its current biota includes species from clades predating the split that took refuge on islands near Grande Terre during submergence events and then returned.<br><br>Text 2<br>Thomas R. Buckley et al. found that the crown age—the age of the most recent common ancestor of all species in the clade (i.e., the clades founder)—of Grande Terre's clade of stick insects is 41.1 million years, which is among the oldest clade crown ages of species inhabiting the island today. Nearly all of Grande Terre's living species belong to clades that originated much more recently: for example, the crown age of the island's clade of Goodeniaceae plants is 2.0 million years.",
+    "question": "Based on the texts, the author of Text 2 would most likely agree with which statement about the \"Gondwanan species\" discussed in Text 1?",
+    "options": {
+      "A": "Most of them began recolonizing Grande Terre from nearby islands around 2.0 million years ago.",
+      "B": "Clades to which they belong originated no earlier than 41.1 million years ago.",
+      "C": "Few if any of them were members of a clade that includes species currently inhabiting Grande Terre.",
+      "D": "Although most of them have living descendants on Grande Terre, the stick insects and Goodeniaceae plants do not."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 13,
+    "passage": "Text 1<br>Uisdean Nicholson and his team have discovered evidence in seismic data of a 40-kilometer-wide subsurface crater beneath nearly a kilometer of water off the coast of West Africa that is consistent with a 400-meter-wide asteroid striking the seafloor. This structure, which the team named Nadir, exhibits all the telltale signs of a high-velocity impact crater: an elevated rim, a circular shape, a terraced floor, and a pronounced area of uplift at its center.<br><br>Text 2<br>Both carbonate dissolution and subsurface salt withdrawal can cause craterlike depressions without the need for a high-velocity impact. However, carbonate dissolution is very unlikely to have occurred in the vicinity of Nadir, and although subsurface salt withdrawal could have plausibly occurred in this area and would result in a depression with a terraced floor or a circular shape, it would not exhibit the area of central uplift seen at Nadir.",
+    "question": "Which choice best describes a difference between the approach of Text 1 and the approach of Text 2?",
+    "options": {
+      "A": "Text 1 dispassionately describes Nicholson and colleagues' findings and conclusions, whereas Text 2 attempts to convey the researchers' excitement on discovering Nadir.",
+      "B": "Text 1 focuses on features Nadir lacks, whereas Text 2 indicates features it shares with other geological depressions.",
+      "C": "Text 1 discusses a single plausible cause of Nadir, whereas Text 2 evaluates two possible causes.",
+      "D": "Text 1 emphasizes the evidence supporting an asteroid impact as the cause of Nadir, whereas Text 2 argues against that explanation."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 14,
+    "passage": "Text 1 is adapted from E.M. Forster's 1910 novel <i>Howards End</i>. Text 2 discusses <i>Howards End</i>. King's Cross and St. Pancras are adjacent railway terminals in London from which trains travel to the countryside.<br><br>Text 1<br>To Margaret the station of King's Cross had always suggested Infinity. Its very situation—withdrawn a little behind the facile splendours of St. Pancras—implied a comment on the materialism of life. Those two great arches, colourless, indifferent, shouldering between them an unlovely clock, were fit portals for some eternal adventure, whose issue might be prosperous, but would certainly not be expressed in the ordinary language of prosperity.<br><br>Text 2<br>The interplay between opposing ideological positions in <i>Howards End</i> is broadly articulated in the novel's organization of geographic space. On the one hand, the modern metropolis of London represents capitalism's emphasis on pragmatism and the accumulation of material wealth; on the other, the English countryside, accessible via King's Cross, fosters an idealism that values tradition, authentic personal connection, and the aesthetic—what the novel calls \"the infinite.\"",
+    "question": "Based on the texts, the author of Text 2 would most likely agree with which statement about King's Cross, as it is depicted in Text 1?",
+    "options": {
+      "A": "Because it is situated at the beginning of Margaret's journey from the city to the country, King's Cross emblematizes the intrusion of the forces of materialism and modernity into the rural spaces that the novel associates with idealism and tradition.",
+      "B": "The austerity conveyed by King's Cross's appearance mirrors Margaret's disillusionment with the prospect of having authentic connections with other people in a world that chiefly values more conventional forms of prosperity.",
+      "C": "As a point of connection between London and the countryside, Kings Cross suggests to Margaret the possibility of acquiring the intangible abundance promised by the kinds of authentic engagements that the novel's rural spaces seem to offer.",
+      "D": "King's Cross has a relatively unassuming appearance whose sharp contrast with the more aesthetically pleasing appearance of St. Pancras suggests to Margaret the ascendancy of the pragmatic capitalist outlook among London's inhabitants."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 15,
+    "passage": "Text 1<br>Hycean planets are a class of exoplanets (planets outside our solar system) with oceans of liquid water—critical to supporting life—and atmospheres rich in hydrogen. Computer models have determined that for potential hycean planets, the range or the habitable zone (HZ), the distance from a star that allows a planet to retain liquid water on its surface, begins at about 1 astronomical unit (AU). In 2021, Nikku Madhusudhan et al. identified K2-18 b as a hycean candidate, noting that the planet is located right on the inner edge of the HZ.<br><br>Text 2<br>In a 2023 paper, Shang-Min Tsai et al. claimed that the hydrogen-rich atmospheres of K2-18 b and other hycean candidates admit wavelengths of light that cause elevated surface temperatures and increased water evaporation. Unlike earlier assessments, Tsai et al.'s calculations therefore placed the inner edge for these planets' HZ as far out as 3.85 AU.",
+    "question": "Based on the texts, how would Tsai et al. (Text 2) most likely respond to Madhusudhan et al.'s research, as presented in Text 1?",
+    "options": {
+      "A": "By arguing that K2-18 b and other hycean candidates are unlikely to support life because these planets are located too far from the stars they orbit",
+      "B": "By stating that the chemical composition of the atmosphere of the hycean candidate Madhusudhan et al. identified suggests that this planet's surface is unlikely to harbor liquid water",
+      "C": "By maintaining that Madhusudhan et al. relied on a model whose estimates of surface temperatures on hycean candidates are likely too high",
+      "D": "By observing that unlike the hycean candidate Madhusudhan et al. discovered, most other types of planets with hydrogen-rich atmospheres are likely located within the HZ"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 16,
+    "passage": "Text 1<br>Studies contributing to the body of evidence that people generally enjoy socializing have routinely focused on interactions in ongoing relationships (from spouses to classmates), but psychologist Selin Salman-Engin and colleagues have demonstrated the benefit of making connections with strangers. Greater positive affect was reported by participants in their study who warmly thanked a shuttle driver than by those who didn't speak to the driver.<br><br>Text 2<br>Social relations research commonly draws on a model that centers an individual within three concentric circles. The innermost circle holds one's strongest ties (e.g., a treasured friend), the next holds close but less important ties (e.g., a teammate), and the outermost holds weak ties (those more distant but important enough to be counted as part of one's social network).",
+    "question": "Based on the texts, what would Salman-Engin and colleagues (Text 1) most likely say about the discussion of the model in Text 2?",
+    "options": {
+      "A": "It underscores that most research on social interactions fails to capture a category of connection that has the capacity to contribute positively to individuals' sense of well-being.",
+      "B": "It reflects an overemphasis on relationship longevity in researchers' evaluations of the relative importance of various connections in an individual's social network.",
+      "C": "It explains researchers' observations that individuals typically expect interactions with familiar people to be more positive than their interactions with unfamiliar people would be.",
+      "D": "It emphasizes distinctions among types of close connections that aren't adequately represented in social relations research, since most studies categorize relationships as either close or casual."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 17,
+    "passage": "Text 1<br>In a seminal 1979 study, Daniel Kahneman and Amos Tversky presented students and college faculty from Israel, Sweden, and the United States with hypothetical questions involving financial decisions. Finding that participants' responses indicated that losses have a greater psychological impact than equivalent gains do, the researchers formulated the concept of loss aversion, which has since informed research in fields ranging from marketing to law.<br><br>Text 2<br>Dana Zeif and Eldad Yechiam conducted an experiment in which study participants from five countries were exposed to financial choices that involved potential losses of either relatively minor sums of money, such as 20 US dollars (low-stakes contexts), or more substantial sums, such as 100 US dollars (high-stakes contexts). The researchers concluded that only the latter contexts were associated with loss aversion.",
+    "question": "Based on the texts, how would Zeif and Yechian (Text 2) most likely respond to Kahneman and Tversky's finding (Text 1)?",
+    "options": {
+      "A": "By contending that the attitude toward financial losses that Kahneman and Tversky observed is contingent on the magnitude of outcomes",
+      "B": "By agreeing that experimental results support the idea that some people tend to be more cognizant of financial losses than of gains",
+      "C": "By observing that researchers' ability to assess feelings about financial decisions is contingent on gathering adequate data about gains and losses",
+      "D": "By disputing Kahneman and Tversky's claim that a tendency to place excessive emphasis on financial losses accounts for the loss aversion observed in fields such as marketing and law"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 18,
+    "passage": "Text 1<br>Chemically analyzing bulk rock-core samples from Australia's Mount McRae Shale, Ariel Anbar et al. found a transient but significant increase in molybdenum (Mo) at a point corresponding to roughly 2.5 billion years ago (Ga). On Earth, Mo is released mainly through oxidative weathering of minerals; Anbar er al. therefore concluded that atmospheric oxygen briefly increased 2.5 Ga, then returned to its earlier negligible level.<br><br>Text 2<br>Sarah Slotznick et al. reexamined the Mount Mckae Shale core. Since chemically analyzing bulk samples can occlude contextual details, Slotznick et al, also employed high-resolution microscopy, which revealed volcanic debris—a known Mo host—around 2.5 Ga and microfractures in the surrounding matrix. The researchers assert that fluid could have reached the debris through the microfractures and initiated oxidative weathering long after debris deposition.",
+    "question": "Based on the texts, Anbar et al. (Text 1) and Slotznick et al. (Text 2) would most likely disagree about the answer to which question about the portion of the Mount McRae Shale rock-core corresponding to 2.5 Ga?",
+    "options": {
+      "A": "Is the increase in Mo in that portion attributable to oxidative weathering of the material found in that portion?",
+      "B": "Is the increase in Mo in that portion indicative of an increase in atmospheric oxygen dating to the same time?",
+      "C": "Did chemically analyzing bulk samples lead to a false impression that there is an increase in Mo in that portion?",
+      "D": "Does the increase in Mo in that portion suggest that atmospheric oxygen levels were not negligible before 2.5Ga?"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 19,
+    "passage": "Text 1<br>In the past, music albums were created to be played back on physical formats like records. A typical record holds only about twenty-five minutes of music on each of its shiny black sides. This forced artists and producers to think carefully about what music to include on an album and what to leave out. Today's artists don't have to worry as much about fitting their music on physical formats. For this reason, many of today's artists are making albums that are much longer than albums from decades past.<br><br>Text 2<br>In today's digital age, most music is created to be streamed from online services. These services remove the limitations of physical formats like records and CDs. This may be why many new albums are longer and have more songs than albums crafted for physical formats. Unfortunately, many of these longer albums suffer from a lack of focus.",
+    "question": "Based on the texts, the author of Text 1 and the author of Text 2 would most likely agree with which statement about many new albums?",
+    "options": {
+      "A": "Many new albums include more artwork than albums generally once included.",
+      "B": "Many new albums sell more copies than albums generally once sold.",
+      "C": "Many new albums are longer than albums generally once were.",
+      "D": "Many new albums are quieter than albums generally once were."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 20,
+    "passage": "Text 1<br>In 2019 Belo Horizonte, Brazil, was named a City of Gastronomy by UNESCO in recognition of the city's unique food culture, The honor is well known among residents of the city as well as tourists who visit. <u>It's obvious that the selection of Belo Horizonte by UNESCO has brought awareness to local recipes, cooking practices, and chefs and has provided a boost to the city's tourism industry.</u><br><br>Text 2<br>Many people in Belo Horizonte's restaurant industry hoped that food tourism would increase after the city was chosen as a City of Gastronomy in 2019. However as researcher Eerang Park and colleagues argue, cities must still create effective marketing strategies to benefit fully from being named a City of Gastronomy. Without an intentional effort to promote the city's food scene, many current and potential visitors to Belo Horizonte may not even be aware that it's home to uniquely delicious food.",
+    "question": "Based on the texts, what would the author of Text 2 most likely say in response to the underlined claim in Text 1?",
+    "options": {
+      "A": "Many people worked together to help Belo Horizonte be recognized by UNESCO, but chefs deserve the most credit for Belo Horizonte's selection as a City of Gastronomy.",
+      "B": "Belo Horizonte may have benefited from being selected by UNESCO, but tourism can likely be further increased by making more potential visitors aware of the city's status as a City of Gastronomy.",
+      "C": "The naming of Belo Horizonte as a City of Gastronomy was long overdue, given the city's unique and delicious food.",
+      "D": "The benefits of being named a City of Gastronomy extend well beyond tourism."
+    },
+    "correctAnswer": "B"
+  }
+];
+</script>
+<script src="quiz-app.js" defer></script>
+<script src="quiz-pager.js" defer></script>
+</body>
+</html>
