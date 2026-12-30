@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrxanMath-50 Selection Desmos Guide</title>
+    <link rel="stylesheet" href="quiz-base.css">
+    <link rel="stylesheet" href="quiz-theme.css">
+    <link rel="stylesheet" href="quiz-pager.css">
+    <script src="quiz-state.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>OrxanMath-50 Selection Desmos Guide</h1>
+    <div id="quiz"></div>
+</div>
+<script>
+const quizData = [
+  {
+    "id": 1,
+    "question": "\\((x+7)\\) is a factor of the quadratic function \\(y = f(x)\\), and \\(x = c\\) is a positive zero of the function. If the minimum of the function is \\(\\left(\\frac{63}{8}, k\\right)\\), what is the value of \\(c\\)?",
+    "correctAnswer": "22.75"
+  },
+  {
+    "id": 2,
+    "question": "\\[g(x) = ab^{\\frac{x}{n}}\\]In the given function, \\(g(6) = 11\\) and \\(g(9) = 704\\), what is the value of \\(g(11)\\)?",
+    "correctAnswer": "11264"
+  },
+  {
+    "id": 3,
+    "question": "A baseball coach charges each athlete $150 for the first month and $95 for each additional month.",
+    "options": {
+      "A": "\\(R(m) = 95mn + 55\\)",
+      "B": "\\(R(m) = 95mn + 150\\)",
+      "C": "\\(R(m) = 95mn + 55n\\)",
+      "D": "\\(R(m) = 95mn + 150n\\)"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 4,
+    "question": "<b>A rectangle is inscribed in a circle such that the length of the diagonal of the rectangle is twice the length of its shortest side. The area of the circle is \\(5{,}929\\pi\\). What is the area, in square units, of the rectangle?</b>",
+    "options": {
+      "A": "\\(77\\sqrt{2}\\)",
+      "B": "\\(77\\sqrt{3}\\)",
+      "C": "\\(5{,}929\\sqrt{2}\\)",
+      "D": "\\(5{,}929\\sqrt{3}\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 5,
+    "question": "\\[f(x) = -7x + b\\]For the given function \\(f(x)\\), which of the following gives the equation for the function \\(f(x) + 20\\), given that the point \\((-4, 0)\\) lies on the graph of \\(f(x) - 20\\)?",
+    "options": {
+      "A": "\\(f(x) = -7x - 28\\)",
+      "B": "\\(f(x) = -7x - 8\\)",
+      "C": "\\(f(x) = -7x + 8\\)",
+      "D": "\\(f(x) = -7x + 12\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 6,
+    "question": "In triangle \\(ABC\\) and triangle \\(DEF\\), sides \\(BC\\) and \\(EF\\) each have a side length of 23 inches, and angles \\(C\\) and \\(F\\) each have an angle measure of \\(43^{\\circ}\\). Which of the following pieces of information is(are) sufficient to prove whether triangle \\(ABC\\) is congruent to triangle \\(DEF\\)?<br><br>I. The measures of angles \\(D\\) and \\(E\\) are equal.<br>II. The lengths of sides \\(AB\\) and \\(DE\\) are equal.<br>III. The measures of angles \\(A\\) and \\(D\\) are equal.",
+    "options": {
+      "A": "I is sufficient, but II and III are not.",
+      "B": "II is sufficient, but I and III are not.",
+      "C": "II and III are sufficient, but I is not.",
+      "D": "III is sufficient, but I and II are not."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 7,
+    "question": "\\[f(x) = a^{x} - b\\]The exponential function given above passes through points \\((c, 8)\\) and \\((2c, 350)\\). If \\(c\\) is a positive constant, what is a possible value of \\(b\\)?",
+    "correctAnswer": "11"
+  },
+  {
+    "id": 8,
+    "question": "The speed of object \\(K\\) is 9,525% of the speed of object \\(J\\), and the speed of object \\(K\\) is 0.025% of the speed of object \\(L\\). If the speed of object \\(L\\) is \\(x\\)% of the speed of object \\(J\\), what is the value of \\(\\frac{x}{1{,}000}\\)?",
+    "correctAnswer": "38100"
+  },
+  {
+    "id": 9,
+    "question": "For the function \\(f\\), for every increase of \\(\\frac{1}{2}\\) in the value of \\(x\\), the value of \\(f(x)\\) increases by a factor of \\(c\\), where \\(c\\) is a constant. Which of the following forms of function \\(f\\) displays the value of \\(c\\) as the base or coefficient?",
+    "options": {
+      "A": "\\(f(x) = 56(2)^{6x}\\)",
+      "B": "\\(f(x) = 56(8)^{2x}\\)",
+      "C": "\\(f(x) = 56(64)^{x}\\)",
+      "D": "\\(f(x) = 56(4{,}096)^{\\frac{x}{2}}\\)"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 10,
+    "question": "In the \\(xy\\)-plane, circle \\(A\\) is the graph of the equation \\((x + 14k)^{2} + (y + 27k)^{2} = 81k^{2}\\), where \\(k\\) is a positive constant. Circle \\(B\\) is obtained by shifting circle \\(A\\) up \\(13k\\) units. Which equation represents circle \\(B\\)?",
+    "options": {
+      "A": "\\((x+14k)^{2}+(y+40k)^{2}=81k^{2}\\)",
+      "B": "\\((x+14k)^{2}+(y+14k)^{2}=81k^{2}\\)",
+      "C": "\\((x+27k)^{2}+(y+27k)^{2}=81k^{2}\\)",
+      "D": "\\((x-k)^{2}+(y+27k)^{2}=81k^{2}\\)"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 11,
+    "question": "A polygon has exactly 97 sides. If the measure of each of the 97 interior angles of this polygon is \\((180k)^{\\circ}\\), what is the value of \\(k\\)?",
+    "correctAnswer": "95/97"
+  },
+  {
+    "id": 12,
+    "question": "The function \\(f\\) is defined by \\(f(x)=ax^{2}+bx+c\\), where \\(a\\), \\(b\\) and \\(c\\) are constants. The graph of \\(y=f(x)\\) in the \\(xy\\)-plane passes through the points \\((18,0)\\) and \\((-11,0)\\). If \\(a\\) is an integer greater than 1, which of the following could be the value of \\(a+b\\)?",
+    "options": {
+      "A": "\\(-12\\)",
+      "B": "\\(-6\\)",
+      "C": "\\(7\\)",
+      "D": "\\(14\\)"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 13,
+    "question": "One of the two equations in a system of linear equations is given. The system has no solution. Which equation could be the second equation in this system?<br>\\[7x = 105y - 133\\]",
+    "options": {
+      "A": "\\(x = 15y\\)",
+      "B": "\\(\\frac{1}{7}x = 15y\\)",
+      "C": "\\(x = 15y - 19\\)",
+      "D": "\\(\\frac{1}{7}x = 15y - 19\\)"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 14,
+    "passage": "\\[g(x) = a(1.36)^{x}\\]",
+    "question": "The function \\(g\\) is defined by the given equation, where \\(a\\) is a constant. The value of \\(g(x)\\) increases \\(p\\%\\) for every increase of \\(x\\) by 1. For which of the following functions, where \\(a\\) is a constant, does the value of \\(g(x)\\) increase by \\(p\\%\\) for every increase of \\(x\\) by 5?",
+    "options": {
+      "A": "\\(g(x) = a(1.36)^{x-5}\\)",
+      "B": "\\(g(x) = a(1.36)^{x+5}\\)",
+      "C": "\\(g(x) = a(1.36^{x})^{5}\\)",
+      "D": "\\(g(x) = a(1.36^{x})^{\\frac{1}{5}}\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 15,
+    "question": "What is the value of \\(\\frac{k}{25}\\) if the given equation only has one solution?<br>\\[25|x - 4| = k\\]",
+    "options": {
+      "A": "\\(-5\\) only",
+      "B": "\\(5\\) only",
+      "C": "\\(5\\) or \\(-5\\)",
+      "D": "\\(0\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 16,
+    "question": "<b>A company conducted a study on the time spent studying per night by students in grades 9, 10, and 11 and their average grade point average. A total of 5,600 students were selected at random from all students in grades 9, 10, and 11 in a large school district in the US. The selected students were asked to report their number of hours studied as less than 1, from 1-3 hours, or more than 3 hours per night. If the results of the study suggest a relationship between the self-reported number of hours studied and students average grade point average, which of the following aspects of the study will prevent these results from being generalized to all students in grades 9, 10, and 11 in the US?</b>",
+    "options": {
+      "A": "The selected students are not all from the same school in the district.",
+      "B": "The number of selected students is too small.",
+      "C": "The number of selected students from grades 10 and 11 is greater than grade 9.",
+      "D": "The students were not selected at random from all students in grades 9, 10, and 11 in the US."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 17,
+    "question": "In the \\(xy\\)-plane, the graph of the given equation is a circle. Which point lies on this circle?<br>\\[(x+7)^{2}+(y-11)^{2}=25\\]",
+    "options": {
+      "A": "\\((-7, 11)\\)",
+      "B": "\\((11, -7)\\)",
+      "C": "\\((\\sqrt{11}+7, \\sqrt{14}-11)\\)",
+      "D": "\\((\\sqrt{11}-7, \\sqrt{14}+11)\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 18,
+    "question": "When the price of a particular product is $120, no products are sold. As the number of products sold increases by 1, the price decreases by $2.50. If the total revenue for all products sold was $1,440, what was the total number of products sold? (revenue = price \\(\\times\\) number of products sold)",
+    "correctAnswer": "24"
+  },
+  {
+    "id": 19,
+    "question": "A circle in the \\(xy\\)-plane has its center at \\((3, -7)\\) and has a radius of 12. An equation of this circle is \\(x^{2} + y^{2} + ax + by + c = 0\\), where \\(a\\), \\(b\\), and \\(c\\) are constants. What is the value of \\(c\\)?",
+    "correctAnswer": "-80"
+  },
+  {
+    "id": 20,
+    "question": "\\[7x(x-7) = 63\\]One solution to the given equation can be written as \\(x = \\frac{a+\\sqrt{b}}{2}\\), where \\(a\\) and \\(b\\) are positive integers. What is the value of \\(ab\\)?",
+    "correctAnswer": "595"
+  },
+  {
+    "id": 21,
+    "question": "One gallon of resin costs $79 and will cover 48 square feet of a countertop. The countertops in a given room have a total surface area of \\(k\\) square feet. Which equation represents the cost \\(c\\), in dollars, of resin needed to cover the countertops twice?",
+    "options": {
+      "A": "\\(c = \\frac{48k}{79}\\)",
+      "B": "\\(c = \\frac{96k}{79}\\)",
+      "C": "\\(c = 79\\left(\\frac{k}{24}\\right)\\)",
+      "D": "\\(c = 79\\left(\\frac{k}{96}\\right)\\)"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 22,
+    "question": "\\[77(x - k) = 77y + 77k\\]One of the equations in a system of two linear equations is given, where \\(k\\) is a positive constar system has no solution. Which equation could be the second equation in this system?",
+    "options": {
+      "A": "\\(11x + 11y = 11k\\)",
+      "B": "\\(11x + 11y = 22k\\)",
+      "C": "\\(11x - 11y = 11k\\)",
+      "D": "\\(11x - 11y = 22k\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 23,
+    "question": "A researcher selected 2 random samples of employees in a large company to estimate the percentage of employees that planned to vote in favor of a new division. Based on the first sample, the researcher estimated that 68% of the employees would vote in favor, with an associated margin of error of 9.7%. Based on the second sample, the researcher estimated that 84% of the employees would vote in favor, with an associated margin of error of 6.7%. Assuming the margins of error were calculated in the same way, which of the following best explains why the second sample obtained a smaller margin of error than the first sample?",
+    "options": {
+      "A": "The first sample contained fewer employees than the second sample.",
+      "B": "The first sample contained more employees than the second sample.",
+      "C": "The first sample contained a lower percentage of residents that planned to vote in favor of a new division.",
+      "D": "The first sample contained a higher percentage of residents that planned to vote in favor of a new division."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 24,
+    "question": "Substance \\(D\\) is made up of substances \\(A\\), \\(B\\) and \\(C\\). The total mass of substance \\(B\\) is 621.6 grams, which makes up 42% of substance \\(D\\). Of the remaining mass of substance \\(D\\), 60% was substance \\(A\\), and the remainder was substance \\(C\\). Based on this information, how many grams of substance \\(D\\) is substance \\(C\\)?",
+    "correctAnswer": "343.36"
+  },
+  {
+    "id": 25,
+    "question": "684 is \\(p\\)% greater than 9. What is the value of \\(p\\)?",
+    "correctAnswer": "7500"
+  },
+  {
+    "id": 26,
+    "question": "The function \\(g\\) is defined by \\(g(x) = a\\sqrt{b - x}\\), where \\(a\\) and \\(b\\) are constants. In the \\(xy\\)-plane, the graph of \\(y = g(x)\\) passes through the point \\((36, 0)\\) and \\(f(16) &lt; 0\\). Which of the following must be true?",
+    "options": {
+      "A": "\\(a &gt; 0\\)",
+      "B": "\\(b &lt; 0\\)",
+      "C": "\\(a &lt; b\\)",
+      "D": "\\(f(0) = 36\\)"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 27,
+    "question": "For the given system of equations, what is the value of \\(7(j - k)\\)?<br>\\[(j - k) - 16(m + l) = 689\\]\\[(j - k) + 12(m + l) = 1235\\]",
+    "correctAnswer": "7007"
+  },
+  {
+    "id": 28,
+    "question": "The positive number \\(k\\) is 3,700% of the number \\(j\\), and \\(j\\) is 12.5% of the number \\(m\\). If \\(k-m=aj\\), what is the value of \\(a\\)?",
+    "correctAnswer": "29"
+  },
+  {
+    "id": 29,
+    "question": "How many liters of a 30% chlorine solution must be added to 12 liters of a 10% chlorine solution to obtain a 15% chlorine solution?",
+    "correctAnswer": "4"
+  },
+  {
+    "id": 30,
+    "question": "A circle in the xy-plane has its center at \\((-5,-7)\\). Line \\(a\\) is tangent to this circle at \\((-13,-4)\\). What is the slope of line \\(a\\)?",
+    "correctAnswer": "8/3; 2,667; 2.666"
+  },
+  {
+    "id": 31,
+    "question": "Two data Sets A and B have 56 values in total. The average of the two data sets is 193. Data set A contains 32 values with an average of 208. What is the average of data set B?",
+    "correctAnswer": "173"
+  },
+  {
+    "id": 32,
+    "question": "\\[x(kx-72)=-8\\]In the given equation, \\(k\\) is an integer constant. If the equation has no real solution, what is the least possible value of \\(k\\)?",
+    "correctAnswer": "163"
+  },
+  {
+    "id": 33,
+    "question": "Data set \\(A\\) consists of 37 different values that have a minimum of 230, a maximum of 278, a mean of 244, and a standard deviation of 9. The values 230 and 278 are removed from the data set to create data set \\(B\\). Which of the following statements is true?",
+    "options": {
+      "A": "Both the mean and standard deviation of data set \\(B\\) are less than those in data set A.",
+      "B": "Both the mean and standard deviation of data set \\(B\\) are greater than those in data set A.",
+      "C": "The standard deviation of data set \\(B\\) is less than the standard deviation in data set A but the mean of both data sets is the same.",
+      "D": "The standard deviation of data set \\(B\\) is greater than the standard deviation in data set A but the mean of both data sets is the same."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 34,
+    "question": "A business analyst is developing a model to set the selling price of a product. The analyst determined that for a selling price of $260, zero products would be sold. For each $4 decrease in the selling price, the number of products sold would increase by one. For a revenue of $3,600, what is a possible number of products that could be sold? (revenue = price \\(\\times\\) number of products sold)",
+    "correctAnswer": "20; 45"
+  },
+  {
+    "id": 35,
+    "question": "<img src=\"data:image/jpeg;base64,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\" alt=\"\" style=\"display:block;max-width:100%;margin:12px 0\">Rectangle \\(A\\) has a width of 50 feet and a length of 45 feet and is located inside rectangle \\(B\\). A uniform distance \\(x\\), in feet, separates the sides of rectangle \\(A\\) from rectangle \\(B\\). The area of rectangle \\(B\\) is 2646 square feet, what is the value of \\(x\\)?",
+    "correctAnswer": "2"
+  },
+  {
+    "id": 36,
+    "question": "Point \\(K\\) lies on a unit circle in the \\(xy\\)-plane and has coordinates <u>\\((1,0)\\).</u> Point \\(O\\) is the center of the circle and has coordinates \\((0,0)\\). Point \\(J\\) also lies on the unit circle and the measure of angle \\(KOJ\\) is \\(\\frac{478\\pi}{3}\\) radians. If the coordinates of point \\(J\\) are \\((a,b)\\), where \\(a\\) and \\(b\\) are constants, what is the value of \\(b\\)?",
+    "options": {
+      "A": "\\(-\\frac{1}{2}\\)",
+      "B": "\\(-\\frac{\\sqrt{3}}{2}\\)",
+      "C": "\\(\\frac{1}{2}\\)",
+      "D": "\\(\\frac{\\sqrt{3}}{2}\\)"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 37,
+    "question": "<b>A 34 pound dog eats two types of canned food: Greg's feed and John's feed. The recommended amount of the Greg's feed is 1.25 scoops per 16 pounds a dog weighs per day. The recommend amount of John's feed is 0.85 cans per 23 pounds a dog weighs per day. If \\(g\\) is the number of scoops of Greg's feed and \\(j\\) is the number of scoops of John's feed a 34 pound dog eats in a given day. Which equation describes all possible values of \\(g\\) and \\(j\\)?</b>",
+    "options": {
+      "A": "\\(\\frac{1.25}{16}g + \\frac{0.85}{23}j = 34\\)",
+      "B": "\\(\\frac{16}{1.25}g + \\frac{23}{0.85}j = 34\\)",
+      "C": "\\(\\frac{1.25}{16}j + \\frac{0.85}{23}g = 34\\)",
+      "D": "\\(\\frac{16}{1.25}j + \\frac{23}{0.85}g = 34\\)"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 38,
+    "question": "<b>Line \\(a\\) is defined by \\(7x + 8y = 96\\). Line \\(a\\) is parallel to line \\(b\\). An equation of line \\(b\\) is \\(42x = ky - 96\\), where \\(k\\) is a constant. What is the \\(y\\)-intercept of line \\(b\\)?</b>",
+    "correctAnswer": "-2"
+  },
+  {
+    "id": 39,
+    "question": "<b>A small business owner budgets $3,600 to purchase timber each year. The owner must purchase a minimum of 345 slats of timber each year to maintain the discounted pricing. If the owner pays $7.25 to purchase each slat of pine pulpwood and $24.75 to purchase each slat of pine sawtimber, what is the maximum number of slats of pine sawtimber the owner can purchase to stay within the budget and maintain the discounted pricing?</b>",
+    "correctAnswer": "62"
+  },
+  {
+    "id": 40,
+    "question": "The exponential function \\(g\\) is defined by \\(g(x) = ab^{x}\\), where \\(a\\) and \\(b\\) are positive constants. If \\(g(k-1) = g(k) + \\frac{18}{100}g(k-1)\\), where \\(k\\) is a constant, what is the value of \\(b\\)?",
+    "correctAnswer": "0.82"
+  },
+  {
+    "id": 41,
+    "question": "<img src=\"data:image/jpeg;base64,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\" alt=\"\" style=\"display:block;max-width:100%;margin:12px 0\">In the given figure, the hypotenuse is 64 what is the \\(\\cos x\\)?<br><br>Note: Figure not drawn to scale.",
+    "options": {
+      "A": "\\(\\frac{\\sqrt{3}}{2}\\)",
+      "B": "\\(\\frac{1}{2}\\)",
+      "C": "\\(\\frac{2\\sqrt{3}}{3}\\)",
+      "D": "\\(2\\)"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 42,
+    "question": "Which of the following expressions has a factor of <i>\\(x + 3k\\)</i>, where \\(k\\) is a positive integer constant?",
+    "options": {
+      "A": "\\(4x^{2} + 9x + 27k\\)",
+      "B": "\\(4x^{2} + 15x + 27k\\)",
+      "C": "\\(4x^{2} + 27x + 27k\\)",
+      "D": "\\(4x^{2} + 45x + 27k\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 43,
+    "question": "A quadratic function models the height, in feet, of an object above the ground in terms of time, in seconds, after the object is launched off an elevated surface. The model indicates that at a time of 9 seconds, the object is 294 feet above the ground. At a time of 13 seconds, the object is 310 feet above the ground. If the object was at a height of 24 feet when it was launched, what is the height, in feet, of the object above ground 18 seconds after being launched?",
+    "options": {
+      "A": "96",
+      "B": "192",
+      "C": "222",
+      "D": "240"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 44,
+    "question": "At a depth of \\(x\\) meters below the surface, the estimated total pressure \\(P_{1}\\), in millibars, a submarine experiences is given by \\(P_{1} = 1{,}013x + 12{,}000\\). After the submarine descends a certain depth, \\(k\\), it descends \\(h\\) additional meters. The estimated total pressure \\(P_{2}\\), in millibars, the submarine experiences after descending \\(k\\) additional meters is given by \\(P_{2} = 1{,}013h + 721{,}100\\). Which of the following is the best interpretation of 721,100 in this context?",
+    "options": {
+      "A": "The estimated total pressure in millibars the submarine experienced after the submarine began to descend \\(k\\) additional meters.",
+      "B": "The estimated increase in millibars the submarine experienced at a depth of \\(h\\) meters.",
+      "C": "The estimated total pressure in millibars the submarine experienced when the submarine began to descend \\(h\\) additional meters.",
+      "D": "The estimated increase in millibars the submarine experienced for each increase in depth by \\(h\\) meters."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 45,
+    "question": "The function \\(f\\) is defined by \\(f(x) = a(2.5)^{x}\\). For any positive integer \\(n\\), the value of \\(f(n-1)\\) is \\(p\\)% of the value of \\(f(n)\\). What is the value of \\(p\\)?",
+    "correctAnswer": "40"
+  },
+  {
+    "id": 46,
+    "question": "The perimeter of a right isosceles triangle is \\(76 + 76\\sqrt{2}\\). What is the length of the hypotenuse?<br><img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAEAAVwDASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAgBAgMEBwYFCf/EAFMQAAEDAgMEBgQJBwgGCwAAAAABAgMEBQYHEQgSITEVQVFUYXETIjLRFEJFUoGRobPSCSMzRoOEsRg4YnSUwdPhFjRTgrLCJDVyc5Oio6TD4vH/xAAbAQEAAgMBAQAAAAAAAAAAAAAABQYBAgQDB//EAD8RAAIBAgIECAwFBAMBAAAAAAABAgMEBRESMUFRExQhU2FxkcEGFSIzNFJyc5KhsdEWMkJEVENiwuEjY4Gy/9oADAMBAAIRAxEAPwD9UtEHWVABTQqAAW743k04HCcZ7QlThXPS2YJloqdttqfR+krpJVa5m+i9WmnUh3JsjXtRU4oqa6oc1KvCs5Rg+WLyfWd91Y17OFOdZZKos10ozAonIqdJwAoVAAAAAAAAAABTTxUcioAKdZUAAAAAppxGhUAFNOGgKgAFNEKgAAAAoiaFQAAAACg0KgAAAAAAAoqeJUAAAAAAAAAAAgntLYVqMabTNNZKSVIKmtpoGRSO5I7Ryp9qHqMrc/77lDf1wXmVHM2GJWshr5eKsRV0TVfjNXt6usrmVq3bXwxpz0pv4PJCZq5PWLNmxyUV0gayqRq+grGJ+chd1Ki9aeBUKNtUlWrVqEspqT5NjW4+v3uJWtKzsrG/p6VGdKLzX5ovPWn3HtKG6U1zpYqmkmZUU8rUcyWNyK1yLyVFNreIR2DFuMtk3FDLLiCOW64Sn/RSMRVaia+1Gq8l7WkvsH40tGOrHTXaz1bKukmbvIrV4tXrRyc0VOwnbW9hceRLyZrWihYrgtXDsq1N8JRl+Wa1Pr3PoPvlFXQbwVNSSK6VAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDzM71dtfC6+FN/zkwE5fQQ/zS4bauFvKl/5yWtyu1HZaCStr6mKjpIkRXzzvRjGp4qvIhMO85XX97Lp4Rej2Huo/Vnz8WYMtON7NPa7zRsraSZFRWvTi1e1F6lQiBiHB2M9k7E6XvD80t2wlK/SWJ6qrUTXlInU7scTNbe6F9rZcm1cLre+NJW1SSJ6NWLydvctF7T5UmI8M31Oj3XK213wj1Pg/p2P39erTXjqdV1ZxuPLj5M1qZG4VjNXDs6NSOnRl+aD1Pq3PpPiZTZx2LNqxtrbZMjKpnCeikXSWJ3inZ4nvldz4EPs19n++ZR3p2Nst552RRPWWa3x8VjbrquifGZ2odXyK2jrXmpTLb6/dteIYU0kpZF0SX+kz6ermc9veyU+L3Syns3PqO7EcGpzoPEMLlp0XrX6oPc+jpO16lFfpzLN9HcuXgVVOKkyU4yAonIqDIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDvNT1dtLCi69VL/ABeR1/KX524jzko8XYHwJOv+hGAoo63Fd1hcqRzVbpGsipUcnNWq7VW9rV19k7xn7Q1ly2rrPSW+pSjr6ikihp6leUUjkla1/wBCqikU85diLO/Z72Y8cQrmDZ7zhSpmZW3O0UFLK+qrpXSsTXfWPVVRdF4r1KQuH+cr+0/oXbwhS4th7/6l9Wdtz7xpUYS/JGYN+DySNq7rhyyW9ro1XeXfZG53FOPsscck2PMK7Pi5rZdU1Tc8Z2bMOJKSupG3pHQ0dfWMa1zmx7ycWq9HaIvNDsGBK3NnJf8AJ7YXvVVh615rzIyiq6Wx1tKrujrWtK1GMWNWetJG5E14LwcvE8NmzmRBt652ZC0GWuFrtbZ8M3Nt2vV3raF1OlvjSSBzo0cqJvbvonaacNd3TrJopJ+oboke1Wu0cippxQjZnxsvNvFTLinBTujcQRr6Z1PC7cbM5Otqp7LuXgSW5FN3X/M5bi2p3MNGaJPDsSuMMrKtbvLetjW5ojLkdtPy1VxbhPHrei75CvomVU7dxsruxyL7LvsUkyyVsjUVqorV4oqKcfzx2dLRmzQvq4Ubb8QxM/NVkaaJJ2Nf2p480OOZYZ74jyXvsWCsx4Jkoo19HBXyrvOjb1LvfHZ49RF069SxlwVzyw2S7mWqvh1rjlN3eFLRqLlnT74b10Ext7QrqaVtu9HeaKGroaiOpppmo6OWJyK1yLx4Kbeqa6E6nms0UOScHlJZF4AMmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACHWbnDbPwj4pSf8TyYKJqiEP83+G2dg/wAUpP8AjkJgpyTyITD/ADlf2n9C6eEHo1h7pfVhGdpZDSRU6OSKNsaOcr13E01cvNVMwJspZTiqFNC4AFit1PE5o5RWLNaxuoLtTt9KxFWCrYn5yFV60Xs5aoe5KKedSnGrHQms0e9CvVtaka1GTjJcqaIQ2XEeNdkjErLVeIn3XCFRKu5IxF3d3XirF+K7taS8wZjmz4/skN2stYyrpJU11avFq9jk6lM2KMI2vGVkntd4pI6yimT1o3provUqL1KhEHFOA8Z7KmJZsRYVlluWFpZEWaF6qqI3X2ZETkvUj/8A8IJqrhjzXlUvnH/Re1K18KI+VlTu+yNT7S+pNnfQI/VDnmUmdVgzbtCVFvqEiro0T4RQyL+ciVfDrRe06AioiqmmhOUqkKsNODzRRbm3q2dV0a8XGS5MmZQAepzgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEOs4k02y8HL4Uf3khMNvJPIh7nL/ADy8GeVH95ITCbyaQth52v7XcXPH/RbD3S+rLgATRTAAAAAAC3d+g1623w3KkkpqqJk8EjVa+N7dWuReaKhtAw0nyMym4vNEQc29ni9ZaXp+NstJZoPQqsk9vh4uYnXup8Zv9E6VkPtJWvM2CO13RW23Ekbd19O9dGyqnNWa/wAOo7ejdU04eSkcs9dmCPElS7E2DVbasRxKsrooV3GzOTiipp7L/HkpB1LarZyda05Y7Y/bpL1bYna4xSVlizymuSFTauiW9dJI9JEXTTl2lyKRayP2nJ47hHhDMBHW68xO9AyrnbuJI5OGj+x3jyUlBHKyVqOY7eavFFTihI211TuoaUH1rauhlaxLDLjC6vBV1r1PY1vTMwAOwiQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACHWdHDbIwX5Uf3shMJq+qnkQ9zr/AJ4uC/Kj+9kJgs9n6CFsPO1/a7i5Y/6LYe6X1ZkBRORUmimgAAAAAAAAFu7wKbmnkXgA4/nfs9WbNygdPG1tuv0KL6GuY32vB6JzT7TieW2d2JMh8QtwbmLDPJbmO3IK1y7zom9S6/GZ9qEyeSeJ4zMzKmw5qWKS33imRzucNS1NJIXdrV/u5KQ9zZvT4xbPRn8n1luw3GoKlxDE46dB6vWh0xfceotV5o75b4a6hqI6qlmajo5Y3atcngpu7xCG3XnGuyHidKG4slvODaiT1HN13NO1q/Eeic28lJc4Gx9ZsxLFDdbJVsqaaRuqonBzF7HJzRT1tb1V26c1ozWtHLiuDTsEq9GXCUJflmvo9z6D0uvgVLUeipw4lV4ISZWyoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIdZ3erthYKXwpPvZCYTE9VPFCH2eX87/BXlR/eyEwm+y3yIWw87ce13Fyx7ltLD3fey4AE0U0AAAAAAAAAAAAs3FG6vH7C8AHxsS4WtmLrRU2u7UsVZRTtVr45G6/SnYqdpD7GGXOLtlvEr8TYQnluGGZHazwO1VGt19mVE6k6n/WTYXqNepooa6CSGoiZLDIiteyRNWuReaKnYR11ZxuUpLkmtTLBhWM1sNbpySnSl+aD1P7PpOf5PZ3WLN2zpPQypT3GNqfCKCR35yNevzTXrOj72qESM39nK74AvK42y0lmp5oVWWW3U/tN7dxPjN7W/xOhZD7S1uzKjjs943bViaJNHRP9Vk6pzVmvX2p1HhQvZQnwF2tGWx7GSWIYNSrUXiOFPTpfqj+qHWtq6Tu+99RTeLEenVy8C5ddCYKYXgAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACHeenDa8wSvhSfevJgsX1W+RD7Pbhtc4J8qT715MBnsN8iFsPPV/a7i5496HYe772ZAATRTAAAAAAAAAAAAAAAC1W8BpoXAGMjHuJoR4z52YKfGErsRYUVLTiSNVmVka7jJ3JyVNPZf49ZIpNS1W69Ry3FvTuYaFREnh+I3GGVlXt5ZP5NbmtqIr5I7TVVbrm3B2YjX0F1hekEddOm7vOTgjZOxf6XJeBKWOaOWNr43I9jtFRyLwU5VndkBZs37asjmpQ3uFFSnrY28VT5r060+1DhWXuc+KNnvEDcHZgU881oa/dgrVVXrGzqVrvjM+1PsIqFepYS4O5ecNku5lsrWFrj9N3WGLQrLllT39MPsTOVwR2unA0LReqK/W+Cut9THV0k6I5ksTkc1yL2Khu+BOp6SzRQpRcG4yWTRkBQqbGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACHefHDa2wQvhS/evJgs/Rt8iH2fiabWeB/3X715MFn6JvkQtj56v7XcXPHvQ8P93/ky8AE0UwAAAAAAAAAAAAAAAAAAoiLoOJUAFu7yPIZkZXWTNCwzWy80zZEVFWKobwkhd2tXq8us9iDznTjUi4zWaZ7UK1S2qRq0ZOMlypog/TVmONkHEzqeoZJecGVMmqORF3F1X4vzH+C8FJcYDzEsmZFghutlqm1MD0TeZyfG7ra5OaKh9HEWG7fiu1VFrutJHW0NQ1WyRSpqip/cviRAxvldi3ZjxM/FWCJZq7Drv09O5VduN19mVOtOx3V4dcE41sMlpQ8qlu2x/wBF8U7TwnioVcqV3seqNTr3SJqI5BvcORzHJvPWxZu2hj6aZlLdmNT4Rb5HJvsXrVO1vidM19X3E3SqwrRU6bzTKPdWtayrOhcRcZLYzIChU9jlAAAAAAAAAAAAAAAAAAAAAAAAAAAIeZ/LptX4GX+q/fPJgN9hE8CH+0Cmm1VgZf6r984mA3l9BC2Pnq/tdxc8d9Cw/wB3/ky8AE0UwAAAAAAAAAAAAAAAAAAAAAAAAtVphmpI6mJ8U0bZY3puuY9NUVOvVDYAC5HmiJecezZc8G3huNMtHyUdZA/00lvgXRW9arGnJW9rPq7D2uQu0zQZgRssmIN214njXcWN/qsnVOtuvJ3BdWrxO9q3e4LxTwI+Z9bMNLjZZMQYXay2YmY70vqLuMqHIvNdOT+HB3b9ZBVLWpaT4a01PXHY+rpL1a4nb4tSVji7ykvy1Nq6Jb19CQiSIq6Fd7gRSyX2ma3D92fg3MlHUNxp3pDHXTJurr1Nk/FyXwJUQztnjSSNzXRvRFa5q8FQkba6p3UNKGta1tRXMTwq5wurwddcj5U1qkt6ZnAB2EQAAAAAAAAAAAAAAAAAAAAAAAAQ72gl02qMDLyT/ovH9s4ly640sLU36iNvDrciEMdrK21d4z9wxQ0FR8ErKinhiinRdNxyyuRF+jUzS7HOP7rxr8XRyov+2qJZP4lUpXFajcV40qTl5WzqPqt1h1leYdYzurpUsoamm2+V7iX8uKLTB+kuNMz/ALUrU/vMlFiC3XH/AFWsgqP+7kR38CH9PsF3R/8ArGJ6VNefo4HL/HQ+JmLsxXrJPCtRi21Yoe6aiexZPQMdC7RXI3XVHLrxXkdcr+7hHhJ0MorpWZE08CwivONChf5zk8l5Lyb2InR6RFK76HOsgMa1OYOVNjvVau9WSsfFM9PjPY9WK76d3X6Toumqak3SqKtBVI6mUm5t52tedCpri2n1ouAB6nMAAAAAAAAAAAAAAAAAAAAAWI1fIK1foLyimAcszpyDseb9qeszG0N6iZpT3CJvrJpya75zfDq6jgGA838V7OGJGYRx9DNV2PlT1XFyxs14OY74zPDmn2EzkcnDTieVzDy4smZliltd6pGzxqi+jm00khd85rupSJubNufD270Z/J9ZbMMxqEKXEMRjwlB9semL2dR92xYhoMS2qmuVsqY6yiqGJJHNE5HI5FPob3gQgauN9kDFMbZHSXrBdTIqKiIu4qeHzH6fQuhLTLvMmyZnYeiu1lqmzRO4PjXg+J3W1ydSnpaXqrt0qi0ai1rvW88cVwWdjFXNvLhKEtUl9HuZ6zUalN7q6yq+RJFZKgAyAAAAAAAAAAAAAAAAAACHe0Umm1FgT92++cS/jau4nZoRB2jeG09gVf6t984mBH+jb5ELYv8A56/tdxc8d9Aw/wBh/wD0U3dE4Ed9trFzbLljT2drkSe7VTWbvX6NnrOX6936yROnDmQg2tmXXMPPO04TtTfhNRBSNjgp95Gp6R+r3rqq6J6qN59hnFqkqdpKMVm5ci/9MeCFtC4xenOq8oU85t+zy/XI7psfatyGsa89ZqrX/wAd52zXQ5fs34NuuAMprXZb1AlNcYZJ3SRNe16IjpXObxaqpyVDqCJwOuyjKFtTjJZNJENjVWFfErirTecZTk096zKoVAO4hgAAAAAAAAAAAAAAAAAAAAAa9bXwW6jmq6mVkFNDG6WWWRURrGNTVXKvUiJxNgiR+Uno80cQ5FwYYyvslyvU98rkpbulqYqzMo0arnN1Tkj1RGr2oqpyVQCPOE9tnGmdv5QnAdqsNZWWrKiqqKuioaVrUbHdmRQTq+ocqpx1kThpwRGJ16ns9ufPHMWj2pMB5W4BzGpcuaerss1wudyrvQpTR/pXMdI6RjtOEKtTTmr0It3bMHMbB21LkKlPkjW4au+FbRJQWXCjnO9JXxbs6OkRd3XX13uVdOKtUmJmPZ9mbMPa7kt2adtqmZjOskDnwX2V8FrVvoo3NbG7VqOeiPd16apJw3k4AdJ2U8BY9uWEsRpmjmTaM3bPdVibQTULY3wxNajkkTVjGpqqq3t5dR4vHuUmK9m3ETsW4FqZquwK/enpFVXK1mvsyN+M3ThvJxTrOd/kzYobPn/tCWHBc81VlNRXFqWp++6SBkiTSIjYnLzTc1468UaxV56n6IzU7J4nRysSWNybrmuRFRU60Uj7uzjcpPVJantJ/CsYrYZJwyU6cvzQeprufSczyWz6sWb1rX4PIlHd4UT4RbpXeu1fnN+c3xOo7/AilnVs019gucuNcuJZqC4QOWeS30y6Lr1rEn8Wcl+w9bkNtOUmPJG2DEjW2rEkKbv5z1WVCpw9XXk7tav2nJb3k6c+L3aylsexkrf4PRuaDxHCXpU/1R/VDr3rpJBajUxuemmqJqheicCbKVylwABkAAAAAAAAAAAAAAAh5tH6ptN4EXTu/wB8pMBi6Mb5EOtp2V1PtG4IlY3fcxsLkTtX0y6GxJtY5jQOexcBOVGroi+jl4/+UrFK7p2tetwmfLLYs9nQfT7vB7rFMPsXb5eTDlzaWuT3kvVXhroRAu6NTbrovTcdd3c3v6quhT+WBjxqevgJU+iT8JynEOZ+Jr1m9bcfLhiopa2j9HrTMY9WybqKnFd3hqi6HlfX9GsqegnyST1M68B8H7yynccNopTpzivKjreWW0/RVGcE0VNOwuXUh5/LZxSxER2Bf/Wf+Afy478z2sEJ/aXf4ZKLFbbe+xlVfgnivqL4o/cmJrqU3iHibdl2T2sE/wDvHJ/8Zkbt31qe3gpyeVYv+GZ8bWnrfJmn4VxbZTXxR+5MDUpvERm7dz09vB06fvX/ANDO3bugT28I1SeU6e4eNbT1/kzP4Uxh6qPzj9yWeo18CKLdvC3t9vCten7Vpnbt4WX4+GLknk9nvM+NbP1x+E8a2W77V9yU+qDeQi4m3hh1Pbw3d08li/EZU28cKp7WHryn0RfjHjSz5xGPwnjey2fy+5J8pqRmbt5YO5LYb4n+5D/iGVu3bgpedovTfOOL/EM+NLLnUafhbG/4siSmo1I4N26MDrztt5b5ws/GZW7ceBF50d2b5wN/EZ8Z2fOI0/DGM/xpdhIsEeW7buAF5xXNvnT/AOZlbts5erzW4t86VTPjK05xGv4bxj+NLsJAajU4G3bUy6XnNXN86V/uL020cuF51dY3zpH+428Y2nOI834PYsv20uw70Wtaqdepwxu2Xlq75Qq0/c5fwmVu2Nlq75UnTzpZPcbcftecXaaeIcUX7afws9riHI/BOKszcP5h3WxR1eMbBC6C2XRZ5WupmOR6ORGNcjHcJH+01efkfDzp2WssNoX4E/HuFKW+VVGm7BV+kkgnY35vpI3Ncrefqqqpx101PlN2vstXfLEn9nk9xlbtcZbu+WXJ5wP9xnj1tzi7TTxHif8AHn8LPbZZ5SYRybwtBh3BdjpcP2eFyvbT0yKqucq6q573Krnqva5VX6kPXadXUcfbtYZbO+XWp+yf7jK3apy2f+sMSebHe4zxy25xdqNHguJL9vP4Wda3eGmvmcDz62Y6HMP0l8sCstWJo27yOb6kdQqcUR2nJy/OTw1PTt2o8tnfrJTp5ovuLmbTWW7ueJ6T7fceFepZ3MNCpNNdaO+xt8Yw2sq9vRmmv7Xk1ua2o5DkztJXHCd4ZgrMmOWirIFSCK4VCaKip7KSr4p8fkvX2krYKqKpiZNC9JYntRWvauqKnbqRrzjvuTmcVrRlViaipbpC1fg1fHwezr0Xhxbr1fVocnya2jq/J+9Jhq9Vbb9hmOT0bKqCT0joGdTmKvNnH2V0VOrsIylfKymqNWalDZLP5P7loucBljVGV7ZUHSqrllBppPphn9CeW8ild4+Xh7EVuxTaae5WuqiraKdu8yaJyKi+HmfSLLGSks080fMpxlTk4SWTReADY1AAAAAAAAABRSoAPD4pyew5jHFNtxDc6R010t+76CRsiojd128nDr4ns/QN+ahlB5RpQg24rLPWe869WrGMJybUdXR1GL4OzXXdQLTxrzY3XyMoN9Fbjxze8w/BIvmN+ofBY/8AZt+ozAaMdxnSe8wLRQO9qFi+aGN1qo3c6WJfNiG2BorcZU5LUzQWw253Ogpl84k9xiXDFodztlIv7FvuPqA14OG5G6rVVqk+0+O7B9jf7VmoF86dnuMLsB4bd7Vgtq+dIz3H3gY4Kn6q7DbjFb132s847LnCrvaw1aV86KP8Jhdlbg13tYUsq+dvi/CepA4Kn6q7DPGq/OPtZ5F2UeCHc8IWP6LfF+Esdk7gdf1Ssv0UMfuPYgxwFL1V2G6vLlaqku1niXZKYEd+qVn/ALGz3GJ2RuAnc8JWn6KVvuPdg14vR9RdiN1f3a1VZfE/ueBdkNl+/nhO1/2dDC7Z9y9dzwnbfoi/zOiAcWo+ouxG3jK956XxP7nNnbOmXTueFaH6Gr7zE7Zsy4d+q1H9b/edOBjitD1F2G3jO+5+XxP7nLHbMeWzv1Ypk/3n+8xu2Xctnfq3Cn7R/wCI6uDXilvza7DdYtiC/rz+J/c5I7ZYy3d+r0aftH+8xO2Ust3fIDU8pX+87ADHErbm12GyxjEV/Xl8TOOO2TMtnJ/1K5P27/eYnbIuWzvkeRPKof7ztANeI2vNrsN1jmJr9xPtZxN2x9ls75LnTyqH+8xrsc5bO+TqlP3p/vO4AxxC15tdhv4/xX+TLtZwp2xplw7lRVafvLjBLsW5ePY5rIK2JV10VtQq6cOfFOfWd8Br4utObXYbrwhxZcvGZdp4nKjKu25SYVbZbZJLO1ZFllnmX1pHr16ck4IiaJ2HtNF+guB2wpxpxUYLJIhK1apc1JVqrzlJ5tgAHoeIAAAAAABodO0HeWDp2g7ywA3waHTtB3lg6doO8sAN8Gh07Qd5YOnaDvLADfBodO0HeWDp2g7ywA3waHTtB3lg6doO8sAN8Gh07Qd5YOnaDvLADfBodO0HeWDp2g7ywA3waHTtB3lg6doO8sAN8Gh07Qd5YOnaDvLADfBodO0HeWDp2g7ywA3waHTtB3lg6doO8sAN8Gh07Qd5YOnaDvLADfBodO0HeWFOnqDvLAD6ANDp2g7ywdO0HeWAG+DQ6doO8sHTtB3lgBvg0OnaDvLB07Qd5YAb4NDp2g7ywdO0HeWAG+DQ6doO8sHTtB3lgBvg0OnaDvLB07Qd5YAb4NDp2g7ywdO0HeWAG+DQ6doO8sKdPUHeWAH0AaHTtB3lg6doO8sAP//Z\" alt=\"Right isosceles triangle with the right angle at the bottom left and two 45 degree angles labeled\" style=\"display:block;max-width:100%;margin:12px 0\">",
+    "correctAnswer": "76"
+  },
+  {
+    "id": 47,
+    "question": "A bakery makes 9-inch, 12-inch, and 14-inch pies. During a certain day, the number of 14-inch pies the bakery makes is 4 times the number \\(n\\) of 12-inch pies, and the number of 9-inch pies is 48. During this day, the bakery makes 190 pies in total. Which equation represents this situation?",
+    "options": {
+      "A": "\\(9(48) + 12n + 14(4n) = 190\\)",
+      "B": "\\(9n + 12n + 14n = 190\\)",
+      "C": "\\(4n + 48 = 190\\)",
+      "D": "\\(5n + 48 = 190\\)"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 48,
+    "question": "\\(360\\) is \\(p\\)% of \\(10\\). What is the value of \\(p\\)?",
+    "correctAnswer": "3600"
+  },
+  {
+    "id": 49,
+    "question": "The speed of object \\(A\\) is 764% greater than the speed of object \\(B\\), and the speed of object \\(A\\) is 0.96% of the speed of object \\(C\\). If the speed of object \\(C\\) is \\(p\\)% of the speed of object \\(B\\), what is the value of \\(p\\)?",
+    "correctAnswer": "90000"
+  }
+];
+</script>
+<script src="quiz-app.js" defer></script>
+<script src="quiz-pager.js" defer></script>
+</body>
+</html>
