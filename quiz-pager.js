@@ -215,6 +215,7 @@
         applySize(savedSize);
         sizeInput.addEventListener('input', () => {
             applySize(sizeInput.value);
+            requestAnimationFrame(() => blocks[current].querySelector('.question-annotation-canvas')?.__saturnifyResizeDrawing?.());
             try { localStorage.setItem(sizeKey, sizeInput.value); } catch (e) {}
         });
         header.append(title, sizeWrap, topbar);

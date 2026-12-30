@@ -389,6 +389,8 @@ body input.wrong-input {
 .question-annotation-canvas.is-drawing {
     cursor: crosshair;
     pointer-events: auto;
+    touch-action: none;
+    touch-action: pinch-zoom;
 }
 
 .question-annotation-canvas.is-erasing { cursor: cell; }

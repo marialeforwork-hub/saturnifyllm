@@ -587,9 +587,10 @@
 
             const canvas = block.querySelector('.question-annotation-canvas');
             const state = canvas?.__saturnifyDrawingState;
-            const width = block.clientWidth || state?.width || 1;
-            const height = (block.clientWidth ? block.scrollHeight : state?.height) || 1;
-            // Strokes not drawn yet (question never shown) are still in their saved, relative form.
+            const width = state?.width || block.clientWidth || 1;
+            const height = state?.height || block.scrollHeight || 1;
+            // Anchored strokes use content-relative pixels; older strokes use block-relative fractions.
+            // Strokes not drawn yet (question never shown) are still in their saved form.
             const strokes = state?.pending || (state?.strokes || []).map(stroke => {
                 const isLegacyStroke = Array.isArray(stroke);
                 const points = isLegacyStroke ? stroke : stroke.points;
@@ -597,7 +598,10 @@
                     mode: isLegacyStroke ? 'draw' : stroke.mode,
                     color: isLegacyStroke ? '#d94f5c' : stroke.color || '#d94f5c',
                     width: isLegacyStroke ? 3 : Number(stroke.width) || (stroke.mode === 'erase' ? 18 : 3),
-                    points: points.map(point => ({ x: point.x / width, y: point.y / height }))
+                    ...(stroke.anchor ? { anchor: stroke.anchor } : {}),
+                    points: stroke.anchor
+                        ? points.map(point => ({ x: point.x, y: point.y }))
+                        : points.map(point => ({ x: point.x / width, y: point.y / height }))
                 };
             });
 
@@ -651,6 +655,107 @@
         }
         const state = canvas.__saturnifyDrawingState;
 
+        const getPane = name => name === 'question'
+            ? block.querySelector('.qp-pane-question')
+            : name === 'answer' ? block.querySelector('.qp-pane-answer') : block;
+
+        const toCanvasPoint = (x, y) => {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (x - rect.left) * (state.width || canvas.clientWidth || 1) / (rect.width || 1),
+                y: (y - rect.top) * (state.height || canvas.clientHeight || 1) / (rect.height || 1)
+            };
+        };
+
+        const paneOrigin = pane => {
+            const rect = pane.getBoundingClientRect();
+            return toCanvasPoint(rect.left + pane.clientLeft - pane.scrollLeft, rect.top + pane.clientTop - pane.scrollTop);
+        };
+
+        const textAnchorPosition = (pane, offset) => {
+            const point = getTextPoint(pane, offset);
+            if (!point) return null;
+            const range = document.createRange();
+            range.setStart(point.node, point.offset);
+            range.collapse(true);
+            const rect = range.getBoundingClientRect();
+            if (!rect.height) return null;
+            return {
+                ...toCanvasPoint(rect.left, rect.top),
+                fontSize: parseFloat(getComputedStyle(point.node.parentElement).fontSize) || 16
+            };
+        };
+
+        const anchorPosition = anchor => {
+            const pane = getPane(anchor.pane) || block;
+            if (Number.isInteger(anchor.imageIndex)) {
+                const image = pane.querySelectorAll('img, svg')[anchor.imageIndex];
+                if (image) {
+                    const rect = image.getBoundingClientRect();
+                    const topLeft = toCanvasPoint(rect.left, rect.top);
+                    const bottomRight = toCanvasPoint(rect.right, rect.bottom);
+                    return {
+                        ...topLeft,
+                        fontSize: anchor.fontSize,
+                        scaleX: (bottomRight.x - topLeft.x) / anchor.imageWidth || 1,
+                        scaleY: (bottomRight.y - topLeft.y) / anchor.imageHeight || 1
+                    };
+                }
+            }
+            const textPosition = Number.isInteger(anchor.textOffset) ? textAnchorPosition(pane, anchor.textOffset) : null;
+            if (textPosition) return textPosition;
+            const origin = paneOrigin(pane);
+            return { x: origin.x + anchor.x, y: origin.y + anchor.y, fontSize: anchor.fontSize };
+        };
+
+        const createAnchor = (event, point) => {
+            const panes = [
+                ['question', getPane('question')],
+                ['answer', getPane('answer')]
+            ];
+            const match = panes.find(([, pane]) => {
+                if (!pane) return false;
+                const rect = pane.getBoundingClientRect();
+                return event.clientX >= rect.left && event.clientX < rect.right &&
+                    event.clientY >= rect.top && event.clientY < rect.bottom;
+            });
+            const pane = match?.[1] || block;
+            const origin = paneOrigin(pane);
+            const anchor = {
+                pane: match?.[0] || 'block',
+                x: point.x - origin.x,
+                y: point.y - origin.y,
+                fontSize: parseFloat(getComputedStyle(pane).fontSize) || 16
+            };
+
+            const previousPointerEvents = canvas.style.pointerEvents;
+            canvas.style.pointerEvents = 'none';
+            const image = document.elementFromPoint(event.clientX, event.clientY)?.closest('img, svg');
+            const caret = document.caretRangeFromPoint?.(event.clientX, event.clientY);
+            const caretPosition = !caret && document.caretPositionFromPoint?.(event.clientX, event.clientY);
+            canvas.style.pointerEvents = previousPointerEvents;
+            if (image && pane.contains(image)) {
+                const rect = image.getBoundingClientRect();
+                const topLeft = toCanvasPoint(rect.left, rect.top);
+                const bottomRight = toCanvasPoint(rect.right, rect.bottom);
+                anchor.imageIndex = [...pane.querySelectorAll('img, svg')].indexOf(image);
+                anchor.imageWidth = bottomRight.x - topLeft.x;
+                anchor.imageHeight = bottomRight.y - topLeft.y;
+                return anchor;
+            }
+            const node = caret?.startContainer || caretPosition?.offsetNode;
+            const nodeOffset = caret ? caret.startOffset : caretPosition?.offset;
+            if (node?.nodeType === Node.TEXT_NODE && pane.contains(node)) {
+                const offset = getTextOffset(pane, node, nodeOffset);
+                const position = offset === null ? null : textAnchorPosition(pane, offset);
+                if (position) {
+                    anchor.textOffset = offset;
+                    anchor.fontSize = position.fontSize;
+                }
+            }
+            return anchor;
+        };
+
         const drawStroke = (context, points) => {
             if (!points.length) return;
             context.beginPath();
@@ -670,11 +775,32 @@
             const renderStroke = stroke => {
                 const legacyStroke = Array.isArray(stroke);
                 const mode = legacyStroke ? 'draw' : stroke.mode;
-                const points = legacyStroke ? stroke : stroke.points;
+                let points = legacyStroke ? stroke : stroke.points;
+                let scaleX = 1;
+                let scaleY = 1;
+                context.save();
+                if (stroke.anchor) {
+                    const pane = getPane(stroke.anchor.pane);
+                    if (pane && pane !== block) {
+                        const rect = pane.getBoundingClientRect();
+                        const topLeft = toCanvasPoint(rect.left + pane.clientLeft, rect.top + pane.clientTop);
+                        context.beginPath();
+                        context.rect(topLeft.x, topLeft.y, pane.clientWidth, pane.clientHeight);
+                        context.clip();
+                    }
+                    const position = anchorPosition(stroke.anchor);
+                    scaleX = position.scaleX || position.fontSize / stroke.anchor.fontSize;
+                    scaleY = position.scaleY || position.fontSize / stroke.anchor.fontSize;
+                    points = points.map(point => ({
+                        x: position.x + point.x * scaleX,
+                        y: position.y + point.y * scaleY
+                    }));
+                }
                 context.globalCompositeOperation = mode === 'erase' ? 'destination-out' : 'source-over';
-                context.lineWidth = Number(stroke.width) || (mode === 'erase' ? state.eraserSize : state.drawSize);
+                context.lineWidth = (Number(stroke.width) || (mode === 'erase' ? state.eraserSize : state.drawSize)) * (scaleX + scaleY) / 2;
                 context.strokeStyle = mode === 'erase' ? '#000' : stroke.color || state.drawColor;
                 drawStroke(context, points);
+                context.restore();
             };
             state.strokes.forEach(renderStroke);
             if (state.currentStroke) renderStroke(state.currentStroke);
@@ -698,7 +824,17 @@
             if (!block.clientWidth) return;
             const ratio = window.devicePixelRatio || 1;
             const width = Math.max(1, block.clientWidth);
-            const height = Math.max(1, block.scrollHeight);
+            const height = Math.max(1, document.body.classList.contains('quiz-paged') ? block.clientHeight : block.scrollHeight);
+            if (!state.pending && state.width && state.height && (state.width !== width || state.height !== height)) {
+                state.strokes.forEach(stroke => {
+                    if (stroke.anchor) return;
+                    const points = Array.isArray(stroke) ? stroke : stroke.points;
+                    points.forEach(point => {
+                        point.x *= width / state.width;
+                        point.y *= height / state.height;
+                    });
+                });
+            }
             state.width = width;
             state.height = height;
             canvas.width = width * ratio;
@@ -713,7 +849,10 @@
                         mode: isLegacyStroke ? 'draw' : stroke.mode || 'draw',
                         color: isLegacyStroke ? '#d94f5c' : stroke.color || '#d94f5c',
                         width: isLegacyStroke ? 3 : Number(stroke.width) || (stroke.mode === 'erase' ? 18 : 3),
-                        points: points.map(point => ({ x: point.x * width, y: point.y * height }))
+                        ...(stroke.anchor ? { anchor: stroke.anchor } : {}),
+                        points: stroke.anchor
+                            ? points.map(point => ({ x: point.x, y: point.y }))
+                            : points.map(point => ({ x: point.x * width, y: point.y * height }))
                     };
                 });
                 state.pending = null;
@@ -766,32 +905,39 @@
         };
 
         if (!canvas.__saturnifyDrawingReady) {
-            let drawing = false;
-            const getPoint = event => {
-                const rect = canvas.getBoundingClientRect();
-                return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+            let activePointerId = null;
+            const getPoint = (event, anchor) => {
+                const point = toCanvasPoint(event.clientX, event.clientY);
+                const position = anchorPosition(anchor);
+                const scaleX = position.scaleX || position.fontSize / anchor.fontSize;
+                const scaleY = position.scaleY || position.fontSize / anchor.fontSize;
+                return { x: (point.x - position.x) / scaleX, y: (point.y - position.y) / scaleY };
             };
 
             canvas.addEventListener('pointerdown', event => {
-                if (!canvas.classList.contains('is-drawing')) return;
-                drawing = true;
+                if (!canvas.classList.contains('is-drawing') || activePointerId !== null || event.button !== 0) return;
+                activePointerId = event.pointerId;
                 canvas.setPointerCapture(event.pointerId);
                 const mode = canvas.classList.contains('is-erasing') ? 'erase' : 'draw';
+                const anchor = createAnchor(event, toCanvasPoint(event.clientX, event.clientY));
                 state.currentStroke = {
                     mode,
                     color: state.drawColor,
                     width: mode === 'erase' ? state.eraserSize : state.drawSize,
-                    points: [getPoint(event)]
+                    anchor,
+                    points: [getPoint(event, anchor)]
                 };
-            });
-            canvas.addEventListener('pointermove', event => {
-                if (!drawing) return;
-                state.currentStroke.points.push(getPoint(event));
                 redrawCanvas();
             });
-            ['pointerup', 'pointercancel'].forEach(type => canvas.addEventListener(type, () => {
-                drawing = false;
-                if (state.currentStroke?.points.length) {
+            canvas.addEventListener('pointermove', event => {
+                if (event.pointerId !== activePointerId || !state.currentStroke) return;
+                state.currentStroke.points.push(getPoint(event, state.currentStroke.anchor));
+                redrawCanvas();
+            });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => canvas.addEventListener(type, event => {
+                if (event.pointerId !== activePointerId) return;
+                activePointerId = null;
+                if (event.type !== 'pointercancel' && state.currentStroke?.points.length) {
                     state.strokes.push(state.currentStroke);
                     const owner = canvas.closest('.question-block, .question');
                     if (owner) owner.__saturnifyLastEdit = 'draw';
@@ -799,7 +945,10 @@
                 state.currentStroke = null;
                 redrawCanvas();
             }));
-            new ResizeObserver(() => canvas.__saturnifyResizeDrawing()).observe(block);
+            const observer = new ResizeObserver(() => canvas.__saturnifyResizeDrawing());
+            observer.observe(block);
+            block.querySelectorAll('.question-text, .question-passage, .options').forEach(element => observer.observe(element));
+            block.addEventListener('scroll', redrawCanvas, true);
             canvas.__saturnifyDrawingReady = true;
         }
 
