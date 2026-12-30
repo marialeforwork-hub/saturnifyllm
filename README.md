@@ -13,6 +13,7 @@ Trang luyện SAT, chạy trên GitHub Pages.
 `data-storage-key` phải khác nhau giữa các đề và không nên đổi sau khi học sinh đã làm, vì tiến độ lưu theo tên này.
 Nhóm ALGEBRA chứa các nhóm Basic Arithmetic, Function và các đề riêng có
 `data-parent-group="algebra"`.
+Nhóm GRAMMAR gồm các đề Grammar, Boundaries và Form Structure and Sense.
 
 ### Một câu trong `quizData`
 

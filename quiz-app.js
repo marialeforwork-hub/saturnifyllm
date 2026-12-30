@@ -336,7 +336,7 @@
         const result = {
             id: Date.now(),
             studentName: studentId,
-            quizTitle: document.title || 'Bài tập SAT',
+            quizTitle: document.body.dataset.displayTitle || document.title || 'Bài tập SAT',
             score: `${score}/${scored.length}`,
             percentage: `${scored.length ? Math.round((score / scored.length) * 100) : 0}%`,
             answers,
