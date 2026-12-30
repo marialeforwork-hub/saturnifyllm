@@ -1277,6 +1277,28 @@
                 <button class="category-toggle" type="button" aria-expanded="true" aria-controls="readingQuizList" onclick="toggleQuizCategory('catEng', this)" title="Thu gọn SAT Reading & Writing">Thu gọn</button>
             </div>
             <ul id="readingQuizList" class="quiz-list">
+                <li class="quiz-item" data-title="VARIANT - 1" data-storage-key="VARIANT - 1" data-total="96" data-document-title="VARIANT - 1">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 VARIANT - 1</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('variant-1.html', 'VARIANT - 1', 'VARIANT - 1')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('VARIANT - 1')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="VARIANT - 2" data-storage-key="VARIANT - 2" data-total="159" data-document-title="VARIANT - 2">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 VARIANT - 2</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('variant-2.html', 'VARIANT - 2', 'VARIANT - 2')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('VARIANT - 2')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
                 <li class="quiz-item" data-title="Transitions Quiz" data-storage-key="Transitions Quiz" data-total="86" data-document-title="Logical Transitions">
                     <div class="quiz-item-header">
                         <span class="quiz-title">📝 Transitions Quiz</span>
@@ -2142,6 +2164,7 @@
             { match: /^function - /, title: 'Function', description: 'Luyện tập hàm số theo từng cấp độ.', parentGroup: 'algebra' },
             { match: /(?:circular|_?geometry)/, title: 'GEOMETRY', description: 'Các bài luyện hình học, gồm Circular và bài Geometry.' },
             { match: /^coe(?:[\s_-]|$)/, title: 'Command of Evidence', description: 'Các bài luyện Command of Evidence theo mức độ và chủ đề.' },
+            { match: /^variant(?:[\s_-]|$)/, title: 'VARIANT', description: 'Các bài luyện Reading & Writing Variant.' },
             { match: /^(?:grammar\b|boundaries\b|form structure and sense\b)/, title: 'GRAMMAR', description: 'Các bài luyện Grammar, Boundaries và Form Structure and Sense.' },
             { match: /^inferences?\b/, title: 'Inferences', description: 'Các bài luyện suy luận.' },
             { match: /^word in context\b/, title: 'Word in Context', description: 'Các bài luyện từ vựng trong ngữ cảnh.' },
