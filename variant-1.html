@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VARIANT - 1</title>
+    <link rel="stylesheet" href="quiz-base.css">
+    <link rel="stylesheet" href="quiz-theme.css">
+    <link rel="stylesheet" href="quiz-pager.css">
+    <script src="quiz-state.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>VARIANT - 1</h1>
+    <div id="quiz"></div>
+</div>
+<script>
+const quizData = [
+  {
+    "id": 1,
+    "passage": "Text 1<br>Johns Hopkins University and the online class provider Udacity are two of the many institutions offering training programs in entrepreneurship. But what results do such programs produce? In a study of high school students in Britain, researcher Rosemary Athayde addressed this question and reported that participants who received entrepreneurial training showed positive attitudes toward self-employment.<br><br>Text 2<br>While studies of entrepreneurial training typically report positive results, a close look at these studies reveals widespread methodological shortcomings. This research literature is plagued by unclear hypotheses, insufficient sample sizes, a lack of control groups, and failures to establish pretraining baselines for the measured attributes of participants.",
+    "question": "Based on the texts, the author of Text 2 would most like to know the answer to which question about Athayde's study that is not addressed in Text 1?.",
+    "options": {
+      "A": "Did Athayde compare British high school students who received the training with a group of successful entrepreneurs who did not receive the training?",
+      "B": "Did the participants that Athayde included in the study share any characteristics or life circumstances?",
+      "C": "Did Athayde measure any attributes of the participants in the study after they had received the training?",
+      "D": "How many British high school students did Athayde include in the study?"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 2,
+    "passage": "\"Tomato\" is one example of an English word that has an Indigenous origin. The word came to English indirectly from <i>tomate</i>, the Spanish word for the widely cultivated plant. Spanish had borrowed it from Nahuatl, an Indigenous language of Central Mexico, in which the word's original form is <i>tomatl</i>. \"Llama\" also has an Indigenous origin and entered English through Spanish. But in this case, the original source was Quechua, a language of South America, in which the word for the woolly farm animal is also <i>llane</i>.",
+    "question": "Which choice best states the main idea of the text?",
+    "options": {
+      "A": "The English words \"tomato\" and \"llama\" can both be traced to Indigenous languages.",
+      "B": "Spanish adopted many words from Nahuatl but few words from Quechua.",
+      "C": "The word \"Tomato\" is more common in English than the word \"llama\" is.",
+      "D": "When non-Indigenous languages borrowed from Indigenous languages, the words often underwent a significant change in meaning"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 3,
+    "passage": "\"Tomato\" is one example of an English word that has an Indigenous origin. The word came to English indirectly from <i>tomate</i>, the Spanish word for the widely cultivated plant. Spanish had borrowed it from Nahuatl, an Indigenous language of Central Mexico, in which the word's original form is <i>tomatl</i>. \"Barbecue\" also has an Indigenous origin and entered English through Spanish. But in this case, the original source was Taíno, a language of the Caribbean islands, in which the word for the cooking technique is <i>barbakoa</i>.",
+    "question": "According to the text, what is one difference between the English words tomato\" and \"barbecue\"?",
+    "options": {
+      "A": "Tomato\" changed in meaning significantly when English borrowed the word from Spanish, whereas \"barbecue\" retained its original meaning.",
+      "B": "\"Tomato\" can be traced to the Nahuati language, while \"barbecue can be traced to the Taíno language.",
+      "C": "\"Tomato\" is known for being Indigenous in origin, while \"barbecue\" is mistakenly regarded as Spanish in origin.",
+      "D": "\"Tomato\" entered English recently, but \"barbecue\" entered English many centuries ago."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 4,
+    "passage": "\"Cocoa\" is an example of a loanword—that is, a word that originated in one language and was later adopted by another. The word came to English indirectly from <i>cacao</i>, the Spanish word for the plant that chocolate is made from. Spanish had borrowed it from Nahuatl, an Indigenous language of Central Mexico, in which the word's original form is <i>cacahuatl</i>. \"Puma\" is also Indigenous in origin and entered English through Spanish. But in this case, the original source was Quechua, a language of South America, in which the word for the mountain lion is also <i>puma</i>.",
+    "question": "The author makes which point about the Spanish language?",
+    "options": {
+      "A": "It has served as a medium through which Indigenous languages have influenced English.",
+      "B": "Its contribution to English vocabulary roughly equals the collective contribution by Indigenous languages.",
+      "C": "It adopted Nahuatl and Quechua words in approximately equal numbers.",
+      "D": "It has borrowed words from Indigenous languages and contributed words to them."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 5,
+    "passage": "\"Coyote\" is an example of a loanword—that is, a word that originated in one language and was later adopted by another. The word came to English indirectly from <i>coyote</i>, the Spanish word for the wild canine specie. Spanish had borrowed it from Nahuatl, an Indigenous language of Central Mexico, in which the word's original form is <i>coyotl</i>. \"Condor\" also has an Indigenous origin and entered English through Spanish. But in this case, the original source was Quechua, a language of South America, in which the word for the large vulture species is <i>kuntur</i>.",
+    "question": "Which choice best states the main idea of the text?",
+    "options": {
+      "A": "The English words \"coyote\" and \"condor\" are both examples of loanwords from Indigenous languages.",
+      "B": "When borrowing from Indigenous languages, Spanish adopted roughly as many words from Nahuatl as from Quechua.",
+      "C": "Many Spanish words with Indigenous origins first passed through English before entering Spanish.",
+      "D": "When non-Indigenous languages borrowed from Indigenous languages, the words often underwent a significant change in meaning."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 6,
+    "passage": "In Bolivia, use of solid fuel (e.g., coal, wood) as a share of total household fuel use fell by more than half between 2000 and 2015; such shifts are typically explained by appeal to the energy ladder—a model holding that fuel choice is mediated mainly by household income (specifically, high-technology fuels displace solid fuels as incomes rise). Richard Hosier and Jeffrey Dowd's study of fuel use in Zimbabwe shows how reductive this model is, however: although income of course constrained fuel choice, several factors, including the difficulty of acquiring fuel sources, influenced decisions.",
+    "question": "Based on the text, the author would most likely agree with which statement about household income?",
+    "options": {
+      "A": "It can explain some but not all of the differences in fuel choice across households.",
+      "B": "It is often said to influence household fuel choice but actually does not.",
+      "C": "It affects household fuel choice but not for the reasons assumed by the energy ladder model.",
+      "D": "It constrains the amount of fuel households use but not the type of fuel they use."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 7,
+    "passage": "In Suriname, use of solid fuel (e.g., coal, wood) as a share of total household fuel use fell by about 75 percent between 2000 and 2019; such shifts are typically explained by appeal to the energy ladder, a model holding that fuel choice is mediated mainly by household income (specifically, high-technology fuels displace solid fuels as incomes rise). Alemu Mekonnen and Gunnar Köhlin's study of fuel use in Ethiopia shows how reductive this model is, however: although income of course constrained fuel choice, several factors, including the age of the household head, influenced decisions.",
+    "question": "Based on the text, the author would most likely agree with which statement about the change observed in Suriname?",
+    "options": {
+      "A": "Household incomes in Suriname rose from 2000 to 2019, which made high-technology fuels relatively more affordable.",
+      "B": "Beginning in 2000, high-technology fuels became more readily available in Suriname, enabling households of various income levels to shift away from solid fuels.",
+      "C": "The decline in solid fuel use in Suriname between 2000 and 2019 was not solely the result of changes in household income.",
+      "D": "Solid fuel use declined in Suriname between 2000 and 2019 because changes in household income in that period made solid fuels more expensive relative to income."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 8,
+    "passage": "In Egypt, use of solid fuel (e.g., coal, wood) as a share of total household fuel use fell by more than 90 percent between 2000 and 2015; such shifts are typically explained by appeal to the energy ladder, a model holding that fuel choice is mediated mainly by household income (specifically, high-technology fuels displace solid fuels as incomes rise). Alemu Mekonnen and Gunnar Köhlin's study of fuel use in Ethiopia shows how reductive this model is, however: <u>although income of course constrained fuel choice</u>, several circumstances, including the local availability of different fuel sources, influenced decisions.",
+    "question": "Which choice best describes the function of the underlined portion in the text as a whole?",
+    "options": {
+      "A": "It anticipates a potential objection to the description of a model that the text provides.",
+      "B": "It admits the superficial plausibility of an assumption that the text presents as lacking any empirical support.",
+      "C": "It acknowledges the role played by a factor whose importance the text suggests has been overstated.",
+      "D": "It concedes that a finding may not appear to support the main view that the text advances."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 9,
+    "passage": "In Armenia, use of solid fuel (e.g., coal, wood) as a share of total household fuel use fell by approximately 90 percent between 2000 and 2018; such shifts are often explained by appeal to the energy ladder, a model holding that fuel choice is mediated mainly by household income (specifically, high-technology fuels displace solid fuels as incomes rise). Boukary Ouedraogo's study of fuel use in Burkina Faso shows this model to be reductive, however: household fuel use was heterogeneous, flexible, and influenced by several factors, including the frequency with which certain dishes are cooked.",
+    "question": "Which choice best describes the main purpose of the text?",
+    "options": {
+      "A": "To account for the effect of fuel use on household income",
+      "B": "To contrast patterns in household fuel use in two countries",
+      "C": "To critique a frequently used model of changes in household fuel prices",
+      "D": "To challenge a common explanation for households' fuel choices"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 10,
+    "passage": "In Algeria, use of solid fuel (eg, coal, wood) as a share of total household fuel use fell by approximately three-fourths between 2000 and 2019; such shifts are typically explained by appeal to the energy ladder, a model holding that fuel choice is mediated mainly by household income (specifically, high-technology fuels displace solid fuels as incomes rise). Rasmus Heltberg's study of fuel use in Ghana shows how reductive this model is, however: household fuel use was heterogeneous, flexible, and influenced by several factors, including the stability of the local electrical grid.",
+    "question": "Based on the text, which choice best explains why the author characterizes the energy ladder as \"reductive\"?",
+    "options": {
+      "A": "The energy ladder asserts that households only consider one aspect of fuel when making fuel choices, but Heltberg's study showed that households ignore that characteristic of fuel and evaluate several other factors instead.",
+      "B": "The energy ladder holds that the adoption of one type of fuel means that another type of fuel must be displaced, but Heltberg's study showed that several different fuel types are typically used in equal proportion.",
+      "C": "The energy ladder assumes that the same factor influences household fuel choice in all locations, but Heltberg's study showed that fuel choice in Ghana is influenced by different factors than is fuel choice in Algeria.",
+      "D": "The energy ladder attributes household fuel choice primarily to a single characteristic of households, but Heltberg's study showed that multiple circumstances can affect household fuel choice."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 11,
+    "passage": "In China, use of solid fuel (e.g., coal, wood) as a share of total household fuel use fell by about 40 percent between 2000 and 2019; such shifts are typically explained by appeal to the energy ladder, a model holding that fuel choice is mediated mainly by household income (specifically, high-technology fuels displace solid fuels as incomes rise). Moses Pundo and Gavin Fraser's study of fuel use in Kenya shows this model to be reductive, however: household fuel use was heterogeneous, flexible, and influenced by several factors, including the type of dwelling a household occupies.",
+    "question": "Based on the text, how would an advocate of the energy ladder model most likely explain the change observed in China?",
+    "options": {
+      "A": "Between 2000 and 2019, household incomes rose in China, resulting in households meeting a greater proportion of their fuel needs with high-technology fuels.",
+      "B": "Household incomes in China rose from 2000 to 2019, which weakened the association between income and household fuel choice.",
+      "C": "Solid fuel use declined in China between 2000 and 2019 because changes in household income during that period made solid fuels more expensive relative to income.",
+      "D": "Beginning in 2000, high-technology fuels became more readily available in China, enabling households of various income levels to shift away from solid fuels."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 12,
+    "passage": "In Algeria, use of solid fuel (e.g., coal, wood) as a share of total household fuel use fell by approximately three-fourths between 2000 and 2015; such shifts are often explained by appeal to the energy ladder, a model holding that fuel choice is mediated mainly by household income (specifically, high-technology fuels displace solid fuels as incomes rise). Rasmus Heltberg's study of fuel use in Ghana shows this model to be reductive, however: household fuel use was heterogeneous, flexible, and influenced by several factors, including the stability of the local electrical grid.",
+    "question": "Which choice best describes the function of the information about Algeria in the text as a whole?",
+    "options": {
+      "A": "It provides an example of a type of change that the text goes on to suggest is poorly suited for evaluating whether the energy ladder is a viable model.",
+      "B": "It introduces a finding that the text goes on to suggest can be explained in two different ways that are equally compelling.",
+      "C": "It describes a trend that the text goes on to suggest has a similar cause as a seemingly unrelated trend observed in Ghana.",
+      "D": "It illustrates the kind of phenomenon that the text goes on to suggest is frequently but inadequately accounted for by the energy ladder."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 13,
+    "passage": "Veronice L. Bura, Akito Y. Kawahara, and Jayne E. Yack investigated the evolution and function of sound production in silk moth and hawk moth caterpillars. They found that during harmless simnulated attacks on isolated caterpillars, 33% of the tested species produced sound, which ranged from clicks in <i>Manduca pellenia</i> to whistles in <i>Rhodinia fugax</i>. Although some insects use sound to communicate with merbers of the same species, the researchers claim that the caterpillar sounds recorded in their study are directed primarily at predators.",
+    "question": "Which finding, if true, would most directly support Bura and colleagues' claim?",
+    "options": {
+      "A": "Chickens and yellow warblers, two predators of caterpillars, have been observed to stop their attacks in response to caterpillars sounds",
+      "B": "In most cases, the sound that caterpillar species produced during simulated attacks was not produced by other caterpillar species during simulated attacks.",
+      "C": "Caterpillar clicks were emitted in a frequency of detectable by birds that prey on caterpillar, but caterpillar whistles were not.",
+      "D": "Each caterpillar species tended to produce one sound during simulated attacks, although individuals occasionally made a variety of other sounds during simulated attacks as well."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 14,
+    "passage": "Veronice L. Bura, Akito Y. Kawahara, and Jayne E. Yack investigated the evolution and function of sound production in silk moth and hawk moth caterpillars. They found that during harmless simnulated attacks on isolated caterpillars, 33% of the tested species produced sound, which ranged from clicks in <i>Manduca pellenia</i> to whistles in <i>Rhodinia fugax</i>. Although some insects use sound to communicate with merbers of the same species, the researchers claim that the caterpillar sounds recorded in their study are directed primarily at predators.",
+    "question": "Which finding, if true, would most directly support Bura and colleagues' claim?",
+    "options": {
+      "A": "Each caterpillar species tended to produce one sound during simulated attacks, although individuals occasionally made a variety of other sounds during simulated attacks as well.",
+      "B": "In most cases, the sound that caterpillar species produced during simulated attacks was not produced by other caterpillar species during simulated attacks.",
+      "C": "Caterpillar clicks were emitted in a frequency of detectable by birds that prey on caterpillar, but caterpillar whistles were not.",
+      "D": "None of the species that emitted sounds did so before the simulated attacks, and nearly all stopped emitting sounds within ten seconds after the attacks."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 15,
+    "passage": "Round Rock Chapter is one of the 110 chapters of the Navajo Nation (<i>Naabeeho Binášhásdzo</i>). The chapter, known as Tsé Nikáni in the Navajo language (<i>Diné bizaad</i>), was the subject of a profile ______ in the Navajo Times on February 13, 2014.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "appeared",
+      "B": "appearing",
+      "C": "appears",
+      "D": "has appeared"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 16,
+    "passage": "Round Rock Chapter is one of the 110 chapters of the Navajo Nation (<i>Naabeeho Binásdzo</i>). <u>The chapter ______ 201,000 acres and is</u> called Tsé Nikání in the Navajo language (<i>Diné bizaad</i>).",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "encompasses;",
+      "B": "encompasses:",
+      "C": "encompasses,",
+      "D": "encompasses"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 17,
+    "passage": "Tolani Lake Chapter, which covers 157,000 acres, is one of the 110 chapters of the Navajo ______ <i>Diné bizaad</i> (the Navajo language), the chapter is called <i>Tó Nehełįįh</i>.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "Nation, in",
+      "B": "Nation and in",
+      "C": "Nation in",
+      "D": "Nation. In"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 18,
+    "passage": "Tolani Lake Chapter is one of the 110 chapters of the Navajo Nation (<i>Naabeeho Binááhásdzo</i>). The chapter, whose boundaries encompass 157,000 acres, ______ known as <i>Tó Neheljíh</i> in the Navajo language (<i>Diné bizaad</i>).",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "were",
+      "B": "are",
+      "C": "is",
+      "D": "have been"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 19,
+    "passage": "On June 13, 2013, the <i>Navajo Times</i> ______ a profile of Kayenta Chapter (<i>Tó Dínéeshzhee'</i>), which is one of the 110 chapters of the Navajo Nation (<i>Naabeehó Bináhásdzo</i>). The article was later included in a book series called <i>Exploring the Navajo Nation Chapter by Chapter</i>.",
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": {
+      "A": "published",
+      "B": "publishes",
+      "C": "is publishing",
+      "D": "will publish"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 20,
+    "passage": "In the 2010s, the price of vintage Teenage Mutant Ninja Turtles action figures rose dramatically, which had the counterintuitive effect of ______ <u>demand: buyers who hadn't previously</u> wanted to purchase old action figures thronged the market, believing prices would continue to rise and the toys could be resold later at a profit.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "monetizing",
+      "B": "appraising",
+      "C": "engendering",
+      "D": "exploiting"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 21,
+    "passage": "In the 2010s, the price of vintage Teenage Mutant Ninja Turtles action figures rose dramatically, which had the counterintuitive effect of ______ <u>demand: buyers who hadn't previously wanted</u> to purchase old action figures thronged the market, believing prices would continue to rise and the toys could be resold later at a profit.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "capitalizing",
+      "B": "eliciting",
+      "C": "appraising",
+      "D": "exploiting"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 22,
+    "passage": "In the 2010s, the price of vintage Teenage Mutant Ninja Turtles action figures rose dramatically, which had the counterintuitive effect of ______ <u>demand: buyers who hadn't previously</u> wanted to purchase old action figures thronged the market, believing prices would continue to rise and the toys could be resold later at a profit.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "monetizing",
+      "B": "inducing",
+      "C": "appraising",
+      "D": "exploiting"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 23,
+    "passage": "In the 2010s, the price of vintage Teenage Mutant Ninja Turtles action figures rose dramatically, which had the counterintuitive effect of ______ demand: buyers who hadn't previously wanted to purchase old action figures thronged the market, believing prices would continue to rise and the toys could be resold later at a profit.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "monetizing",
+      "B": "stabilizing",
+      "C": "precipitating",
+      "D": "exploiting"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 24,
+    "passage": "In the early 2010s, the price of collectible and rare Lego sets rose dramatically, which had the counterintuitive effect <u>of ______ demand</u>: buyers who hadn't previously wanted to purchase Lego sets thronged the market, believing prices would continue to rise and the sets could be resold later at a profit.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "catalyzing",
+      "B": "monetizing",
+      "C": "exploiting",
+      "D": "appraising"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 25,
+    "passage": "Studying wrappers from discontinued candies, menus from nineteenth-century restaurants, and flyers promoting long-forgotten sporting events may seem like a frivolous pursuit, but ephemeral objects like these are useful as markers of cultural change: <u>they can ______ shifts</u> in norms, values, and concerns that traditional objects of historical inquiry may not.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "register",
+      "B": "vindicate",
+      "C": "preclude",
+      "D": "induce"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 26,
+    "passage": "Studying old coupons clipped out of newspapers, postcards from vanished tourist destinations, and posters promoting concerts by long-forgotten musicians may seem like a frivolous pursuit, but ephemeral objects like these are useful as markers of cultural change: they can ______ shifts in norms, values, and concerns that traditional objects of historical inquiry may not.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "preclude",
+      "B": "vindicate",
+      "C": "evince",
+      "D": "induce"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 27,
+    "passage": "Why do rusty-spotted cats purr but jaguars roar? Researchers hypothesize that this difference between the two feline species may be partly due to a U-shaped bone in their throats called the hyoid. Rusty-spotted cats, which are much smaller than jaguars, have a rigid hyoid that rumbles when the cat's larynx vibrates, resulting in a purr. By contrast, jaguars have a somewhat flexible hyoid, and the bone is attached to the skull with a stretchy ligament that rusty-spotted cats lack. These traits allow jaguars and most other species of big cats to produce powerful roars. The same traits may also prevent most big cats from purring.",
+    "question": "Which choice best describes the overall structure of the text?",
+    "options": {
+      "A": "The text compares the habitats of two species, then explains how those habitats are changing.",
+      "B": "The text presents a theory about two species, then discusses facts that weaken it.",
+      "C": "The text poses a question about two species, then presents a possible answer.",
+      "D": "The text describes a behavior shared by two species, then discusses other behaviors shared by them."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 28,
+    "passage": "Why do ocelots purr but jaguars roar? Researchers hypothesize that this difference between the two feline species may be partly due to a U-shaped bone in their throats. <u>This bone is called the hyoid.</u> Ocelots, which are much smaller than jaguars, have a rigid hyoid that rumbles when the cat's larynx vibrates, resulting in a purr. By contrast, jaguars have a somewhat flexible hyoid, and the bone is attached to the skull with a stretchy ligament that ocelots lack. These traits allow jaguars and most other species of big cats to roar. The same traits may also prevent most big cats from purring.",
+    "question": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "options": {
+      "A": "The sentence explains the unique nature of the researchers' hypothesis.",
+      "B": "The sentence identifies the location of a bone in felines.",
+      "C": "The sentence introduces a term that is used in the discussion that follows.",
+      "D": "The sentence summarizes the debate presented in the text."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 29,
+    "passage": "Why do ocelots purr but jaguars roar? Researchers hypothesize that this difference between the two feline species may be partly due to a U-shaped bone in their throats called the hyoid. Ocelots, which are much smaller than jaguars, have a rigid hyoid that rumbles when the cat's larynx vibrates, resulting in a purr. By contrast, jaguars have a somewhat flexible hyoid, and the bone is attached to the skull with a stretchy ligament that ocelots lack. These traits allow jaguars and most other species of big cats to produce powerful roars. The same traits may also prevent most big cats from purring.",
+    "question": "Which choice best states the main idea of the text?",
+    "options": {
+      "A": "Both ocelots and jaguars have U-shaped hyoid bones, but ocelots' hyoids are rigid whereas jaguars' hyoids are flexible.",
+      "B": "Researchers are uncertain why relatively small cats, such as ocelots, purr but relatively large cats, such as jaguars, roar.",
+      "C": "Jaguars and most other species of big cats can roar because they have flexible hyoid bones that are attached by stretchy ligaments to their skulls.",
+      "D": "Differences related to the hyoid bone in ocelots and jaguars may help explain why one species purrs and the other roars."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 30,
+    "passage": "Why do rusty-spotted cats purr but jaguars roar? Researchers hypothesize that this lifference between the two feline species may be partly due to a U-shaped bone in their throats called the hyoid. Rusty-spotted cats which are much smaller than jaguars, have a rigid hyoid that rumbles when the cat's larynx vibrates, resulting in a purr. By contrast, jaguars have a somewhat flexible hyoid, and the bone is attached to the skull with a stretchy ligament that rusty-spotted cats lack. These traits allow jaguars and most other species of big cats to produce powerful roars. The same traits may also prevent most big cats from purring.",
+    "question": "Which choice best states the main purpose of the text?",
+    "options": {
+      "A": "To compare the hunting behaviors of rusty-spotted cats and jaguars.",
+      "B": "To explain the anatomical factors that contribute to different vocalizations in feline species.",
+      "C": "To argue that the hyoid bone is the sole reason for the vocal differences among big cats.",
+      "D": "To describe the evolutionary advantages of roaring in large feline predators."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 31,
+    "passage": "Why do Iberian lynxes purr but lions roar? Researchers hypothesize that this difference between the two feline species may be partly due to a U-shaped bone in their throats called the hyoid. Iberian lynxes, which are much smaller than lions, have a rigid hyoid that rumbles when the cat's larynx vibrates, resulting in a purr. By contrast, lions have a somewhat flexible hyoid, and the bone is attached to the skull with a stretchy ligament that Iberian lynxes lack. These traits allow lions and most other species of big cats to produce powerful roars. The same traits may also prevent most big cats from purring.",
+    "question": "Which choice best states the main purpose of the text?",
+    "options": {
+      "A": "The text summarizes information about the hyoid bone in cats and other animals.",
+      "B": "The text describes how two feline species communicate with each other.",
+      "C": "The text provides a possible explanation for a difference between two feline species.",
+      "D": "The text argues that some feline traits are more important than others."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 32,
+    "passage": "Michael G. Campana and colleagues relied on historical DNA (hDNA)—genomic data incidentally preserved in specimens housed in natural history collections—to investigate the evolutionary origins of a fungal pathogen affecting bats. Although this approach offers unique benefits, such as access to genomic data from extirpated populations, it remains a relatively underutilized resource because hDNA is often to some extent degraded, a situation not easily remediable under current methodological paradigms and with extant DNA extraction and analysis technologies.",
+    "question": "Information in the text best supports which statement about hDNA?",
+    "options": {
+      "A": "It may yield insights that other types of genomic data cannot.",
+      "B": "It has thus far proved valuable mainly to researchers studying pathogens.",
+      "C": "It may be underused because of its controversial status among scientists.",
+      "D": "It tends to be much more degraded than other types of DNA of comparable age."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 33,
+    "passage": "David Diez del Molino and colleagues relied on historical DNA (hDNA)—genomic data incidentally preserved in specimens housed in natural history collections—to investigate genetic diversity declines in the Grauer's gorilla (<i>Gorilla beringei graueri</i>). Although this approach offers unique benefits, such as access to genomic data from extinct species, it remains a relatively underutilized resource because archival specimens are sometimes stored in ways that compromise DNA quality, a situation not easily remediable under current methodological paradigms and with extant DNA extraction and analysis technologies.",
+    "question": "What does the text most strongly suggest about specimens from natural history collections?",
+    "options": {
+      "A": "While they may contain valuable genomic data, not all of them can yield usable hDNA.",
+      "B": "They are primarily used as sources of genomic data by scientists studying organisms that have undergone major evolutionary change.",
+      "C": "Because of their often-deteriorated condition, they tend to yield genomic data that are time-consuming to extract and interpret.",
+      "D": "While they were used in a study that made an important scientific discovery, they are generally of marginal value as sources of genomic data."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 34,
+    "passage": "Mila Pajkovic and colleagues relied on historical DNA (hDNA)--genomic data incidentally preserved in specimens housed in collections such as those at the American Museum of Natural History—to investigate genetic erosion in the butterfly species <i>Erebia embla</i> and <i>Lycaena helle</i>. Although this approach can yield many insights bout the biological past, it remains a relatively underutilized resource in part because hDNA is often to some extent degraded, a situt. not easily remediable under current methodological paradigms and with extant DNA extraction and analysis technolngies.",
+    "question": "Which choice best states the main idea of the text?",
+    "options": {
+      "A": "While some scientists have embraced the use of hDNA others have expressed concerns about the reliability of the data produced by hDNA studies.",
+      "B": "While hDNA has recently attracted the attention of some scientists, other sources of genomic data are likely to become more widely utilized in the future.",
+      "C": "While hDNA has yielded many revelations about evolutionary history, it is relatively underused due to a shortage of specimens from the appropriate time periods.",
+      "D": "While hDNA has potential for enhancing scientists' understanding of the evolutionary past, the difficulty of deriving viable data from it at present has limited its use."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 35,
+    "passage": "Lee Hsiang Liow and colleagues relied on historical DNA (hDNA)—genomic data incidentally preserved in specimens housed in collections such as those at the Smithsonian National Museum of Natural History—to investigate the evolutionary relationships between thirty-seven species of metazoans. Although this approach can yield many insights about the biological past, it remains a relatively underutilized resource in part because hDNA is often to some extent degraded, a situation not easily remediable under current methodological paradigms and with extant DNA extraction and analysis technologies.",
+    "question": "Which choice best describes the overall structure of the text?",
+    "options": {
+      "A": "It summarizes the findings of a scientific study, then discusses the possibility of other researchers replicating those findings in future studies.",
+      "B": "It exemplifies a common method of genomic data analysis, then details the difficulties in adapting that method to new circumstances.",
+      "C": "It presents a scientific study that relied on a particular approach, then describes a barrier to the widespread adoption of that approach.",
+      "D": "It evaluates a research methodology used in a particular study, then explains how scientists may overcome difficulties inherent to that methodology."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 36,
+    "passage": "Neurobiologists Laura Cuaya, Raúl Hernández-Pérez, and colleagues investigated the language detection abilities of eighteen dogs. The researchers monitored the brain activity of Kun-kun (a border collie), Bingo (a mixed breed), and other dogs while the animals listened to three recordings: one of <i>The Little Prince</i> being read in Spanish, the second in Hungarian, and a third made up of short, randomly selected fragments of the first two, scrambled so that they didn't resemble human speech. Each dog was familiar with either Spanish or Hungarian, but not both. The team concluded that differences in dogs' anatomical features may affect their ability to distinguish speech from nonspeech.",
+    "question": "Which finding from the study, if true, would most directly support the team's conclusion?",
+    "options": {
+      "A": "Compared with longer-headed dogs, shorter-headed dogs showed less difference in brain activity when hearing either Spanish or Hungarian than when hearing the scrambled recording.",
+      "B": "Compared with longer-headed dogs, shorter-headed dogs showed a greater difference in brain activity when hearing the language they were accustomed to than when hearing the other language.",
+      "C": "The pattern of brain activity that long-headed dogs showed when hearing the scrambled recording was different from the pattern of brain activity that short-headed dogs showed when hearing the language they were accustomed to.",
+      "D": "Long-headed dogs accustomed to hearing Spanish tended to show more brain activity when hearing Spanish than long-headed dogs accustomed to hearing Hungarian showed when hearing Hungarian."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 37,
+    "passage": "Neurobiologists Laura Cuaya, Raúl Hernández-Pérez, and colleagues investigated the language detection abilities of eighteen dogs of various ages. The researchers monitored the brain activity of Maverick (a 117-month-old border collie), Mini (a 126-month-old mixed breed), and other dogs while the animals listened to three recordings: one of <i>The Little Prince</i> being read in Spanish, the second in Hungarian, and a third made up of short, randomly selected fragments of the first two, scrambled so that they didn't resemble human speech. Each of the dogs was familiar with either Spanish or Hungarian, but not both. The team concluded that the younger the dog, the worse it may be at differentiating between familiar and unfamiliar languages.",
+    "question": "Which finding from the study, if true, would most directly support the team's conclusion?",
+    "options": {
+      "A": "As the age of the dog scanned decreased, so did the amount of brain activity in response to hearing the language the dog was accustomed to or the other language, but not in response to hearing the scrambled recording.",
+      "B": "The similarity between the pattern of brain activity a dog showed in response to hearing the scrambled recording and the pattern it showed in response to hearing the language it was not accustomed to was lowest among younger dogs.",
+      "C": "Dogs showed a different pattern of brain activity when hearing the language they were accustomed to than when hearing the other language, and the difference in brain activity decreased as the age of the dog scanned decreased.",
+      "D": "Although the dogs' general hearing sensitivity declined with age, dogs of all ages showed more brain activity in response to hearing the language they were accustomed to than in response to hearing the other language."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 38,
+    "passage": "Neurobiologists Laura Cuaya, Raúl Hernández-Pérez, and colleagues investigated the language detection abilities of eighteen dogs raised in similar settings. The researchers monitored the brain activity of Maya (a golden retriever), Alma (a mixed breed), and other dogs while the animals listened to three recordings: one of <i>The Little Prince</i> being read in Spanish, the second in Hungarian, and a third made up of short, randomly selected fragments of the first two, scrambled so that they didn't resemble human speech. Each dog was familiar with either Spanish or Hungarian, but not both. The team concluded that the amount of previous language exposure a dog has received may influence its ability to distinguish familiar languages from unfamiliar ones.",
+    "question": "Which finding from the study, if true, would most directly support the team's conclusion?",
+    "options": {
+      "A": "Dogs showed a different pattern of brain activity when hearing the language they were accustomed to than when hearing the scrambled recording, and the difference in brain activity increased with the age of the dog scanned.",
+      "B": "The similarity between the pattern of brain activity a dog showed in response to hearing the scrambled recording and the pattern of brain activity it showed in response to hearing the language it was not accustomed to was greatest among older dogs.",
+      "C": "The difference between the pattern of brain activity a dog showed when hearing the language it was accustomed to and the pattern of brain activity it showed when hearing the language it was not accustomed to was greatest among older dogs.",
+      "D": "Although the dogs' general hearing sensitivity declined with age, dogs of all ages showed more brain activity in response to hearing the language they were accustomed to than in response to hearing the other language"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 39,
+    "passage": "Ships in the British Royal Navy during the Napoleonic Wars (1803-1815) were ranked based on military strength. The system considered the number of a ship's cannons and decks. \"First-rate\" was the highest ranking, and \"sixth-rate\" was the lowest ranking, followed by unranked ships. The size of a ship's crew was based on this ranking: first-rate ships had between 850 and 875 crewmen, while lower-ranked ships had fewer. Two of the ships in the British Royal Navy from this period were the <i>Boyne</i> (98 cannons and three decks) and the <i>Britannia</i> (120 cannons and three decks). Of these two, only the <i>Britannia</i> was ranked a first-rate ship. It can therefore be concluded that ______",
+    "question": "Which choice most logically completes the text?",
+    "options": {
+      "A": "some ships with three decks had a crew of fewer than 850 people.",
+      "B": "the <i>Britannia</i> needed a crew larger than 875 people in order to operate efficiently.",
+      "C": "the <i>Boyne</i> had a larger crew than the <i>Britannia</i>.",
+      "D": "all ships with at least 98 cannons had a crew of at least 850 people."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 40,
+    "passage": "In the early 19th century, ships in the British Royal Navy were ranked based on military strength. The system considered the number of a ship's cannons and decks. \"First-rate\" was the highest ranking, and \"sixth-rate\" was the lowest ranking, followed by unranked ships. This ranking determined the size of a ship's crew: first-rate ships had between 850 and 875 crewmen, while lower-ranked ships had fewer. Two of the ships in the British Royal Navy from this period were the <i>Dreadnought</i> (98 cannons and three decks) and the <i>Royal George</i> (120 cannons and three decks). Of these two, only the <i>Royal George</i> was ranked a first-rate ship. It can therefore be concluded that ______.",
+    "question": "Which choice most logically completes the text?",
+    "options": {
+      "A": "the <i>Dreadnought</i> had between 850 and 875 crewmen.",
+      "B": "all ships with at least 98 cannons were ranked as first rate ships",
+      "C": "the <i>Royal George</i> needed a crew larger than 875 people in other to operate efficiently.",
+      "D": "not all ships with three decks were ranked as first-rate ships"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 41,
+    "passage": "Ships in the British Royal Navy during the Napoleonic Wars (1803-1815) were ranked based on military strength. The system considered the number of a ship's cannons and decks. \"First-rate\" was the highest ranking, and \"sixth-rate\" was the lowest ranking, followed by unranked ships. The size of a ship's crew was based on this ranking: first-rate ships had between 850 and 875 crewmen, while lower-ranked ships had fewer. Three of the ships in the British Royal Navy were the <i>Waterloo</i> (80 cannons and two decks) the <i>Temeraire</i> (98 cannons and three decks), and the <i>Caledonia</i> (120 cannons and three decks). Among these, only the <i>Caledonia</i> was a first-rate ship. It can therefore be concluded that ______",
+    "question": "Which choice most logically completes the text?",
+    "options": {
+      "A": "the <i>Temeraire</i> had between 850 and 875 crewmen, but the <i>Waterloo</i> and the <i>Caledonia</i> each had fewer than 850 crewmen.",
+      "B": "the <i>Waterloo</i> had a smaller crew than the <i>Caledonia</i>.",
+      "C": "all ships with three decks were ranked as first-rate ships.",
+      "D": "the <i>Caledonia</i> needed a crew larger than 875 people in order to operate efficiently."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 42,
+    "passage": "• Calida Garcia Rawles is an African American painter.<br>• She is known for her large-scale, hyperrealistic paintings depicting African American figures in water.<br>• The painting <i>Lightness of Being</i> (24 x 30 in) depicts a young man with his arms outstretched floating on the right side of the canvas.<br>• <i>Lost in the Shuffle</i> (36 x 24 in) depicts two young men with their arms outstretched floating in the bottom left and upper right corners of the canvas.<br>• She paints the water with vivid blue colors, including periwinkle and cobalt.<br>• The mood in the paintings is placid.",
+    "question": "Which choice most effectively uses information from the given sentences to emphasize the location of the figures in <i>Lost in the Shuffle</i>?",
+    "options": {
+      "A": "While the number of figures may differ, constant among Rawles's hyperrealistic works is the placid mood that the paintings evoke.",
+      "B": "In Rawles's painting <i>Lost in the Shuffle</i>, two young men are depicted in the bottom left and upper right corners of the canvas.",
+      "C": "At 36 by 24 inches, Rawles's <i>Lost in the Shuffle</i> is even larger than the sizable 24-by-30-inch painting <i>Lightness of Being</i>.",
+      "D": "Rawles captures the water in paintings such as <i>Lightness of Being</i> and <i>Lost in the Shuffle</i> in vivid hues of periwinkle and cobalt."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 43,
+    "passage": "• Calida Garcia Rawles is an African American painter.<br>• She is known for her large-scale, hyperrealistic paintings depicting African American figures in water.<br>• The painting <i>Soar</i> (24 x 18 in) depicts a young girl in a white dress floating at the bottom lef corner of the canvas.<br>• <i>Yestertay Called and Said We Were Together</i> (48 x 60 in) depicts two unidentifiable figures with their arms outstretched floating in the upper left of the canvas.<br>• She paints the water with vivid blue colors, including midnight blue and aquamarine.<br>• The mood in the paintings is relaxed.",
+    "question": "Which choice most effectively uses information from the given sentences to emphasize a difference between the two paintings?",
+    "options": {
+      "A": "While some of Rawles's works, such as <i>Soar</i>, feature one figure in the composition, <i>Yesterday Called and Said We Were Together</i> features two figures floating in the vivid blue water.",
+      "B": "Among the many stunning works of Calida Garcia Rawles is <i>Yesterday Called and Said We Were Together</i>, a relaxed 48-by-60-in painting depicting two unidentifiable figures floating with their arms outstretched in the vivid blue water.",
+      "C": "Although the number of figures may differ, constant among Rawles's hyperrealistic works is the relaxed mood that the paintings evoke.",
+      "D": "Calida Garcia Rawles captures the water in paintings such as <i>Soar</i> and <i>Yesterday Called and Said We Were Together</i> in vivid hues of midnight blue and aquamarine."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 44,
+    "passage": "From sculptures like <i>Miró's Chicago</i> by Joan Miró, found at Brunswick Plaza, to street art like Kristen Kula's mural <i>Tornado</i> on East 11th Street, Chicago offers an array of works to ______ the tastes of art lovers.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "supplant",
+      "B": "venerate",
+      "C": "satiate",
+      "D": "mitigate"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 45,
+    "passage": "From fountains like <i>Buckingham Fountain</i> by Daniel Burnham, found at Grant Park, to street art like Chris Silva's mural <i>Flower Shop</i> on South Christiana Avenue, Chicago offers an array of works to ______ the tastes of art lovers.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "revere",
+      "B": "gratify",
+      "C": "moderate",
+      "D": "upset"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 46,
+    "passage": "Writer Lydia Davis observed that while traditional literary forms, such as the novel, are recognizable as such even as they evolve. there are rarer \"intergeneric\" forms that might  for example, use elements of both fiction and essays to create something ______ .The late-period pieces of James Tate arguably fit this description, since they straddle the line between prose and poetry.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "orthodox",
+      "B": "unequivocal",
+      "C": "recurrent",
+      "D": "unclassifiable"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 47,
+    "passage": "Writer Lydia Davis observed that while traditional literary forms, such as the short story, are recognizable as such even as they evolve, there are more ______ forms that might for example, borrow elements from both fables and realist narratives to make something unconventional. The late-period pieces of James Tate arguably fit in this category, since they straddle the line between prose and poetry.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "amorphous",
+      "B": "neutral",
+      "C": "customary",
+      "D": "dispersed"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 48,
+    "passage": "Writer Lydia Davis observed that <u>while ______ literary</u> forms, such as the short story, are recognizable as such even as they evolve, there are rarer \"intergeneric\" forms that might, for example, use elements of both fiction and essays to create something unclassifiable. Anne Carson's collection Float arguably fits in this category, since it straddles the line between prose and poetry.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "neutral",
+      "B": "equivocal",
+      "C": "intermediate",
+      "D": "orthodox"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 49,
+    "passage": "The following text is adapted from Adib Khorram's 2018 novel <i>Darius the Great Is Not Okay</i>. Darius, a teenager from the United States, is visiting his grandparents, Babou and Mamou, in Iran. They are preparing for a holiday celebration.<br><br>I felt like a tourist.<br><br>But Babou fussed with my cap a little more, even though Mamou had already gotten it settled. He looked me in the eye from time to time, like he was looking for something, and thought maybe—just maybe—I had it in me after all.<br><br>Babou hummed to himself as he smoothed out my shoulder seams and rested his hands on them.<br><br>\"I am glad you are here to see this, Darioush-jan.\" Maybe I wasn't such a tourist.<br><br>©2018 by Adib Khorram",
+    "question": "Which choice best states the main purpose of the text?",
+    "options": {
+      "A": "To emphasize that Darius has been looking forward to an event",
+      "B": "To demonstrate that Darius and Babou would prefer not to travel",
+      "C": "To show that Babou affects the way Darius thinks of himself",
+      "D": "To suggest that Babou and Mamou will visit Darius in the United States soon"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 50,
+    "passage": "The following text is adapted from Adib Khorram's 2018 novel <i>Darius the Great Is Not Okay</i>. Darius, a teenager from the United States, is visiting his family members in Iran.<br><br>I dozed and floated on the clouds of Farsi that blew my way from the front seat of Dayi [Uncle] Jamsheed's SUV.<br><br>It reminded me of when I was little, and Mom chanted to me in Farsi every night before bedtime. It's hard to describe Farsi chanting: the way Mom drew her voice out like the notes of a cello as she recited poems by Rumi or Hafez I. didn't know what they meant, but that didn't matter. It was quiet and soothing.<br><br>©2018 by Adib Khorram",
+    "question": "Based on the text, what does the narrator mainly remember about the times when his mother chanted to him?",
+    "options": {
+      "A": "That he liked the characters in the stories his mother made up while chanting",
+      "B": "That his mother had music playing in the background while she chanted",
+      "C": "That his mother didn't usually chant at night",
+      "D": "That he found the sound of his mother's chanting to be calming"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 51,
+    "passage": "The following text is adapted from Adib Khorram's 2018 novel <i>Darius the Great Is Not Okay</i>. Darius, a teenager from the United States, is visiting his grandparents, Mamou and Babou, and other family members in Iran.<br><br>I was too tired to fall all the way asleep, and even though Mamou was soft and warm, leaning up against her wasn't a terribly comfortable position to sleep in. So I dozed and floated on the clouds of Farsi that blew my way from the front seat of Dayi [Uncle] Jamsheed's SUV. It reminded me of when I was little, and Mom chanted to me in Farsi every night before bedtime. It's hard to describe Farsi chanting: the way Mom drew her voice out like the notes of a cello as she recited poems by Rumi or Hafez. I didn't know what they meant, but that didn't matter. It was quiet and soothing.<br><br>©2018 by Adib Khorram",
+    "question": "Which choice best describes the main purpose of the text?",
+    "options": {
+      "A": "To name some of the narrator's favorite poets who wrote in Farsi",
+      "B": "To describe a situation the narrator thinks is annoying",
+      "C": "To connect a current experience to a memory from the narrator's past",
+      "D": "To indicate that the narrator's mother wants to be a poet"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 52,
+    "passage": "The following text is adapted from Adib Khorram's 2018 novel <i>Darius the Great is Not Okay</i>. The narrator Darius, is a teenager visiting family in Iran. He and his friend Sohrab are at the entrance of the ruins of the ancient city of Persepolis.<br><br>\"The Gate of All Nations.\" Sohrab said. He gestured to the lamassus [sculptures] and pillars surrounding us. \"That's the name in English.\"<br><br>\"It wasn't much of a gate anymore, since anyone of any nation could have easily stepped around it instead of walking through. But it was still amazing.<br><br>Behind the lamassu, more columns sprouted from the ground like ancient trees in a petrified forest, forty feet tall, spindly but still miraculously upright. Giant stone slabs formed the remains of what must once have been a breathtaking structure.",
+    "question": "Which choice best states the main idea of the text?",
+    "options": {
+      "A": "Darius has seen the columns before.",
+      "B": "Darius is surprised that Sohrab knows so much about the ruins.",
+      "C": "Darius wants to learn about the people who built Persepolis.",
+      "D": "Darius is impressed by the overall sight of the ruins."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 53,
+    "passage": "The following text is adapted from Adib Khorram's 2018 novel <i>Darius the Great is Not Okay</i>. The narrator, Darius, is a teenager visiting family in Iran. He and his friend Sohrab are at the entrance of the ruins of the ancient city of Persepolis.<br><br>\"The Gate of All Nations,\" Sohrab said. He gestured to the lamassus [sculptures] and pillars surrounding us. \"That's the name in English.<br><br>\"It wasn't much of a gate anymore, since anyone of any nation could have easily stepped around it instead of walking through. But it was still amazing.<br><br>Behind the lamassu, more column <u>sprouted from the ground like ancient trees in a petrified forest</u>, forty feet tall, spindly but still miraculously upright. Giant stone slabs formed the remains of what must once have been a breathtaking structure.",
+    "question": "Which choice best describe the function of the underlined portion of the text?",
+    "options": {
+      "A": "It suggests that the narrator hopes to find a forest nearby.",
+      "B": "It emphasizes that the narrator already knows a lot about Persepolis.",
+      "C": "It indicates the specific time in the past when the buildings became ruins.",
+      "D": "It presents an image to illustrate what one part of the ruins looks like."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 54,
+    "passage": "The 2017 novella <i>Mapping the Interior</i> confirmed that Stephen Graham Jones is one of the most talented writers of horror fiction today. <u>By featuring main characters who are Blackfeet, like Jones himself, the novella also helped to ensure that Indigenous people have a place within the horror genre.</u> But Jones is hardly the only Indigenous voice in horror: Métis author Cherie Dimaline has also written in the genre. Her acclaimed 2019 novel <i>Empire of Wild</i> is set in a Métis community in southern Canada.",
+    "question": "Which choice best describes the function of the underlined sentence?",
+    "options": {
+      "A": "It predicts that non-Indigenous authors will include more Indigenous characters in their work.",
+      "B": "It highlights the significance of the portrayal of Indigenous people in <i>Mapping the Interior</i>.",
+      "C": "It asks why so many readers who don't enjoy the horror genre have purchased <i>Mapping the Interior</i>.",
+      "D": "It challenges the widely held view that Stephen Graham Jones based <i>Mapping the Interior</i> on events in his own life."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 55,
+    "passage": "The 2021 novel <i>My Heart Is a Chainsaw</i> confirmed that Stephen Graham Jones is one of the most talented writers of horror fiction today. By featuring main characters who are Blackfeet, like Jones himself, the novel also helped to ensure that Indigenous people have a place within the horror genre. But Jones is hardly the only Indigenous voice in horror. Lisa Fuller, a member of the Murri people of Australia, has also written in the genre. Her acclaimed 2019 young adult novel <i>Ghost Bird</i> is set in a Murri community in Queensland, Australia.",
+    "question": "According to the text, Stephen Graham Jones and Lisa Fuller are similar in what way?",
+    "options": {
+      "A": "Both have said that they don't like reading horror fiction even though they write it.",
+      "B": "Both are Indigenous authors who have written horror fiction.",
+      "C": "Both are citizens of the Blackfeet Nation.",
+      "D": "Both have published fictional works featuring main characters who are Blackfeet."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 56,
+    "passage": "Researchers César A. Hidalgo, Elisa Castañer, and Andres Sevtsuk created a computer model to predict the mix of gyms, beauty salons, and other businesses found in a given neighborhood. How we define a neighborhood and its boundaries is subjective, so the team used a clustering algorithm to locate dense groupings of amenities that represent human-identified neighborhoods like Boston's Central Square. The predictive model, which incorporates this algorithm, is sure to be invaluable in determining the optimal mix of a city's amenities",
+    "question": "According to the text, why did the team employ a clustering algorithm?",
+    "options": {
+      "A": "The algorithm provided insight into how customers are made aware of new gyms and beauty salons.",
+      "B": "The algorithm gave them an objective way to identify neighborhoods.",
+      "C": "The algorithm could be used to evaluate the reasons for a business's closing.",
+      "D": "The algorithm could predict which types of businesses would be successful in a given neighborhood."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 57,
+    "passage": "Researchers César A. Hidalgo, Elisa Castañer, and Andres Sevtsuk created a computer model to predict the mix of businesses and places of interest found in a given neighborhood. The team used data from the Google Places API service to help identify furniture stores, florists, and other businesses and map their locations. This approach has some limits—data from Places API tend to be restricted to places that are customer facing—but the data set nonetheless provides an extremely reliable source to study colocation patterns of neighborhood amenities.",
+    "question": "According to the text, what is one potential drawback of Hidalgo and colleagues' method?",
+    "options": {
+      "A": "It depends upon data that are likely to he outdated.",
+      "B": "It is based on recent advancements from other fields that have yet to be applied outside of those contexts.",
+      "C": "It is likely to contribute to inaccurate identifications of the boundaries of specific neighborhoods.",
+      "D": "It may lead to conclusions that are not reflective of all the amenities in a given neighborhood."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 58,
+    "passage": "Researchers César A. Hidalgo, Elisa Castañer, and Andres Sevtsuk created a computer model to predict the mix of businesses and places of interest found in a given neighborhood. The team used data from the Google Places API service to help identify furniture stores, florists, and other businesses and map their locations. This approach has some limits<u>—data from Places API tend to be restricted to places that are customer facing</u>—but the data set nonetheless provides an extremely reliable source to study colocation patterns of neighborhood amenities.",
+    "question": "Which choice best describes the function of the underlined portion in the text as a whole?",
+    "options": {
+      "A": "It identifies a specific flaw in using a data set about amenities in cities.",
+      "B": "It introduces a model that a research team built to evaluate the mix of amenities in urban neighborhoods.",
+      "C": "It emphasizes the potential utility of the team's model.",
+      "D": "It describes the imprecise and subjective nature of neighborhood boundaries."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 59,
+    "passage": "Researchers César A. Hidalgo, Elisa Castañer, and Andres Sevtsuk created a computer model to predict the mix of furniture stores, florists, and other businesses found in a given neighborhood. How we define a neighborhood and its boundaries is subjective, so the team used a clustering algorithm to locate dense groupings of amenities that represent human-identified neighborhoods like Boston's Union Square. <u>The predictive model, which incorporates this algorithm, is sure to be invaluable in determining the optimal mix of a city's amenities.</u>",
+    "question": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "options": {
+      "A": "It summarizes trends in recent urban development in Boston.",
+      "B": "It praises an algorithm's accuracy in identifying neighborhood boundaries.",
+      "C": "It suggests a difficulty associated with analyzing neighborhoods that the research team attempted to overcome.",
+      "D": "It emphasizes the potential utility of the team's model."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 60,
+    "passage": "Researchers César A. Hidalgo, Elisa Casta'er, and Andres Sevtsuk created a computer model to predict the mix of gyms, beauty salons, and other businesses found in a given neighborhood. How we define a neighborhood and its boundaries is subjective, so the team used a clustering algorithm to locate dense groupings of amenities that represent human-identified neighborhoods like Boston's Central Square. The predictive model, which incorporates this algorithm, is sure to be invaluable in determining the optimal mix of a city's amenities.",
+    "question": "Which choice best describes the overall structure of the text?",
+    "options": {
+      "A": "It describes how an algorithm can predict the success of certain businesses, discusses an example of a use of that algorithm, and suggests potential uses of the algorithm in other fields.",
+      "B": "It introduces a research team's study of urban neighborhoods, describes an aspect of the study's methodology, and suggests a potential application of the team's research.",
+      "C": "It summarizes trends in recent urban development, describes a potential problem for urban planners, and suggests a computational tool that can be used to solve that problem.",
+      "D": "It explains why urban planners are interested in understanding the locations of certain businesses, details a study that has addressed this question, and identifies one key finding."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 61,
+    "passage": "Researchers César A. Hidalgo, Elisa Castañer, and Andres Sevtsuk created a computer model to predict the mix of electronics stores, bakeries, and other businesses found in a given neighborhood. <u>How we define a neighborhood and its boundaries is subjective</u>, so the team used a clustering algorithm to locate dense group lines of amenities that represent human-identified neighborhoods like Boston's Central Square. The predictive model, which incorporates this algorithm, is sure to be invaluable in determining the optimal mix of city's amenities.",
+    "question": "Which choice best describes the function of the underlined portion in the text as a whole?",
+    "options": {
+      "A": "It emphasizes the accuracy of an algorithm used to identify the boundaries of specific neighbourhoods.",
+      "B": "It suggests a difficulty associated with analysing neighbourhoods that the research team attempted to overcome.",
+      "C": "It criticizes the methods that urban planners traditionally use to define neighbourhoods.",
+      "D": "It introduces a study about the clustering of amenities in urban neighbourhoods."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 62,
+    "passage": "• Silent films can be valuable historical documents of their time.<br>• Ninety percent of silent films made before 1930 are now lost.<br>• A film is considered lost when no remaining copies are known to exist.<br>• Director Oscar Micheaux's 1922 silent film <i>The Dungeon</i> is lost.<br>• Director Jay Marchant's 1925 silent film <i>The Fighting Ranger</i> is lost.<br>• Archives such as the Pacific Film Archive in Berkeley, California, help preserve some of the remaining films from the 1920s.",
+    "question": "Which choice most effectively uses information from the given sentences to emphasize a similarity between the two movies?",
+    "options": {
+      "A": "<i>The Dungeon</i> (1922) was directed by Oscar Micheaux, and <i>The Fighting Ranger</i> (1925) was made by Jay Marchant.",
+      "B": "Archives such as the Pacific Film Archive in Berkeley, California, play an integral part in preserving some of the surviving silent films from the 1920s.",
+      "C": "Jay Marchant's 1925 film <i>The Fighting Ranger</i> is now considered lost, meaning no copies are known to exist.",
+      "D": "<i>The Dungeon</i> (1922) and <i>The Fighting Ranger</i> (1925) would be valuable historical documents of the era, but sadly both silent films are lost."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 63,
+    "passage": "• Silent films can be valuable historical documents of their time.<br>• Ninety percent of silent films made before 1930 are now lost.<br>• A film is considered lost when no remaining copies are known to exist.<br>• Director Robert F. Hill's 1926 silent film <i>The Bar-C Mystery</i> is lost.<br>• Director Oscar Micheaux's 1920 silent film <i>Within Our Gates</i> is archived at the UCLA<br>• Film &amp; Television Archive in Los Angeles, California.",
+    "question": "Which choice most effectively uses information from the given sentences to emphasize a difference between the two movies?",
+    "options": {
+      "A": "Oscar Micheaux's film <i>Within Our Gates</i> can be found at the UCLA Film &amp; Television Archive in Los Angeles, California.",
+      "B": "Robert F. Hill's <i>The Bar-C Mystery</i> (1926) and Oscar Micheaux's <i>Within Our Gates</i> (1920) are just two examples of silent films from the 1920s.",
+      "C": "Robert F. Hill's 1926 film <i>The Bar-C Mystery</i> is among the many lost films of the era.",
+      "D": "While Robert F. Hill's <i>The Bar-C Mystery</i> is considered lost to history, Oscar Micheaux's film <i>Within Our Gates</i> is archived at the UCLA Film &amp; Television Archive in Los Angeles, California."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 64,
+    "passage": "• The Botswana Federation of Trade Unions (BFTU) is a national union federation for the African nation of Botswana.<br>• It helps improve conditions for workers in that nation.<br>• ITUC-Africa is a regional union federation that represents national union federations across Africa.<br>• It represents the BFTU.",
+    "question": "Which choice most effectively uses information from the given sentences to explain the relationship between ITUC-Africa and the BFTU?",
+    "options": {
+      "A": "ITUC-Africa is a regional union federation.",
+      "B": "The BFTU is one of the national union federations represented by ITUC-Africa.",
+      "C": "National union federations, such as the BFTU, work to improve conditions for workers in their member nations.",
+      "D": "The BFTU is a national union federation."
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 65,
+    "passage": "The National Confederation of Eritrean Workers (NCEW) is a national union federation for the African nation of Eritrea.<br>• It helps improve conditions for workers in that nation.<br>• ITUC-Africa is a regional union federation that represents national union federations across Africa.<br>• It represents the NCEW.",
+    "question": "Which choice most effectively uses information from the given sentences to emphasize the role of the NCEW?",
+    "options": {
+      "A": "ITUC-Africa is a regional union federation.",
+      "B": "ITUC-Africa represents many national union federations, including the NCEW.",
+      "C": "As an African country, Eritrea has national union federations that are represented by ITUC-Africa.",
+      "D": "The NCEW helps its members across Eritrea improve their working conditions."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 66,
+    "passage": "Like many other fruit-eating birds on the Hawaiian island of Oahu, the red-whiskered bulbul helps forest plants spread by dropping seeds from the plants' fruits in different spots (a process called seed dispersal). Ecologists have found that fruit-eating birds disperse some seeds from native plants at risk of extinction in the wild, such as the lapalapa tree. However, the birds disperse a higher number of seeds from night-blooming jessamine shrubs and other non-native plants with large populations, likely because there are so many more of those plants for them to choose from. Therefore, it isn't surprising that ______.",
+    "question": "Which choice most logically completes the text?",
+    "options": {
+      "A": "on Oahu, the rate of population increase is higher for non-native plants than it is for vulnerable native forest plants, like lapalapa trees.",
+      "B": "night-blooming jessamine shrubs and other non-native forest plants only recently began to outnumber native forest plants in the wild.",
+      "C": "on Oahu, native plants, such as the lapalapa tree, are already growing in most of the spots where red-whiskered bulbuls would be likely to drop plant seeds on Oahu.",
+      "D": "the lapalapa tree and the night-blooming jessamine shrub are the plant species most in danger of going extinct in the wild."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 67,
+    "passage": "Like many other fruit-eating birds on the Hawaiian island of Oahu, the hwamei helps forest plants spread by carrying seeds from the plants' fruits to different locations (a process called seed dispersal). Ecologists have found that fruit-eating birds disperse some seeds from plants native to Oahu that are at risk of extinction in the wild, such as the kolea lau nui tree, but disperse many more seeds from bishopwood trees, coralberry shrubs, and other non-native plants that are already widespread. Believing that the great availability of fruit from non-native plants might be making birds less likely to eat fruit from native plants, the ecologists conclude that ______",
+    "question": "Which choice most logically completes the text?",
+    "options": {
+      "A": "vulnerable native plants would probably benefit if the populations of non-native plants, such as the bishopwood tree and coralberry shrub, were reduced.",
+      "B": "roughly equal numbers of seeds from native and non-native plants would be dispersed if the populations of fruit-eating birds, such as the hwamei, increased.",
+      "C": "the hwamei and other fruit-eating birds on Oahu would likely favor fruits from native forest plants if native and non-native plants were equally widespread.",
+      "D": "the kolea lau nui tree, the bishopwood tree, and the coralberry shrub are the plant species on Oahu most in danger of going extinct in the wild."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 68,
+    "passage": "The olona shrub is one of many forest plant species native to Oahu (a Hawaiian island) that are at risk of extinction. The survival of most of these species in the wild largely depends on birds eating their fruits and then dropping the seeds in different locations. Although Oahu's native fruit-eating birds have all gone extinct, the common waxbill and other fruit-eating bird species have been brought to the island and are now common there. Studies confirm that these non-native birds are spreading plant seeds on Oahu, suggesting that the birds ______",
+    "question": "Which choice most logically completes the text?",
+    "options": {
+      "A": "are dropping higher numbers of native forest plant seeds around the island than native bird species did in the past.",
+      "B": "show significantly more interest in eating the fruits of native forest plants than in eating the fruits of non-native ones.",
+      "C": "may be necessary for the continued survival of vulnerable forest plant species such as the olona shrub.",
+      "D": "may also engage in other activities that affect the ability of olona shrubs and other vulnerable forest plants to continue to spread to new areas."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 69,
+    "passage": "Text 1<br>In 2019 Bergamo, Italy, was named a City of Gastronomy by UNESCO in recognition of the city's unique food culture. <u>The honor is well known among both residents of the city and tourists who visit.</u> It's obvious that the selection of Bergamo by UNESCO has brought awareness to local recipes, cooking practices, and chefs and has provided a boost to the city's tourism industry.<br><br>Text 2<br>Many residents of Bergamo hoped that food tourism would increase after the city was chosen as a City of Gastronomy in 2019. However, as researcher Eerang Park and colleagues argue, cities must still create effective marketing strategies to benefit fully from being named a City of Gastronomy. Without an intentional effort to promote the city's food scene, many current and potential visitors to Bergamo may not even be aware that it's home to uniquely delicious food.",
+    "question": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+    "options": {
+      "A": "By arguing that UNESCO's recognition of Bergamo was well deserved because of the city's delicious food",
+      "B": "By suggesting that Bergamo's status as a City of Gastronomy may not be well known outside of Italy",
+      "C": "By noting that there are other benefits to being named a City of Gastronomy besides increased tourism",
+      "D": "By claiming that Bergamo's chefs were mainly responsible for the city's recognition by UNESCO"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 70,
+    "passage": "Text 1<br>In 2017 Buenaventura, Colombia, was named a City of Gastronomy by UNESCO in recognition of the city's unique food culture. The honor is well known among residents of the city as well as tourists who visit. <u>It's obvious that the selection of Buenaventura by UNESCO has brought awareness to local recipes, cooking practices, and chefs and has provided a boost to the city's tourism industry.</u><br><br>Text 2<br>Many people in Buenaventura's restaurant industry hoped that food tourism would increase after the city was chosen as a City of Gastronomy in 2017. However, as researcher Eerang Park and colleagues argue, cities must still create effective marketing strategies to benefit fully from being named a City of Gastronomy. Without an intentional effort to promote the city's food scene, many current and potential visitors to Buenaventura may not even be aware that it's home to uniquely delicious food.",
+    "question": "Based on the texts, what would the author of Text 2 most likely say in response to the underlined claim in Text 1?",
+    "options": {
+      "A": "A city that UNESCO officially names as a City of Gastronomy should still make deliberate efforts to attract visitors interested in food tourism.",
+      "B": "Many people worked together to help Buenaventura be recognized by UNESCO, but chefs deserve the most credit for Buenaventura's selection as a City of Gastronomy.",
+      "C": "There are other benefits to being named a UNESCO City of Gastronomy besides increased tourism.",
+      "D": "The naming of Buenaventura as a City of Gastronomy was long overdue, given the city's delicious food."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 71,
+    "passage": "Text 1<br>In 2017 Buenaventura, Colombia, was named a City of Gastronomy by UNESCO in recognition of the city's unique food culture. The honor is well known among residents of the city as well as tourists who visit. <u>It's obvious that the selection of Buenaventura by UNESCO has brought awareness to local recipes, cooking practices, and chefs and has provided a boost to the city's tourism industry.</u><br><br>Text 2<br>Many people in Buenaventura's restaurant industry hoped that food tourism would increase after the city was chosen as a City of Gastronomy in 2017. However, as researcher Eerang Park and colleagues argue, cities must still create effective marketing strategies to benefit fully from being named a City of Gastronomy. Without an intentional effort to promote the city's food scene, many current and potential visitors to Buenaventura may not even be aware that it's home to uniquely delicious food.",
+    "question": "Based on the texts, what would the author of Text 2 most likely say in response to the underlined claim in Text 1?",
+    "options": {
+      "A": "Many people worked together to help Buenaventura be recognized by UNESCO, but chefs deserve the most credit for Buenaventura's selection as a City of Gastronomy.",
+      "B": "The benefits of being named a City of Gastronomy extend well beyond tourism.",
+      "C": "The naming of Buenaventura as a City of Gastronomy was long overdue, given the city's delicious food.",
+      "D": "Buenaventura may have benefited from being selected by UNESCO, but tourism can likely be further increased by making more potential visistors aware of the city's status as a City of Gastronomy."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 72,
+    "passage": "Text 1<br>In 2012 Jeonju, South Korea, was named a City of Gastronomy by UNESCO in recognition of the city's unique food culture. The honor is well known among both residents of the city and tourists who visit. Simply by selecting Jeonju, UNESCO has helped bring awareness to local recipes, cooking practices, and chefs and has provided a significant boost to the city's tourism industry.<br><br>Text 2<br>Many people in Jeonju's restaurant industry hoped that food tourism would increase after the city was chosen as a City of Gastronomy in 2012. However, as researcher Eerang Park and colleagues argue, cities must still create effective marketing strategies to benefit fully from being named a City of Gastronomy. Without the intentional effort that was made to promote the city's food scene, many current and potential visitors to Jeonju would not even be aware that it's home to uniquely delicious food.",
+    "question": "Which choice best describes a difference in how the authors of the texts view the benefits of being named a City of Gastronomy?",
+    "options": {
+      "A": "The author of Text 1 views Jeonju's status as a City of Gastronomy as having been beneficial for the city, but the author of Text 2 questions whether there's been a benefit.",
+      "B": "The author of Text 1 assumes that a city's restaurant owners and chefs are most likely to benefit from a city being named a City of Gastronomy, but the author of Text 2 states that the honor most affects tour guides and tour operators.",
+      "C": "The author of Text 1 states that the benefits are automatic, while the author of Text 2 states that effort is required to fully achieve the benefits.",
+      "D": "The author of Text 1 considers the effects of Jeonju's City of Gastronomy status to be less permanent than the author of Text 2 considers them to be."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 73,
+    "passage": "Text 1<br>In 2015 Rasht, Iran, was named a City of Gastronomy by UNESCO in recognition of the city's unique food culture. The honor is well known among residents of the city as well as tourists who visit. It's obvious that the selection of Rasht by UNESCO has brought awareness to local recipes, cooking practices, and chefs and has provided a boost to the city's tourism industry.<br><br>Text 2<br>Many people in Rasht's restaurant industry hoped that food tourism would increase after the city was chosen as a City of Gastronomy in 2015. However, as researcher Eerang Park and colleagues argue, cities must still create effective marketing strategies to benefit fully from being named a City of Gastronomy. Without an intentional effort to promote the city's food scene, many current and potential visitors to Rasht may not even be aware that it's home to uniquely delicious food.",
+    "question": "Based on the texts, both authors would most likely agree with which statement?",
+    "options": {
+      "A": "The benefits of Rasht having been named a City of Gastronomy extend well beyond increased tourism.",
+      "B": "Increased tourism isn't guaranteed after a city has been named a City of Gastronomy.",
+      "C": "A city's food scene can benefit from the city being named a City of Gastronomy.",
+      "D": "A significant number of visitors to Rasht may not know that it was named a City of Gastronomy."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 74,
+    "passage": "Known for the albums <i>Quiet Nights</i> and <i>Milestones</i>, jazz trumpeter Miles Davis collaborated several times with pianist Gil Evans. Their 1958 adaptation of George Gershwin's opera <i>Porgy and Bess</i> bears little resemblance to the 1935 original. Davis and Evans felt no desire to please listeners expecting an exact duplication of the opera. They omitted parts, such as the aria \"I Got Plenty of Nuthin',\" and sometimes made only brief gestures toward Gershwin's melodies. But Davis and Evans's willingness to recompose Gershwin's work led to one of the most enduring albums in Davis's catalog.",
+    "question": "According to the text, what is true about the aria \"I Got Plenty of Nuthin'\"?",
+    "options": {
+      "A": "It appears in the Gershwin opera <i>Porgy and Bess</i> but not in the adaptation by Davis and Evans.",
+      "B": "A brief quotation from it appears in Davis and Evans's adaptation of <i>Porgy and Bess</i>.",
+      "C": "Listeners familiar with Gershwin's body of work generally disliked it.",
+      "D": "It was adapted by Davis in a recording that appears on his album <i>Milestones</i>."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 75,
+    "passage": "Known for the albums <i>Sorcerer</i> and <i>Round About Midnight</i>, <u>jazz trumpeter Miles Davis collaborated several times with pianist Gil Evans.</u> Their 1958 adaptation of George Gershwin's opera <i>Porgy and Bess</i> bears little resemblance to the 1935 original. Davis and Evans felt no desire to please listeners expecting an exact duplication of the opera. They omitted parts, such as the aria \"I Got Plenty of Nuthin',\" and sometimes made only brief gestures toward Gershwin's melodies. But Davis and Evans's willingness to recompose Gershwin's work led to one of the most enduring albums in Davis's catalog.",
+    "question": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "options": {
+      "A": "It explains how one artist's work influenced another.",
+      "B": "It shows why two artists benefited from ignoring certain conventions.",
+      "C": "It establishes a relationship between two artists.",
+      "D": "It presents a possible rationale for the aesthetic decisions of two artists."
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 76,
+    "passage": "Known for the albums <i>In a Silent Way</i> and <i>Kind of Blue</i>, jazz trumpeter Miles Davis collaborated several times with pianist Gil Evans. Their 1958 adaptation of George Gershwin's opera <i>Porgy and Bess</i> bears little resemblance to the 1935 original. Davis and Evans felt no desire to please listeners expecting an exact duplication of the opera. <u>They omitted parts, such as the aria \"I Got Plenty of Nuthin',\" and sometimes made only brief gestures toward Gershwin's melodies.</u> But Davis and Evans's willingness to recompose Gershwin's work led to one of the most enduring albums in Davis's catalog.",
+    "question": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "options": {
+      "A": "It shows how two artists benefited from ignoring certain conventions.",
+      "B": "It undermines an assertion made later in the text.",
+      "C": "It proposes a reason why one work of art is widely thought to be more successful than another.",
+      "D": "It presents examples to support a claim made earlier in the text."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 77,
+    "passage": "Known for the albums <i>In a Silent Way</i> and <i>Kind of Blue</i>, jazz trumpeter Miles Davis collaborated several times with pianist Gil Evans. Their 1958 adaptation of George Gershwin's opera <i>Porgy and Bess</i> bears little resemblance to the 1935 original. Davis and Evans felt no desire to please listeners expecting an exact duplication of the opera. They omitted parts, such as the aria \"I Got Plenty of Nuthin',\" and sometimes made only brief gestures toward Gershwin's melodies. But Davis and Evans's willingness to recompose Gershwin's work led to one of the most enduring albums in Davis's catalog.",
+    "question": "Which choice best states the main purpose of the text?",
+    "options": {
+      "A": "To describe how two artists transformed another artist's work",
+      "B": "To summarize the history of a long collaboration between two artists",
+      "C": "To present reasons why one work of art should be considered superior to another",
+      "D": "To explain why works of art most likely to be praised by critics are those that defy tradition"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 78,
+    "passage": "The Lascaux Cave paintings—detailed paintings of animals found in what is now France and dating from around 17,000 years ago—are sometimes said to be emotionally powerful despite their age, but in fact the paintings are ______ precisely because of their age. It is the link of shared humanity with the artists across so many centuries that gives the Lascaux Cave paintings such resonance.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "ingenious",
+      "B": "meticulous",
+      "C": "pristine",
+      "D": "affecting"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 79,
+    "passage": "The Lascaux Cave paintings—detailed paintings of animals found in what is now France and dating from around 17,000 years ago—are sometimes said to be emotionally powerful despite their age, but in fact the paintings <u>are</u> ______ <u>precisely</u> because of their age. It is the link of shared humanity with the artists across so many centuries that gives the Lascaux Cave paintings such resonance.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "neglected",
+      "B": "simple",
+      "C": "moving",
+      "D": "authoritative"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 80,
+    "passage": "Some robots such as Surena (developed in 2008) and COMAN (developed in 2012) feature humanoid characteristics like bipedal locomotion so that people will find it easier to interact with them. While these features can help to ______ feelings of comfort in people, a robot that looks too human can fall into the \"uncanny valley\" meaning that its appearance unintentionally unsettles those who encounter it.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "engender",
+      "B": "constrict",
+      "C": "counterbalance",
+      "D": "repudiate"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 81,
+    "passage": "Some robots such as Surena (developed in 2008) and COMAN (developed in 2012) are designed to resemble humans so that people will find it easier to interact with them. To this end, certain features such as the ability to respond to voice commands can help to create the comforting semblance of humanity, but a robot that appears too similar to humans can make people feel more unsettled than ______",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "soothed",
+      "B": "indifferent",
+      "C": "revolted",
+      "D": "vindicated"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 82,
+    "passage": "Some robots such as Actroid (developed in 2003) and Auriga (developed in 2011) are designed to resemble humans so that people will find it easier to interact with them. To that end, certain features such as bipedal locomotion can help to ______ people's feelings of comfort, but a robot that looks too human can fall into the \"uncanny valley,\" meaning that its appearance unintentionally unsettles those who encounter it.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "mitigate",
+      "B": "constrict",
+      "C": "repudiate",
+      "D": "buttress"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 83,
+    "passage": "Some robots such as REEM-B (developed in 2008) and Poppy (developed in 2013) are designed to resemble humans so that people will find it easier to interact with them. To that end, certain features such as bipedal locomotion can help to ______ the effect of the more unnatural aspects of a robot's appearance, but a robot that looks too human can fall into the \"uncanny valley,\" meaning that its appearance unintentionally unsettles those who encounter it.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "coalesce",
+      "B": "substantiate",
+      "C": "ameliorate",
+      "D": "augment"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 84,
+    "passage": "Some robots such as Surena (developed in 2008) and COMAN (developed in 2012) feature humanoid characteristics like bipedal locomotion so that people will find iteasier to interact with them. While these features can help to generate feelings of comfort in people, a robot that looks too human can fall into the \"uncanny valley\", meaning that its appearance unintentionally ______ <u>those who encounter it.</u>",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "soothes",
+      "B": "unsettles",
+      "C": "ratifies",
+      "D": "reprimands"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 85,
+    "passage": "Some robots such as iCub (developed in 2006) and HRP-4C (developed in 2010) are designed to resemble humans so that people will find it easier to interact with them. To this end, certain features such as the ability to replicate facial expressions can help to create the comforting semblance of humanity, but a robot that appears too similar to humans can make people feel more ______ than reassured.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "fanciful",
+      "B": "sympathetic",
+      "C": "disquieted",
+      "D": "vindicated"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 86,
+    "passage": "Some robots such as Saika (developed in 1996) and Poppy (developed in 2013) are designed to resemble humans so that people will find it easier to interact with them. To this end, certain features such as the ability to replicate facial expressions can help to create the comforting semblance of humanity, but a robot that appears too similar to humans can make people feel more ______ than reassured.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "fanciful",
+      "B": "sympathetic",
+      "C": "unnerved",
+      "D": "vindicated"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 87,
+    "passage": "Text corpora such as the International Corpus of English are enormous collections of electronically stored texts that can be used for empirical testing of hypotheses regarding <u>how ______ a word is</u> in spoken and written English. For instance, one might have a guess about the incidence of the word \"first,\" but only an analysis of a corpus can prove that \"first\" is the third most commonly used adjective.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "pervasive",
+      "B": "credible",
+      "C": "assertive",
+      "D": "profound"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 88,
+    "passage": "Text corpora such as the Google Books Ngram Corpus are enormous collections of electronically stored texts that can be used for empirical testing of hypotheses regarding the frequency of typical word usage. If one has a ______ that the word \"take\" has a high incidence in English, for example, an analysis of a corpus can support that hypothesis by showing that \"take\" is the ninth most commonly used verb.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "synopsis",
+      "B": "scheme",
+      "C": "supposition",
+      "D": "recognition"
+    },
+    "correctAnswer": "C"
+  },
+  {
+    "id": 89,
+    "passage": "Text corpora such as the Corpus of Contemporary American English are enormous collections of electronically stored texts that can be used for empirical testing of hypotheses regarding the frequency of typical word usage. For example, a linguist who assumes that the word \"great\" appears quite often in written English could ______ that assumption with data from a corpus: \"great\" is the sixth most commonly used adjective",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "transpose",
+      "B": "substantiate",
+      "C": "refute",
+      "D": "entail"
+    },
+    "correctAnswer": "B"
+  },
+  {
+    "id": 90,
+    "passage": "Text corpora such as the Bank of English are enormous collections of electronically stored texts that can be used for empirical testing of hypotheses regarding the frequency of typical word usage. For example, a linguist who assumes that the word \"own\" appears quite often in written English could ______ that assumption with data from a corpus: \"own\" is the eighth most commonly used adjective.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "validate",
+      "B": "refute",
+      "C": "transpose",
+      "D": "entail"
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 91,
+    "passage": "Text corpora such as the American National Corpus are large collections of electronically stored texts that can be used to determine the frequency of ______ words. (Words used mainly in specialized or academic publications on the other hand, tend to be poorly represented.) A corpus could reveal, for example, that the word \"get\" is the fifth most commonly used verb in standard English.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "profound",
+      "B": "trivial",
+      "C": "accidental",
+      "D": "conventional"
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 92,
+    "passage": "The bird species <i>Myiobius barbatus</i> (the bearded flycatcher), which forages in relatively dense vegetation, and <i>Platyrinchus saturatus</i> (the cinnamon-crested spadebill), which forages in open areas or low density vegetation, share territory in French Guiana with <i>Thamnomanes caesius</i> (the cinereous antshrike), which emits a loud alarm call when it detects predators. Biologist Ari Martinez and colleagues, who studied the ecological community the species share, hypothesized that there is an inverse relationship between birds' field of vision while foraging and their sensitivity to alarm calls from neighboring species.",
+    "question": "Which finding, if true, would most directly support Martinez and colleagues' hypothesis?",
+    "options": {
+      "A": "When Martinez and colleagues played <i>T. caesius</i> alarm calls, <i>M. barbatus</i> and <i>P. saturatus</i> displayed no reaction, whereas <i>T. caesius</i> displayed predator-avoidance behavior.",
+      "B": "Many local bird species with similar foraging habits to those of <i>M. barbatus</i> displayed no reaction when Martinez and colleagues played <i>T. caesius</i> alarm calls, whereas <i>M. barbarus</i> displayed predator-avoidance behavior.",
+      "C": "Some individuals of <i>P. saturatus</i> displayed predator-avoidance behavior when Martinez and colleagues played <i>T. caesius</i> alarm calls, whereas nearly all did when <i>M. barbatus</i> alarm calls were played.",
+      "D": "<i>P. saturatus</i> displayed no reaction when Martinez and colleagues played <i>T. caesius</i> alarm calls, whereas <i>M. barbatus</i> displayed predator avoidance behavior in response to the calls."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 93,
+    "passage": "The bird species <i>Saltator grossus</i> (the slate-colored grosbeak), which weighs about 45 grams, and <i>Microbates collaris</i> (the collared gnatwren), which weighs about 10 grams, share territory in French Guiana with <i>Thamnomanes caesius</i> (the cinereous antshrike), which emits a loud alarm call when it detects predators. Biologist Ari Martínez and colleagues, who studied the ecological community these species share, hypothesized that since there is an inverse relationship between body size and vulnerability to predation, there will also be an inverse relationship between body size and sensitivity to predator warning signals from neighboring species.",
+    "question": "Which finding, if true, would most directly support Martinez and colleagues' hypothesis?",
+    "options": {
+      "A": "When Martínez and colleagues played <i>T. caesius</i> alarm calls, only bird species larger than <i>S. grossus</i> displayed predator-avoidance behavior.",
+      "B": "<i>M. collaris</i> displayed predator-avoidance behavior when Martínez and colleagues played <i>T. caesius</i> alarm calls as well as when the researchers played control sounds of random noise.",
+      "C": "Many bird species smaller than <i>S. grossus</i> displayed predator-avoidance behavior in response to <i>T. caesius</i> alarm calls played by Martínez and colleagues, but none smaller than <i>M. collaris</i> did.",
+      "D": "<i>M. collaris</i> displayed predator-avoidance behavior in response to <i>T. caesius</i> alarm calls played by Martínez and colleagues, whereas <i>S. grossus</i> did not."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 94,
+    "passage": "The bird species <i>Corapipo gutturalis</i> (the white-throated manakin) practices a foraging strategy known as sallying (catching insects in flight and returning to a perch to eat them), enabling it to scan for prey and predators simultaneously. <i>Ramphocaenus melanurus</i> (the trilling gnatwren), on the other hand, practices foliage gleaning (picking insects off leaves), substantially limiting the bird's field of vision while foraging. Biologist Ari Martínez and colleagues, who studied the ecological community these species share in French Guiana, hypothesized that avian foraging strategies that reduce individual vigilance are associated with greater reliance on other species to watch for predators.",
+    "question": "Which finding, if true, would most directly support Martínez and colleagues' hypothesis?",
+    "options": {
+      "A": "Martínez and colleagues observed that <i>R. melanurus</i> regularly joined multispecies flocks, whereas <i>C. gutturalis</i> rarely or never did.",
+      "B": "Martínez and colleagues found that the predator alarm calls of <i>C. gutturalis</i> and <i>R. melanurus</i> have a high degree of acoustic similarity.",
+      "C": "Of several species practicing foliage gleaning that Martínez and colleagues observed, only <i>R. melanurus</i> routinely associated with other species.",
+      "D": "When Martínez and colleagues played alarm calls from another local bird species, <i>C. gutturalis</i> displayed predator-avoidance behavior, whereas <i>R. melanurus</i> did not display any behavioral change."
+    },
+    "correctAnswer": "A"
+  },
+  {
+    "id": 95,
+    "passage": "The bird species <i>Bucco capensis</i> (the collared puffbird), which weighs about 53 grams, and <i>Deconychura longicauda</i> (the long-tailed woodcreeper), which weighs about 25 grams, share territory in French Guiana. Since there is thought to be an inverse relationship between avian body size and vulnerability to predation, biologist Ari Martínez and colleagues, who studied the ecological community the species share, hypothesized that there will also be an inverse relationship between body size and propensity to associate with other species, as doing so may aid in predator detection.",
+    "question": "Which finding, if true, would most directly support Martínez and colleagues' hypothesis?",
+    "options": {
+      "A": "Martínez and colleagues observed several species approximately the same size as <i>D. longicauda</i>, but only <i>D. longicauda</i> regularly flocked with birds of other species.",
+      "B": "Martínez and colleagues occasionally observed <i>D. longicauda</i> flocking with other species but not as frequently as they observed <i>B. capensis</i> doing so.",
+      "C": "Martínez and colleagues observed that <i>D. longicauda</i> individuals were less likely to be preyed on when in multispecies or single-species flocks than when alone.",
+      "D": "Martínez and colleagues always observed <i>B. capensis</i> alone or in single-species flocks but frequently observed <i>D. longicauda</i> in multispecies flocks."
+    },
+    "correctAnswer": "D"
+  },
+  {
+    "id": 96,
+    "passage": "The bird species <i>Corapipo gutturalis</i> (the white-throated manakin) practices a foraging strategy known as sallying (catching insects in flight and returning to a perch to eat them), enabling it to scan for prey and predators simultaneously. <i>Cymbilaimus lineatus</i> (the fasciated antshrike), on the other hand, practices foliage gleaning (picking insects off leaves), substantially limiting the bird's field of vision while foraging. Biologist Ari Martínez and colleagues, who studied the ecological community these species share in French Guiana, hypothesized that avian foraging strategies that reduce individual vigilance are associated with greater reliance on other species to watch for predators.",
+    "question": "Which finding, if true, would most directly support Martínez and colleagues' hypothesis?",
+    "options": {
+      "A": "When Martínez and colleagues played alarm calls from another local bird species, <i>C. gutturalis</i> displayed predator-avoidance behavior, whereas <i>C. lineatus</i> did not display any behavioral change.",
+      "B": "Of several species practicing foliage gleaning that Martínez and colleagues observed, only <i>C. lineatus</i> routinely associated with other species.",
+      "C": "Martínez and colleagues observed that <i>C. lineatus</i> regularly joined multispecies flocks, whereas <i>C. gutturalis</i> rarely or never did.",
+      "D": "Martínez and colleagues found that the predator alarm calls of <i>C. gutturalis</i> and <i>C. lineatus</i> have a high degree of acoustic similarity."
+    },
+    "correctAnswer": "C"
+  }
+];
+</script>
+<script src="quiz-app.js" defer></script>
+<script src="quiz-pager.js" defer></script>
+</body>
+</html>
