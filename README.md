@@ -11,6 +11,8 @@ Trang luyện SAT, chạy trên GitHub Pages.
    ghi đúng hai mục này vào thì trang chủ mở nhanh hơn.
 
 `data-storage-key` phải khác nhau giữa các đề và không nên đổi sau khi học sinh đã làm, vì tiến độ lưu theo tên này.
+Nhóm ALGEBRA chứa các nhóm Basic Arithmetic, Function và các đề riêng có
+`data-parent-group="algebra"`.
 
 ### Một câu trong `quizData`
 

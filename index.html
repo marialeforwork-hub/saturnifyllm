@@ -392,7 +392,7 @@
         .quiz-group-toggle:hover { background: var(--sand-100); }
         .quiz-group-toggle:focus-visible { outline: 3px solid rgba(242, 184, 75, .65); outline-offset: 3px; }
         .quiz-group-chevron { transition: transform .2s ease; }
-        .quiz-group-card.is-expanded .quiz-group-chevron { transform: rotate(180deg); }
+        .quiz-group-card.is-expanded > .quiz-group-content .quiz-group-chevron { transform: rotate(180deg); }
         .quiz-group-list { grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1rem; }
         .quiz-group-list[hidden] { display: none; }
         .quiz-group-list .quiz-item {
@@ -1153,6 +1153,28 @@
                         <div class="action-btns">
                             <button class="btn-start" onclick="openTimerModal('geometry-bluebook-practice.html', 'GEOMETRY - BLUEBOOK PRACTICE', 'GEOMETRY - BLUEBOOK PRACTICE')">Làm bài</button>
                             <button class="btn-reset" onclick="resetQuizProgress('GEOMETRY - BLUEBOOK PRACTICE')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="ORXAN MATH - 50 SELECTION - GEOMETRY" data-storage-key="OrxanMath-50 Selection Geometry" data-total="50" data-document-title="OrxanMath-50 Selection Geometry">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 ORXAN MATH - 50 SELECTION - GEOMETRY</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('orxanmath-50-selection-geometry.html', 'ORXAN MATH - 50 SELECTION - GEOMETRY', 'OrxanMath-50 Selection Geometry')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('OrxanMath-50 Selection Geometry')">🔄 Làm lại</button>
+                        </div>
+                    </div>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">Chưa bắt đầu</div>
+                </li>
+                <li class="quiz-item" data-title="ORXAN MATH - 50 SELECTION - ALGEBRA" data-storage-key="OrxanMath-50 Selection Desmos Guide" data-total="49" data-document-title="OrxanMath-50 Selection Desmos Guide" data-parent-group="algebra">
+                    <div class="quiz-item-header">
+                        <span class="quiz-title">📝 ORXAN MATH - 50 SELECTION - ALGEBRA</span>
+                        <div class="action-btns">
+                            <button class="btn-start" onclick="openTimerModal('orxanmath-50-selection-algebra.html', 'ORXAN MATH - 50 SELECTION - ALGEBRA', 'OrxanMath-50 Selection Desmos Guide')">Làm bài</button>
+                            <button class="btn-reset" onclick="resetQuizProgress('OrxanMath-50 Selection Desmos Guide')">🔄 Làm lại</button>
                         </div>
                     </div>
                     <div class="progress-container"><div class="progress-bar"></div></div>
@@ -2039,8 +2061,8 @@
         const groups = [
             { match: /^(?:đề practice ex\d+|prepx\b)/, title: 'Đề Practice SAT', description: 'Các đề luyện tập theo mã bài.' },
             { match: /^math practice - orxan\b/, title: 'Math Practice - ORXAN', description: 'Các đề ORXAN và bài tuyển chọn.' },
-            { match: /^basic arithmetic - /, title: 'Basic Arithmetic', description: 'Luyện tập số học theo từng cấp độ.' },
-            { match: /^function - /, title: 'Function', description: 'Luyện tập hàm số theo từng cấp độ.' },
+            { match: /^basic arithmetic - /, title: 'Basic Arithmetic', description: 'Luyện tập số học theo từng cấp độ.', parentGroup: 'algebra' },
+            { match: /^function - /, title: 'Function', description: 'Luyện tập hàm số theo từng cấp độ.', parentGroup: 'algebra' },
             { match: /(?:circular|_?geometry)/, title: 'GEOMETRY', description: 'Các bài luyện hình học, gồm Circular và bài Geometry.' },
             { match: /^coe(?:[\s_-]|$)/, title: 'Command of Evidence', description: 'Các bài luyện Command of Evidence theo mức độ và chủ đề.' },
             { match: /^word in context\b/, title: 'Word in Context', description: 'Các bài luyện từ vựng trong ngữ cảnh.' },
@@ -2065,57 +2087,71 @@
             groups.get(group.title).items.push(item);
         });
 
-        groupsByList.forEach(groups => {
+        function createGroupCard(group) {
+            const card = document.createElement('li');
+            card.className = 'quiz-group-card';
+            card.dataset.groupTitle = group.title.toLowerCase();
+            if (group.parentGroup) card.dataset.parentGroup = group.parentGroup;
+
+            const cover = document.createElement('div');
+            cover.className = 'quiz-group-cover';
+            const kicker = document.createElement('span');
+            kicker.className = 'quiz-group-kicker';
+            kicker.textContent = 'NHÓM BÀI TẬP';
+            const count = document.createElement('span');
+            count.className = 'quiz-group-count';
+            const quizCount = group.items.reduce((sum, item) =>
+                sum + (item.classList.contains('quiz-item') ? 1 : item.querySelectorAll('.quiz-item').length), 0);
+            count.textContent = `${quizCount} bài`;
+            cover.append(kicker, count);
+
+            const content = document.createElement('div');
+            content.className = 'quiz-group-content';
+            const title = document.createElement(group.parentGroup ? 'h4' : 'h3');
+            title.className = 'quiz-group-title';
+            title.textContent = group.title;
+            const description = document.createElement('p');
+            description.className = 'quiz-group-description';
+            description.textContent = group.description;
+            const progress = document.createElement('p');
+            progress.className = 'quiz-group-progress';
+            progress.textContent = 'Chưa có tiến độ';
+
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'quiz-group-toggle';
+            toggle.setAttribute('aria-expanded', 'false');
+            const toggleLabel = document.createElement('span');
+            toggleLabel.textContent = 'Xem các bài';
+            const chevron = document.createElement('span');
+            chevron.className = 'quiz-group-chevron';
+            chevron.setAttribute('aria-hidden', 'true');
+            chevron.textContent = '⌄';
+            toggle.append(toggleLabel, chevron);
+            toggle.addEventListener('click', () => toggleQuizGroup(card));
+
+            const childList = document.createElement('ul');
+            childList.className = 'quiz-list quiz-group-list';
+            childList.hidden = true;
+
+            content.append(title, description, progress, toggle);
+            card.append(cover, content, childList);
+            group.items[0].before(card);
+            group.items.forEach(item => childList.append(item));
+        }
+
+        groupsByList.forEach((groups, list) => {
             groups.forEach(group => {
-                if (group.items.length < 2 && !group.keepSingle) return;
-                const card = document.createElement('li');
-                card.className = 'quiz-group-card';
-                card.dataset.groupTitle = group.title.toLowerCase();
-
-                const cover = document.createElement('div');
-                cover.className = 'quiz-group-cover';
-                const kicker = document.createElement('span');
-                kicker.className = 'quiz-group-kicker';
-                kicker.textContent = 'NHÓM BÀI TẬP';
-                const count = document.createElement('span');
-                count.className = 'quiz-group-count';
-                count.textContent = `${group.items.length} bài`;
-                cover.append(kicker, count);
-
-                const content = document.createElement('div');
-                content.className = 'quiz-group-content';
-                const title = document.createElement('h3');
-                title.className = 'quiz-group-title';
-                title.textContent = group.title;
-                const description = document.createElement('p');
-                description.className = 'quiz-group-description';
-                description.textContent = group.description;
-                const progress = document.createElement('p');
-                progress.className = 'quiz-group-progress';
-                progress.textContent = 'Chưa có tiến độ';
-
-                const toggle = document.createElement('button');
-                toggle.type = 'button';
-                toggle.className = 'quiz-group-toggle';
-                toggle.setAttribute('aria-expanded', 'false');
-                const toggleLabel = document.createElement('span');
-                toggleLabel.textContent = 'Xem các bài';
-                const chevron = document.createElement('span');
-                chevron.className = 'quiz-group-chevron';
-                chevron.setAttribute('aria-hidden', 'true');
-                chevron.textContent = '⌄';
-                toggle.append(toggleLabel, chevron);
-                toggle.addEventListener('click', () => toggleQuizGroup(card));
-
-                const childList = document.createElement('ul');
-                childList.className = 'quiz-list quiz-group-list';
-                childList.hidden = true;
-
-                content.append(title, description, progress, toggle);
-                card.append(cover, content, childList);
-                group.items[0].before(card);
-                group.items.forEach(item => childList.append(item));
+                if (group.items.length >= 2 || group.keepSingle) createGroupCard(group);
             });
+            const algebraItems = [...list.children].filter(item => item.dataset.parentGroup === 'algebra');
+            if (algebraItems.length) {
+                createGroupCard({
+                    title: 'ALGEBRA',
+                    description: 'Các bài luyện Algebra, Basic Arithmetic và Function.',
+                    items: algebraItems
+                });
+            }
         });
     }
 
@@ -2134,7 +2170,9 @@
         document.querySelectorAll('.quiz-group-card').forEach(card => {
             const items = [...card.querySelectorAll('.quiz-item')];
             const matches = items.filter(item => (item.getAttribute('data-title') || '').toLowerCase().includes(input));
-            const groupMatches = card.dataset.groupTitle.includes(input);
+            const ancestor = card.parentElement.closest('.quiz-group-card');
+            const groupMatches = card.dataset.groupTitle.includes(input) ||
+                Boolean(ancestor && ancestor.dataset.groupTitle.includes(input));
             card.style.display = !input || matches.length || groupMatches ? '' : 'none';
             items.forEach(item => {
                 item.style.display = !input || groupMatches || matches.includes(item) ? '' : 'none';
